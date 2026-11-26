@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สนามทดสอบรถสำรวจ</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/controls.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div>
+      <h1>สนามทดสอบรถสำรวจ</h1>
+      <p>ควบคุมรถและทดสอบเซนเซอร์ในซิม</p>
+    </div>
+    <output id="connection" class="connection" aria-live="polite">กำลังเชื่อมต่อ</output>
+  </header>
+  <main>
+    <section class="field" aria-label="สนามจำลอง">
+      <header class="field-head">
+        <div>
+          <span>โหมดปัจจุบัน</span>
+          <h2 id="mode" aria-live="polite">STOP</h2>
+        </div>
+        <p id="reason" aria-live="polite">รอข้อมูลจากซิม</p>
+      </header>
+      <canvas id="map" width="832" height="512" role="img"
+        aria-label="แผนที่มุมบนแสดงรถ รอยทาง และสิ่งกีดขวาง"></canvas>
+      <dl class="readings">
+        <div><dt>ระยะหน้า · ToF</dt><dd id="range">–</dd></div>
+        <div><dt>สิ่งกีดขวาง · IR</dt><dd id="ir">–</dd></div>
+        <div><dt>ชน</dt><dd id="contacts">–</dd></div>
+      </dl>
+    </section>
+    <aside class="console" aria-label="แผงควบคุม">
+      <div class="mode-buttons">
+        <button type="button" id="manual">Manual</button>
+        <button type="button" id="auto">Auto</button>
+      </div>
+      <div class="pad" aria-label="กดค้างเพื่อควบคุมทิศทาง">
+        <button type="button" data-direction="forward" aria-label="เดินหน้า (ลูกศรขึ้น)" disabled>↑</button>
+        <button type="button" data-direction="left" aria-label="หมุนซ้าย (ลูกศรซ้าย)" disabled>←</button>
+        <button type="button" data-direction="reverse" aria-label="ถอย (ลูกศรลง)" disabled>↓</button>
+        <button type="button" data-direction="right" aria-label="หมุนขวา (ลูกศรขวา)" disabled>→</button>
+      </div>
+      <p class="hint" id="drive-help">เลือก Manual แล้วกดลูกศรค้าง · ปล่อยเพื่อหยุด</p>
+      <button type="button" id="stop" class="stop">หยุดรถ <kbd>Esc</kbd></button>
+      <fieldset>
+        <legend>สภาพทดสอบ</legend>
+        <label><input type="checkbox" data-scenario="crate" checked> วางสิ่งกีดขวาง</label>
+        <label><input type="checkbox" data-scenario="tof_drop"> ระยะ ToF ขาดช่วง</label>
+        <label><input type="checkbox" data-scenario="ir_trigger"> IR เจอวัตถุ</label>
+        <label><input type="checkbox" id="cut-link"> จำลองคำสั่งส่งมาไม่ต่อเนื่อง</label>
+      </fieldset>
+      <button type="button" id="reset" class="reset">กลับจุดเริ่มต้น</button>
+      <p id="error" class="error" role="status" hidden></p>
+    </aside>
+  </main>
+</body>
+</html>
