@@ -1,0 +1,136 @@
+{
+  "method": {
+    "host": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "source": "macOS Kanya synthesized Thai WAV played in real time at two speaking rates",
+    "asr": "whisper.cpp v1.8.2 small multilingual Q5_1 CPU only, 4 threads",
+    "latency": "last energetic 20 ms audio block to the first simulated physical movement, including turning",
+    "vision": "RGB pixels from the simulated forward camera, color and silhouette"
+  },
+  "summary": {
+    "successful_red_trials": 5,
+    "blue_rejected_without_motion": 1,
+    "latency_median_s": 0.8662154590710998,
+    "latency_min_s": 0.8124504999723285,
+    "latency_max_s": 0.9522799591068178,
+    "speech_endpoint_delay_median_s": 0.3211288338061422,
+    "asr_median_s": 0.5278017499949783,
+    "end_to_arrival_median_s": 3.8987987919244915
+  },
+  "trials": [
+    {
+      "transcript": "ไปที่ขวด สีแดง",
+      "input": "replayed_wav",
+      "speech_end_to_audio_ready_s": 0.3195606251247227,
+      "asr_s": 0.6022843339014798,
+      "outcome": "arrived",
+      "speech_end_to_first_target_s": 0.9333645841106772,
+      "speech_end_to_motion_s": 0.9522799591068178,
+      "speech_end_to_stop_s": 3.9627237499225885,
+      "target_height_px_at_stop": 63,
+      "collisions": 0,
+      "trial": 1,
+      "source": "th-command",
+      "final_pose": [
+        2.697535933327581,
+        1.8126571611822697,
+        0.06004081891151145
+      ],
+      "distance_center_to_red_bottle_m": 0.6541794116953183
+    },
+    {
+      "transcript": "ไปที่ขวด สีแดง",
+      "input": "replayed_wav",
+      "speech_end_to_audio_ready_s": 0.31642654188908637,
+      "asr_s": 0.5278017499949783,
+      "outcome": "arrived",
+      "speech_end_to_first_target_s": 0.8551650838926435,
+      "speech_end_to_motion_s": 0.8662154590710998,
+      "speech_end_to_stop_s": 3.8987987919244915,
+      "target_height_px_at_stop": 63,
+      "collisions": 0,
+      "trial": 2,
+      "source": "th-red-slow",
+      "final_pose": [
+        2.707113527953325,
+        1.8123503873303926,
+        0.06657316909404472
+      ],
+      "distance_center_to_red_bottle_m": 0.6446499061724773
+    },
+    {
+      "transcript": "ไปที่ขวด สีแดง",
+      "input": "replayed_wav",
+      "speech_end_to_audio_ready_s": 0.32167641702108085,
+      "asr_s": 0.4543837080709636,
+      "outcome": "arrived",
+      "speech_end_to_first_target_s": 0.7869479591026902,
+      "speech_end_to_motion_s": 0.8124504999723285,
+      "speech_end_to_stop_s": 3.844341834075749,
+      "target_height_px_at_stop": 65,
+      "collisions": 0,
+      "trial": 3,
+      "source": "th-command",
+      "final_pose": [
+        2.713794802371262,
+        1.8138730926550617,
+        0.050104588083922846
+      ],
+      "distance_center_to_red_bottle_m": 0.6378751798518503
+    },
+    {
+      "transcript": "ไปที่ขวด สีแดง",
+      "input": "replayed_wav",
+      "speech_end_to_audio_ready_s": 0.32417879183776677,
+      "asr_s": 0.49384041712619364,
+      "outcome": "arrived",
+      "speech_end_to_first_target_s": 0.8285677500534803,
+      "speech_end_to_motion_s": 0.8338934169150889,
+      "speech_end_to_stop_s": 3.8126705838367343,
+      "target_height_px_at_stop": 63,
+      "collisions": 0,
+      "trial": 4,
+      "source": "th-red-slow",
+      "final_pose": [
+        2.6974225112590497,
+        1.8051740513712091,
+        0.12676784946816042
+      ],
+      "distance_center_to_red_bottle_m": 0.6548765253500022
+    },
+    {
+      "transcript": "ไปที่ขวด สีแดง",
+      "input": "replayed_wav",
+      "speech_end_to_audio_ready_s": 0.3211288338061422,
+      "asr_s": 0.5728163330350071,
+      "outcome": "arrived",
+      "speech_end_to_first_target_s": 0.9056796249933541,
+      "speech_end_to_motion_s": 0.9189270839560777,
+      "speech_end_to_stop_s": 3.9717169168870896,
+      "target_height_px_at_stop": 65,
+      "collisions": 0,
+      "trial": 5,
+      "source": "th-command",
+      "final_pose": [
+        2.7191058712551572,
+        1.8104747993841697,
+        0.05305086742155255
+      ],
+      "distance_center_to_red_bottle_m": 0.6328350078659939
+    },
+    {
+      "transcript": "ไปที่ขวด สีน้ำเงิน",
+      "input": "replayed_wav",
+      "speech_end_to_audio_ready_s": 0.3201471669599414,
+      "asr_s": 0.5323255830444396,
+      "outcome": "unsupported_command",
+      "speech_end_to_motion_s": null,
+      "trial": 6,
+      "source": "th-blue",
+      "final_pose": [
+        0.85,
+        1.6,
+        0.0
+      ]
+    }
+  ]
+}

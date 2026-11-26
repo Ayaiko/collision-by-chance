@@ -21,6 +21,7 @@ let seq = 0;
 let generation = 0;
 let arming = false;
 let observedMode = "STOP";
+let lastPreview = 0;
 
 function setText(selector, text) {
   if ($(selector).textContent !== text) $(selector).textContent = text;
@@ -192,6 +193,14 @@ function draw(state) {
     pen.fillStyle = "#fff2ec";
     pen.fillText("สิ่งกีดขวาง", x, y + 6);
   }
+  for (const [x, y, radius, kind, color] of state.objects ?? []) {
+    const r = radius * meter;
+    pen.fillStyle = `rgb(${color.join(",")})`;
+    pen.beginPath();
+    if (kind === "bottle") pen.arc(x * meter, y * meter, r, 0, Math.PI * 2);
+    else pen.rect(x * meter - r, y * meter - r, r * 2, r * 2);
+    pen.fill();
+  }
   pen.strokeStyle = "#76c2ba";
   pen.lineWidth = 2;
   pen.beginPath();
@@ -250,6 +259,11 @@ async function poll() {
     $("#connection").dataset.offline = "false";
     for (const toggle of switches) {
       if (!toggle.disabled) toggle.checked = state.scenario[toggle.dataset.scenario];
+    }
+    if (state.objects && Date.now() - lastPreview > 220) {
+      lastPreview = Date.now();
+      $("#camera-preview").hidden = false;
+      $("#camera-image").src = `/api/camera.png?frame=${lastPreview}`;
     }
     draw(state);
     controls();

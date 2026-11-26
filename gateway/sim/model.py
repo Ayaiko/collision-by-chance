@@ -30,6 +30,7 @@ class Rover:
         self.last_range = None
         self.path = [(self.x, self.y)]
         self.collisions = 0
+        self.first_motion_at = None
         self.stop("ready", now)
         self.sample(now, force=True)
 
@@ -46,6 +47,7 @@ class Rover:
         if not self.tof_fresh(now):
             raise Rejected("sensor_stale")
         self.mode, self.reason = mode, "armed"
+        self.first_motion_at = None
         self.lease = secrets.token_urlsafe(18)
         self.deadline = now + LEASE_S
         return self.lease
@@ -71,6 +73,9 @@ class Rover:
     def intersects_crate(x, y):
         return math.hypot(x - CRATE[0], y - CRATE[1]) < CRATE[2] + ROVER_RADIUS
 
+    def solid_circles(self):
+        return (CRATE,) if self.scenario["crate"] else ()
+
     def ray(self):
         dx, dy = math.cos(self.heading), math.sin(self.heading)
         hits = [2.5]
@@ -78,12 +83,12 @@ class Rover:
             hits.append(((WIDTH if dx > 0 else 0) - self.x) / dx)
         if abs(dy) > 1e-8:
             hits.append(((HEIGHT if dy > 0 else 0) - self.y) / dy)
-        if self.scenario["crate"]:
-            vx, vy = CRATE[0] - self.x, CRATE[1] - self.y
+        for x, y, radius in self.solid_circles():
+            vx, vy = x - self.x, y - self.y
             projection = vx * dx + vy * dy
             lateral = abs(vx * dy - vy * dx)
-            if projection > 0 and lateral <= CRATE[2]:
-                hits.append(projection - math.sqrt(CRATE[2] ** 2 - lateral ** 2))
+            if projection > 0 and lateral <= radius:
+                hits.append(projection - math.sqrt(radius ** 2 - lateral ** 2))
         return max(0, min(hits) - ROVER_RADIUS)
 
     def sample(self, now, force=False):
@@ -109,7 +114,7 @@ class Rover:
         if not self.tof_fresh(now):
             self.stop("sensor_stale", now)
             return
-        # Require a browser heartbeat before the first motion in either mode.
+        # Require a controller heartbeat before the first motion in either mode.
         direction = ("forward" if self.mode == "AUTO" else self.direction) if self.seq else None
         self.motion = direction or "idle"
         if direction is None:
@@ -119,20 +124,27 @@ class Rover:
             self.stop("obstacle", now)
             return
         self.reason = "moving"
+        if not dt:
+            return
         if direction in ("left", "right"):
             turn = -1 if direction == "left" else 1
             self.heading = (self.heading + turn * 1.65 * dt) % math.tau
+            if self.first_motion_at is None:
+                self.first_motion_at = now
             return
         speed = -0.23 if direction == "reverse" else (0.36 if self.mode == "AUTO" else 0.64)
         x = self.x + math.cos(self.heading) * speed * dt
         y = self.y + math.sin(self.heading) * speed * dt
         if not (ROVER_RADIUS <= x <= WIDTH - ROVER_RADIUS and
                 ROVER_RADIUS <= y <= HEIGHT - ROVER_RADIUS) or (
-                    self.scenario["crate"] and self.intersects_crate(x, y)):
+                    any(math.hypot(x - ox, y - oy) < radius + ROVER_RADIUS
+                        for ox, oy, radius in self.solid_circles())):
             self.collisions += 1
             self.stop("contact", now)
             return
         self.x, self.y = x, y
+        if self.first_motion_at is None:
+            self.first_motion_at = now
         if math.dist(self.path[-1], (x, y)) >= 0.035:
             self.path.append((x, y))
             self.path = self.path[-240:]
@@ -142,7 +154,7 @@ class Rover:
             "mode": self.mode, "motion": self.motion, "reason": self.reason,
             "box": [WIDTH, HEIGHT], "crate": CRATE if self.scenario["crate"] else None,
             "rover": [self.x, self.y, self.heading, ROVER_RADIUS],
-            "path": self.path, "collisions": self.collisions,
+            "path": self.path, "collisions": self.collisions, "first_motion_at": self.first_motion_at,
             "tof_mm": round(self.last_range * 1000) if self.tof_fresh(now) else None,
             "sample_age_ms": round((now - self.sampled_at) * 1000)
             if self.sampled_at is not None else None,

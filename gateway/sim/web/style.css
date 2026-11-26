@@ -32,6 +32,9 @@ canvas { display: block; width: 100%; height: auto; aspect-ratio: 13 / 8; backgr
 .readings div + div { border-left: 1px solid var(--line); }
 dt { font-size: .82rem; }
 dd { font-size: clamp(1rem, 2.2vw, 1.45rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+.camera-feed { margin: 0; padding: 13px 20px; border-top: 1px solid var(--line); }
+.camera-feed figcaption { color: var(--muted); margin-bottom: 6px; font-size: .85rem; }
+.camera-feed img { display: block; width: min(100%, 320px); height: auto; image-rendering: pixelated; }
 .console { padding: 16px; border: 1px solid var(--line); background: var(--panel); border-radius: 16px; }
 button { background: #263546; color: inherit; border: 1px solid #526279; border-radius: 8px; min-height: 44px; font: inherit; font-weight: 650; cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--signal); }

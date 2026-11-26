@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from model import Rejected, Rover
+from bottle_scene import BottleRover, IMAGE_HEIGHT, IMAGE_WIDTH, as_png, render
 
 STATIC = Path(__file__).with_name("web")
 ASSETS = {
@@ -20,8 +21,8 @@ ASSETS = {
 class SimServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, port):
-        self.rover = Rover(time.monotonic())
+    def __init__(self, port, model=Rover):
+        self.rover = model(time.monotonic())
         self.lock = threading.Lock()
         self.closed = threading.Event()
         super().__init__(("127.0.0.1", port), Handler)
@@ -63,6 +64,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_bytes(status, "application/json", json.dumps(data).encode())
 
     def do_GET(self):
+        path = self.path.split("?", 1)[0]
         if self.path in ASSETS:
             name, content_type = ASSETS[self.path]
             self.send_bytes(200, content_type, (STATIC / name).read_bytes())
@@ -70,6 +72,16 @@ class Handler(BaseHTTPRequestHandler):
             with self.server.lock:
                 data = json.dumps(self.server.rover.snapshot(time.monotonic())).encode()
             self.send_bytes(200, "application/json", data)
+        elif (path in ("/api/camera.ppm", "/api/camera.png")
+              and isinstance(self.server.rover, BottleRover)):
+            with self.server.lock:
+                pose = self.server.rover.frame_source()
+            rgb = render(*pose)
+            if path.endswith(".png"):
+                self.send_bytes(200, "image/png", as_png(rgb))
+            else:
+                header = f"P6\n{IMAGE_WIDTH} {IMAGE_HEIGHT}\n255\n".encode()
+                self.send_bytes(200, "image/x-portable-pixmap", header + rgb)
         else:
             self.send_json(404, {"error": "not_found"})
 
@@ -111,6 +123,10 @@ class Handler(BaseHTTPRequestHandler):
                 return {"lease": rover.arm(request.get("mode"), now)}
             if action == "pulse":
                 rover.pulse(request.get("lease"), request.get("seq"), request.get("direction"), now)
+            elif action == "release":
+                if rover.lease is None or request.get("lease") != rover.lease:
+                    raise Rejected("lease_expired")
+                rover.stop("operator_stop", now)
             elif action == "stop":
                 rover.stop("operator_stop", now)
             elif action == "reset":
@@ -125,8 +141,9 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--bottles", action="store_true", help="open the camera and bottle scene")
     args = parser.parse_args()
-    with SimServer(args.port) as server:
+    with SimServer(args.port, BottleRover if args.bottles else Rover) as server:
         print(f"http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()
