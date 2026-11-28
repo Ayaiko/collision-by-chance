@@ -48,3 +48,18 @@ Branch: `feat/rover-v1-contracts` (แตกจาก `docs/symbol-search-archit
 - ทดสอบ `PySerialTransport` กับพอร์ตจริง — ไม่มี pyserial และไม่มีบอร์ด (โค้ด import แบบ lazy, ยังไม่เคยรัน)
 - CI บน GitHub ยังไม่เคยรัน: workflow ใช้ g++ + `-Wshadow -Wconversion` ซึ่งตรวจในเครื่องด้วย clang เท่านั้น
 - ไม่มี motor output ใด ๆ
+
+## Slice 2 — Pi gateway adapters + mocks (2026-11-29)
+
+| สิ่งที่ทำ | ไฟล์ | หลักฐาน |
+|---|---|---|
+| `Bmp280Adapter` (Pa→hPa ครั้งเดียว, ตรวจช่วง datasheet, error → invalid/null), `FakeEnvironmentSensor` | `gateway/rover_v1/pi_adapters.py` | `tests/contracts/test_pi_adapters.py` |
+| `load_keymap` (ต้องมี keymap จริง ไม่มีค่า default), `IRMissionDecoder` (repeat ไม่ start/select, repeat ของ STOP ยังหยุด, protocol/address อื่นถูกละเลย), `FakeIRReceiver` | เดียวกัน | เดียวกัน |
+| `ReplayCamera`, `FakeCamera` (clock ฉีดเข้า), `CameraMonitor` (no_frame/stale/error, ปฏิเสธ frame ซ้ำหรือย้อนเวลา) | เดียวกัน | เดียวกัน |
+
+RED (ไม่มีโมดูล) → 1 fail → ตรวจแล้วพบว่า **test เขียนผิด** (frame ที่ถูกมองว่า "เก่า" จริง ๆ ใหม่กว่า frame ล่าสุด) จึงแก้ test ให้ตรวจสิ่งที่ตั้งใจ (frame ที่ถ่ายก่อน frame ล่าสุดต้องถูกปฏิเสธ) — ไม่ได้ลดความเข้มของ assertion → GREEN 17 tests
+แก้ test อีกจุดก่อนรัน: ปุ่ม STOP หลายปุ่มต้อง**อนุญาต** (ปลอดภัยกว่า) แต่ START/select ซ้ำต้องปฏิเสธ
+
+Regression: `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exit 0 (contracts 86, sim 7, gesture 4, voice 3, C++ 2/2)
+
+**Pending:** wrapper driver จริง (smbus2/Adafruit BMP280, gpio-ir/LIRC, Picamera2) และ smoke test บน Pi จริง; keymap จริงต้องอ่านจากรีโมตด้วย `tests/08_ky022_test` หรือ ir-keytable ก่อน
