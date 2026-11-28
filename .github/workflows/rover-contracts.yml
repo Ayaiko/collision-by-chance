@@ -19,4 +19,5 @@ jobs:
       - run: python scripts/check-rover-v1.py
       - run: g++ -std=c++17 -Wall -Wextra -Werror tests/contracts/cpp_ports_smoke.cpp -o /tmp/rover-ports-smoke && /tmp/rover-ports-smoke
       - run: g++ -std=c++17 -Wall -Wextra -Werror -Wshadow -Wconversion tests/contracts/cpp_wire_test.cpp firmware/rover_v1/src/wire.cpp -o /tmp/rover-wire-test && /tmp/rover-wire-test .
+      - run: g++ -std=c++17 -Wall -Wextra -Werror -Wshadow -Wconversion tests/contracts/cpp_safety_test.cpp firmware/rover_v1/src/safety.cpp firmware/rover_v1/src/wire.cpp -o /tmp/rover-safety-test && /tmp/rover-safety-test
       - run: git diff --check

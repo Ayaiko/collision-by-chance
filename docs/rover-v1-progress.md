@@ -98,3 +98,14 @@ Regression: `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exi
 Regression: exit 0 (contracts 139, sim 7, gesture 4, voice 3, C++ 2/2)
 
 **Pending:** adapter Mosquitto จริง (paho), ACL/loopback, ThingsBoard HTTPS sender + credentials (`rover01`/`gateway01`), dashboard, buffer แบบ durable บนดิสก์ (ตอนนี้อยู่ในหน่วยความจำ)
+
+## Slice 6 (ส่วน portable) — node safety controller (2026-11-29)
+
+`firmware/rover_v1/include/safety.hpp`, `firmware/rover_v1/src/safety.cpp`: `SafetyController` เป็นผู้เดียวที่เรียก `MotorDriver::apply`; constructor เรียก `disable()` (safe boot); arm ไม่ขยับมอเตอร์; drive รับเฉพาะ FORWARD ≤ 25%; duplicate seq ไม่ต่อ lease; หยุดเมื่อ lease หมด, sensor stale/invalid, ระยะ ≤ 350 mm, KY-032 เจอวัตถุ, เอียง > 15° หรือมุมไม่มีค่า, malformed, link lost, driver fault, wrong boot/session; session/recent-seq เก็บแบบ bounded (8/16)
+
+`tests/contracts/cpp_safety_test.cpp`: ทุกกรณีใน `GateTests` ของ oracle Python ถูก port มา + กรณีเฉพาะ node (link lost, driver fault, unknown observed seq, arm ซ้ำ, constructor ปิดมอเตอร์) — RED (ไม่มี header) → compile error (ลืม `<initializer_list>` ใน test) → PASS
+Mutation check: ลบการกัน duplicate seq → 3 failures; ลบ `disable()` ตอน boot → 2 failures
+
+Regression: exit 0 (contracts 139, sim 7, gesture 4, voice 3, C++ 3/3)
+
+**Pending (ห้ามทำเองอัตโนมัติ):** MotorDriver จริง + GPIO/PWM (ยังไม่เลือก driver), Arduino main loop ที่เชื่อม HAL + codec + safety, cross-compile, ทดสอบยกล้อ — ต้องได้รับอนุญาตจากผู้ควบคุมและมี physical cutoff ก่อน; ค่าธรณี 350 mm / 300 ms / 15° / 25% ยังไม่ได้ calibrate

@@ -18,6 +18,8 @@ SUITES = ('tests/contracts', 'gateway/sim', 'gateway/gesture', 'gateway/voice')
 CPP_TESTS = (
     ('cpp_ports_smoke', ['tests/contracts/cpp_ports_smoke.cpp'], []),
     ('cpp_wire_test', ['tests/contracts/cpp_wire_test.cpp', 'firmware/rover_v1/src/wire.cpp'], [str(ROOT)]),
+    ('cpp_safety_test', ['tests/contracts/cpp_safety_test.cpp', 'firmware/rover_v1/src/safety.cpp',
+                         'firmware/rover_v1/src/wire.cpp'], []),
 )
 CXXFLAGS = ['-std=c++17', '-Wall', '-Wextra', '-Werror']
 
