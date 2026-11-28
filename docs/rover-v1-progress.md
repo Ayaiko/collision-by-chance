@@ -84,3 +84,17 @@ Regression: `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exi
 Regression: `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exit 0 (contracts 118, sim 7, gesture 4, voice 3, C++ 2/2)
 
 **ข้อจำกัด:** ผลฉากเป็น simulation เท่านั้น ไม่ใช่หลักฐานการวิ่งจริง; ยังไม่มี stop-turn-scan/backtracking (ต้องมี clearance test จริงและหลักฐานตำแหน่งทางแยกก่อน); ยังไม่มี E2E ที่มี node จำลองตอบ status ผ่าน serial (ทดสอบ CommandOwner กับ bridge + status ที่ป้อนเอง)
+
+## Slice 5 — rover/v1 MQTT mapping + cloud sync (2026-11-29)
+
+| สิ่งที่ทำ | ไฟล์ |
+|---|---|
+| `EventMapper`: telemetry → 4 node topics, status → control/status, hello → heartbeat, link_lost → heartbeat `connected:false`, gateway/AI/mission events ตรวจ field ตาม `mqtt-topics.json`; ค่าที่ invalid เป็น null; ปฏิเสธ command frame, topic `command`, และ legacy namespace `rover/...`; `simulated` ต้องระบุชัดเสมอ | `gateway/rover_v1/events.py` |
+| `EventPublisher` (QoS 0 node/heartbeat, QoS 1 events, ไม่ retain), `FakeEventBus` | เดียวกัน |
+| `CloudSync`: enqueue ไม่ทำ I/O, downsample telemetry ต่อ (device, topic), event ไม่ downsample, dedupe event_id, จำกัดจำนวน/ไบต์ (ทิ้ง telemetry เก่าสุดก่อน), flush แยกต่อ device, backoff แบบทวีคูณมีเพดาน, ไม่มีช่องทางรับคำสั่ง; `thingsboard_payload` ใช้ timestamp เดิม | `gateway/rover_v1/cloud_sync.py` |
+
+`tests/contracts/test_events_cloud.py`: RED (ไม่มีโมดูล) → 1 error: test เรียก `gateway_event` โดยไม่ส่ง `simulated` (TypeError มาก่อน ValueError ที่ต้องการทดสอบ) → แก้ test ให้ส่ง `simulated` และ**เพิ่ม** assertion ว่าการไม่ระบุ `simulated` ต้อง error (ไม่ใส่ค่า default ใน code) → GREEN 21 tests
+
+Regression: exit 0 (contracts 139, sim 7, gesture 4, voice 3, C++ 2/2)
+
+**Pending:** adapter Mosquitto จริง (paho), ACL/loopback, ThingsBoard HTTPS sender + credentials (`rover01`/`gateway01`), dashboard, buffer แบบ durable บนดิสก์ (ตอนนี้อยู่ในหน่วยความจำ)
