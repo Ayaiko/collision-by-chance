@@ -1,0 +1,1 @@
+{"version":1,"input":{"width":64,"height":64,"channels":3,"color_order":"RGB","dtype":"uint8"},"labels":["green_circle","red_triangle","blue_square","unknown"],"target_labels":["green_circle","red_triangle","blue_square"],"model_status":"untrained","normalization":"must be declared in model manifest after export; do not infer"}

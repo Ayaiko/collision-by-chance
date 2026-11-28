@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "namespace": "rover/v1",
+  "topics": {
+    "rover/v1/node/distance": {"publisher":"serial_bridge","fields":["distance_mm","valid","sample_ms","reason"]},
+    "rover/v1/node/motion": {"publisher":"serial_bridge","fields":["accel_x_ms2","accel_y_ms2","accel_z_ms2","gyro_x_rad_s","gyro_y_rad_s","gyro_z_rad_s","roll_deg","pitch_deg","valid","sample_ms","reason"]},
+    "rover/v1/node/light": {"publisher":"serial_bridge","fields":["light_raw","valid","sample_ms","reason"]},
+    "rover/v1/node/obstacle": {"publisher":"serial_bridge","fields":["detected","valid","sample_ms","reason"]},
+    "rover/v1/gateway/environment": {"publisher":"bmp280_adapter","fields":["temperature_c","pressure_hpa","valid"]},
+    "rover/v1/gateway/ir": {"publisher":"ir_adapter","fields":["protocol","address","command","repeat","event"]},
+    "rover/v1/ai/detection": {"publisher":"symbol_inference","fields":["frame_id","label","confidence","bbox_xyxy","inference_ms","fps","valid"]},
+    "rover/v1/mission/status": {"publisher":"mission_manager","fields":["mission_id","state","target_class","reason"]},
+    "rover/v1/control/status": {"publisher":"serial_bridge","fields":["command_id","actual_action","motor_enabled","accepted","reason"]},
+    "rover/v1/device/heartbeat": {"publisher":"serial_bridge","fields":["connected","boot_id"]}
+  },
+  "motion_command_transport": "single in-process mission manager to serial bridge; no MQTT or cloud command subscriber in initial v1",
+  "common_fields": ["device_id","event_id","received_utc_ms","simulated"],
+  "serial_source_fields": ["boot_id","seq","uptime_ms"],
+  "retention": "telemetry and events non-retained; connectivity only may be retained with last-will",
+  "status": "proposed; publisher mapping tests and broker ACL pending"
+}

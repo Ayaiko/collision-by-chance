@@ -1,0 +1,47 @@
+test_arm_no_motion (test_v1.GateTests.test_arm_no_motion) ... ok
+test_boot_idle (test_v1.GateTests.test_boot_idle) ... ok
+test_distance_stop (test_v1.GateTests.test_distance_stop) ... ok
+test_drive_and_timeout (test_v1.GateTests.test_drive_and_timeout) ... ok
+test_duplicate_not_renewed (test_v1.GateTests.test_duplicate_not_renewed) ... ok
+test_excess_speed_locked (test_v1.GateTests.test_excess_speed_locked) ... ok
+test_fresh_frame_stale_sample (test_v1.GateTests.test_fresh_frame_stale_sample) ... ok
+test_invalid_distance (test_v1.GateTests.test_invalid_distance) ... ok
+test_ir_immediate_stop (test_v1.GateTests.test_ir_immediate_stop) ... ok
+test_malformed_stops (test_v1.GateTests.test_malformed_stops) ... ok
+test_new_session_requires_new_observation (test_v1.GateTests.test_new_session_requires_new_observation) ... ok
+test_no_motion_before_arm (test_v1.GateTests.test_no_motion_before_arm) ... ok
+test_old_session_not_reused (test_v1.GateTests.test_old_session_not_reused) ... ok
+test_recent_not_only_latest (test_v1.GateTests.test_recent_not_only_latest) ... ok
+test_slope_stop (test_v1.GateTests.test_slope_stop) ... ok
+test_stale_observed_seq (test_v1.GateTests.test_stale_observed_seq) ... ok
+test_stale_sensor (test_v1.GateTests.test_stale_sensor) ... ok
+test_stop_rejects_pre_stop_arm (test_v1.GateTests.test_stop_rejects_pre_stop_arm) ... ok
+test_stop_requires_no_session (test_v1.GateTests.test_stop_requires_no_session) ... ok
+test_turn_and_reverse_locked (test_v1.GateTests.test_turn_and_reverse_locked) ... ok
+test_wrong_boot (test_v1.GateTests.test_wrong_boot) ... ok
+test_wrong_session (test_v1.GateTests.test_wrong_session) ... ok
+test_boolean_counter (test_v1.WireTests.test_boolean_counter) ... ok
+test_chunked_and_multiple (test_v1.WireTests.test_chunked_and_multiple) ... ok
+test_duplicate_key (test_v1.WireTests.test_duplicate_key) ... ok
+test_extra_fields (test_v1.WireTests.test_extra_fields) ... ok
+test_float_counter (test_v1.WireTests.test_float_counter) ... ok
+test_future_sample (test_v1.WireTests.test_future_sample) ... ok
+test_invalid_sample_cannot_be_numeric (test_v1.WireTests.test_invalid_sample_cannot_be_numeric) ... ok
+test_invalid_sample_null (test_v1.WireTests.test_invalid_sample_null) ... ok
+test_malformed_resync (test_v1.WireTests.test_malformed_resync) ... ok
+test_nan_and_infinity (test_v1.WireTests.test_nan_and_infinity) ... ok
+test_overflow_resync (test_v1.WireTests.test_overflow_resync) ... ok
+test_rejected_duplicate_can_report_prior_applied_state (test_v1.WireTests.test_rejected_duplicate_can_report_prior_applied_state) ... ok
+test_roundtrip (test_v1.WireTests.test_roundtrip) ... ok
+test_status_cannot_claim_motion_without_session (test_v1.WireTests.test_status_cannot_claim_motion_without_session) ... ok
+test_topics_and_labels (test_v1.WireTests.test_topics_and_labels) ... ok
+test_ttl_bounds (test_v1.WireTests.test_ttl_bounds) ... ok
+test_wrong_units_or_missing_sensor (test_v1.WireTests.test_wrong_units_or_missing_sensor) ... ok
+test_wrong_version (test_v1.WireTests.test_wrong_version) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.035s
+
+OK
+
+Native C++17 port smoke test: PASS (no GPIO / hardware / cross-compile)
