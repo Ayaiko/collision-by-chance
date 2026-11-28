@@ -75,13 +75,13 @@ flowchart TB
 
 | อุปกรณ์ | หน้าที่ | อยู่ที่ | Interface | MQTT topic |
 |---|---|---|---|---|
-| [VL53L0X](sensors/vl53l0x.md) | ระยะหน้า, ทางตัน, ระยะปลอดภัย | ESP32 | I²C 0x29 | `rover/node/distance` |
-| [MPU6050](sensors/mpu6050.md) | ความเร่ง, อัตราหมุน, roll/pitch | ESP32 | I²C 0x68/0x69 | `rover/node/motion` |
-| [KY-018](sensors/ky-018.md) | แสงสัมพัทธ์, อุโมงค์มืด | ESP32 | ADC | `rover/node/light` |
-| [KY-032](sensors/ky-032.md) | สิ่งกีดขวางระยะประชิด (safety สำรอง) | ESP32 | GPIO | `rover/node/obstacle` |
-| [BMP280](sensors/bmp280.md) | อุณหภูมิ, ความกดอากาศ | Pi | I²C 0x76/0x77 | `rover/gateway/environment` |
-| [KY-022](sensors/ky-022.md) | รับรีโมต IR เลือกภารกิจ/เริ่ม/หยุด | Pi | GPIO | `rover/gateway/ir` |
-| [Camera](sensors/camera.md) | ภาพสัญลักษณ์ | Pi | CSI | `rover/ai/detection` |
+| [VL53L0X](sensors/vl53l0x.md) | ระยะหน้า, ทางตัน, ระยะปลอดภัย | ESP32 | I²C 0x29 | `rover/v1/node/distance` |
+| [MPU6050](sensors/mpu6050.md) | ความเร่ง, อัตราหมุน, roll/pitch | ESP32 | I²C 0x68/0x69 | `rover/v1/node/motion` |
+| [KY-018](sensors/ky-018.md) | แสงสัมพัทธ์, อุโมงค์มืด | ESP32 | ADC | `rover/v1/node/light` |
+| [KY-032](sensors/ky-032.md) | สิ่งกีดขวางระยะประชิด (safety สำรอง) | ESP32 | GPIO | `rover/v1/node/obstacle` |
+| [BMP280](sensors/bmp280.md) | อุณหภูมิ, ความกดอากาศ | Pi | I²C 0x76/0x77 | `rover/v1/gateway/environment` |
+| [KY-022](sensors/ky-022.md) | รับรีโมต IR เลือกภารกิจ/เริ่ม/หยุด | Pi | GPIO | `rover/v1/gateway/ir` |
+| [Camera](sensors/camera.md) | ภาพสัญลักษณ์ | Pi | CSI | `rover/v1/ai/detection` |
 
 ESP32 4 ตัว + Pi 2 ตัว = 6 โมดูล, I²C 3 ตัว (VL53L0X, MPU6050, BMP280) — การนับตามเกณฑ์ยังต้องยืนยันกับผู้สอน
 

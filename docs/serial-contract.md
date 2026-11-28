@@ -1,5 +1,9 @@
 # USB Serial contract: ESP32 ↔ Raspberry Pi
 
+> **SUPERSEDED (2026-11-29) — ร่างก่อนหน้า ไม่ใช่สัญญาที่ใช้จริง.** สัญญาที่ใช้คือ v1: [rover-v1-interfaces.md](rover-v1-interfaces.md), [`shared/rover_v1/serial.schema.json`](../shared/rover_v1/serial.schema.json), [`shared/rover_v1/mqtt-topics.json`](../shared/rover_v1/mqtt-topics.json)
+> ความต่างหลัก: frame แยกชนิด `hello`/`telemetry`/`status`/`arm`/`drive`/`stop` (ไม่ใช่ `type:"distance"` รายเซนเซอร์), `command_id` เป็น string, namespace `rover/v1/...`, gyro หน่วย **rad/s**, **ไม่มี** `rover/control/command` บน MQTT (mission → bridge แบบ in-process), ESP32 รับเฉพาะ FORWARD ≤ 25% ใน bench policy แรก
+
+
 > **สถานะ: proposed** — ยังไม่มี firmware หรือ serial bridge ที่ใช้สัญญานี้ ตัวอย่างทั้งหมดเป็น schema ไม่ใช่ค่าที่วัดจริง
 > ที่มา: [architecture.md §5.1](architecture.md) · แทนที่การต่อ Wi-Fi MQTT ตรงจาก ESP32 ([legacy](legacy/mqtt-wifi-bench.md))
 

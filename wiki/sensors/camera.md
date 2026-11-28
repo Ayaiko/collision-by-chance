@@ -24,10 +24,11 @@ updated: 2026-11-29
 
 ## ข้อมูลที่ได้ / MQTT
 ภาพอยู่ในเครื่องเท่านั้น (ไม่ส่งผ่าน serial, ไม่สตรีมขึ้น cloud โดยค่าเริ่มต้น)
-ผลลัพธ์: `rover/ai/detection` → `target_class`, `detected_class`, `confidence`, `bbox`, `fps`, `inference_ms`, `frame_id`, `valid`
+ผลลัพธ์: `rover/v1/ai/detection` → `frame_id`, `label`, `confidence`, `bbox_xyxy`, `inference_ms`, `fps`, `valid`
 
 ## สิ่งที่มีในรีโป
-[gateway/camera/record_wall.py](../../gateway/camera/record_wall.py) — อัดคลิปจาก CSI (`rpicam-vid`) หรือ USB (ffmpeg) ใช้เก็บข้อมูลฝึกได้
+- `gateway/rover_v1/pi_adapters.py` `ReplayCamera`, `FakeCamera`, `CameraMonitor` (no_frame/stale/error) — tested (unit); Picamera2 adapter ยัง pending
+- [gateway/camera/record_wall.py](../../gateway/camera/record_wall.py) — อัดคลิปจาก CSI (`rpicam-vid`) หรือ USB (ffmpeg) ใช้เก็บข้อมูลฝึกได้
 
 ## ยังต้องยืนยัน
 รุ่นกล้อง/สายแพ, Picamera2 บน Pi รุ่นที่ใช้, ตำแหน่ง/มุมติดตั้ง, ความละเอียดและ FPS ที่ใช้จริง

@@ -14,3 +14,9 @@
 - ปิด open question ตำแหน่ง KY-018/BMP280 ด้วย ADR-08
 - docs: เพิ่ม serial-contract, mqtt-contract ใหม่, diagrams/ (PNG + .mmd); ย้ายสัญญาเดิมไป docs/legacy/mqtt-wifi-bench.md; ปรับ wiring, README, gateway/README; ติดป้าย legacy ที่ sim/gesture/voice
 - ไม่มีการเปลี่ยนผลทดสอบเดิม และไม่มีผลทดสอบใหม่
+
+## [2026-11-29] ingest | interface kit v1 + implementation slices 0–6 (software)
+- แหล่งใหม่: `docs/rover-v1-interfaces.md`, `shared/rover_v1/*` (kit), ผลรันใน `docs/rover-v1-progress.md`
+- เขียนใหม่: architecture/communication (serial v1, rover/v1 topics, ThingsBoard), navigation (states v1, CommandOwner)
+- อัปเดต: sensors/* (topic + field v1, สิ่งที่มีในรีโป), history (commit v1), testing (automated suites), roadmap (สถานะ slice), legacy (ร่าง serial/MQTT, SCAN/BACKTRACK), open-questions #17–22, index, AGENTS
+- ไม่มีผลฮาร์ดแวร์ใหม่ — ทุกผลเป็น unit/mock/sim/native C++

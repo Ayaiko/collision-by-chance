@@ -32,3 +32,11 @@ updated: 2026-11-29
 14. สถานะบัญชี ThingsBoard และ device `rover01`, `gateway01`
 15. จะย้ายไฟล์ตามโครงรีโปใหม่ไหม (`gateway/sim` → `simulator/`, `install-broker.py` → `gateway/mosquitto/`, สร้าง `firmware/esp32/`, `shared/`, `training/`)
 16. จะเก็บ, ย้ายไป `legacy/`, หรือลบ `gateway/gesture`, `gateway/voice`, `tests/09`, `tests/10` และ `roverctl.py` — ตอนนี้ติดป้าย legacy ไว้เฉย ๆ
+
+## จากการ implement v1 (2026-11-29)
+17. เลือกบอร์ด ESP32 สุดท้ายและติดตั้ง toolchain (arduino-cli/PlatformIO) เพื่อ cross-compile `firmware/rover_v1` + เขียน HAL
+18. CI workflow `.github/workflows/rover-contracts.yml` ยังไม่เคยรันบน GitHub (g++ + `-Wconversion` ตรวจด้วย clang ในเครื่องเท่านั้น)
+19. เครื่อง macOS นี้: SDK ค่าเริ่มต้น (27.0) ใหม่กว่า linker — ต้องใช้ `SDKROOT=MacOSX26.5.sdk` หรืออัปเดต Command Line Tools
+20. ThingsBoard: URL ของ instance ที่ใช้, plan/quota, สร้าง dashboard; API key ที่ส่งในแชตควร revoke
+21. ค่าธรณี bench (350 mm, 300 ms, 15°, 25%, confirm 3 frames/1000 ms, confidence 0.7) ต้อง calibrate จากการวัดจริง
+22. จะ merge `docs/symbol-search-architecture` ก่อน แล้ว rebase `feat/rover-v1-contracts` หรือรวมเป็น PR เดียว

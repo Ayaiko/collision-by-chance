@@ -27,4 +27,8 @@ updated: 2026-11-29
 | แบต 3,000–4,000 mAh | ค่าประมาณเดิม | ต้องคำนวณใหม่เมื่อมี Pi บนรถ | ADR-01 |
 | โดรน, FlyVis, มอเตอร์/ใบพัดโดรนเดิม | แนวคิดก่อนหน้า | รถ 4 ล้อ | ขอบเขตใหม่ |
 
+| ร่างสัญญา serial: frame ต่อเซนเซอร์ (`type:"distance"`), `command_id` เป็นตัวเลข, `FORWARD`+`speed_pct` ไม่มี arm แยก | `docs/serial-contract.md` (ร่าง 2026-11-29) | serial v1: `hello`/`telemetry`/`arm`/`drive`/`stop`/`status` ใน `shared/rover_v1/serial.schema.json` | interface kit v1 |
+| ร่าง MQTT: namespace `rover/...`, gyro `_dps`, `rover/control/command` บน MQTT | `docs/mqtt-contract.md` (ร่าง 2026-11-29) | `rover/v1/...`, gyro `_rad_s`, ไม่มี command topic (mission → bridge in-process) | interface kit v1 |
+| state machine มี SCAN/BACKTRACK | `docs/architecture.md §7` | v1: IDLE/READY/EXPLORE/VERIFY/FOUND/BLOCKED/FAULT/STOPPED; SCAN/BACKTRACK เลื่อนไปหลังทดสอบการหมุนจริง | rover-v1-interfaces §5 |
+
 หมายเหตุ: ไม่มีไฟล์ของ `rover-backend-starter` (เช่น `backend/contract.py`) ในรีโปนี้ — ข้อมูลแถวที่อ้าง starter มาจาก [§9 ของเอกสารสถาปัตยกรรม](raw/2026-11-29-rover-architecture.md) เท่านั้น

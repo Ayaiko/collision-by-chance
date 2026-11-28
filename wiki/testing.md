@@ -25,6 +25,27 @@ updated: 2026-11-29
 
 ระดับการทดสอบที่ควรไล่: unit → mock/sim → bench (ยกล้อ) → floor (ความเร็วต่ำ) → mission
 
+## Automated tests ของ v1 (ไม่ต้องมีฮาร์ดแวร์)
+
+คำสั่งเดียว: `python scripts/check-rover-v1.py` (ดู [progress](../docs/rover-v1-progress.md) สำหรับผลรันแต่ละครั้ง)
+
+| Suite | ครอบคลุม | ระดับ |
+|---|---|---|
+| `tests/contracts/test_v1.py` (kit) | wire codec + safety oracle (`Gate`) | unit |
+| `test_fixtures.py` | golden NDJSON ใช้ร่วม Python/C++ | contract |
+| `test_serial_bridge.py` | framing, reboot, seq, link timeout, arm→drive gate, discovery | unit (FakeTransport) |
+| `test_pi_adapters.py` | BMP280, IR keymap/decoder, camera replay/monitor | unit (driver จำลอง) |
+| `test_model_manifest.py` | class order/input/normalization/metrics | unit |
+| `test_mission.py` | state machine, navigator, corridor scenes, CommandOwner | unit + sim |
+| `test_events_cloud.py` | rover/v1 mapping, QoS/retain, CloudSync bounds/backoff | unit |
+| `test_thingsboard.py` | provisioning, token file, HTTP sender | unit (HTTP จำลอง) |
+| `cpp_wire_test.cpp` | C++ encode = golden byte-exact, decode ปฏิเสธ invalid ทุกบรรทัด, LineReader | native C++ |
+| `cpp_safety_test.cpp` | SafetyController ทุกกรณีของ oracle + link lost/driver fault | native C++ (fake motor) |
+| legacy `gateway/{sim,gesture,voice}` | ต้องผ่านต่อไป | unit/sim |
+
+ผลล่าสุด: exit 0 — contracts 148, sim 7, gesture 4, voice 3, C++ 3/3 (macOS, `SDKROOT=MacOSX26.5.sdk`) · **CI บน GitHub ยังไม่เคยรัน**
+ทุกอย่างข้างบน**ไม่ใช่**หลักฐานฮาร์ดแวร์ — T01–T10 ยังเป็น pending ทั้งหมด
+
 ## ผลทดสอบที่มีจริงแล้ว (ก่อนสถาปัตยกรรมใหม่)
 รายละเอียดใน [history](history.md) — สรุป:
 

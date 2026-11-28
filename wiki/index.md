@@ -34,6 +34,11 @@ wiki ความรู้ของโปรเจกต์ **Autonomous Symbol 
 - [history](history.md) — งานที่ทำแล้วรายคอมมิตพร้อมหลักฐาน
 - [legacy](legacy.md) — การตัดสินใจที่ถูกแทนที่
 
+## สัญญาและหลักฐาน v1 (นอก wiki)
+- [rover-v1-interfaces](../docs/rover-v1-interfaces.md) — สัญญา v1 ที่ใช้จริง (interface, serial, MQTT, work packages)
+- [rover-v1-progress](../docs/rover-v1-progress.md) — ผลรันจริงของแต่ละ slice
+- [thingsboard-setup](../docs/thingsboard-setup.md) — ตั้งค่า device บน ThingsBoard
+
 ## Raw sources
 - [2026-11-29-rover-architecture](raw/2026-11-29-rover-architecture.md) — สถาปัตยกรรม PoC ล่าสุด (แหล่งหลัก)
 - [2026-11-29-sensor-spec](raw/2026-11-29-sensor-spec.md) — รายการเซนเซอร์และอุปกรณ์รุ่นก่อน

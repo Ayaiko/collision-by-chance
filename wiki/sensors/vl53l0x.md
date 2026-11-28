@@ -33,7 +33,7 @@ I²C 100 kHz ร่วมกับ [MPU6050](mpu6050.md) ถ้าเปลี�
 `distance_mm` + `valid` (valid เมื่อ driver คืน 0 และ `RangeStatus == 0`) — ค่าไม่ valid ส่ง `null`, ห้ามปลอมระยะ
 
 ## MQTT / Serial
-NDJSON `type:"distance"` → bridge → `rover/node/distance` `{distance_mm, valid}` ([communication](../architecture/communication.md)) · อัตราเสนอ 10–20 Hz
+NDJSON `type:"telemetry"` → `samples.distance` (mm, 0–4000, invalid = null + reason) → bridge → `rover/v1/node/distance` `{distance_mm, valid, sample_ms, reason}` ([communication](../architecture/communication.md)) · อัตราเสนอ 10–20 Hz
 
 ## สิ่งที่มีในรีโป
 [tests/03_vl53l0x_test](../../tests/03_vl53l0x_test/03_vl53l0x_test.ino) — `Adafruit_VL53L0X` อ่านทุก 200 ms พิมพ์ข้อความ (ยังไม่ใช่ NDJSON)

@@ -1,41 +1,34 @@
 flowchart LR
     subgraph PUB[Publishers]
         direction TB
-        P1[ESP32<br/>via USB Serial bridge]
-        P2[Pi gateway sensors<br/>BMP280 · KY-022]
+        P1[USB Serial bridge<br/>ESP32 frames]
+        P2[Pi gateway adapters<br/>BMP280 · KY-022]
         P3[Pi inference<br/>OpenCV + CNN]
         P4[Mission manager]
     end
 
-    subgraph TOP[Local Mosquitto topics on Pi]
+    subgraph TOP[Local Mosquitto — rover/v1 event topics]
         direction TB
-        T1[rover/node/distance<br/>rover/node/motion<br/>rover/node/light<br/>rover/node/obstacle<br/>rover/device/heartbeat<br/>rover/control/status]
-        T2[rover/gateway/environment<br/>rover/gateway/ir]
-        T3[rover/ai/detection]
-        T4[rover/mission/status]
-        T5[rover/control/command<br/>not retained]
+        T1[rover/v1/node/distance<br/>rover/v1/node/motion<br/>rover/v1/node/light<br/>rover/v1/node/obstacle<br/>rover/v1/control/status<br/>rover/v1/device/heartbeat]
+        T2[rover/v1/gateway/environment<br/>rover/v1/gateway/ir]
+        T3[rover/v1/ai/detection]
+        T4[rover/v1/mission/status]
     end
 
     subgraph SUB[Subscribers]
         direction TB
-        C1[Mission manager<br/>+ navigation]
-        C2[USB Serial bridge<br/>→ ESP32 safety + motors]
-        C3[Cloud sync + buffer]
+        C1[Dashboard / logs]
+        C3[Cloud sync<br/>bounded queue]
     end
 
     P1 --> T1
     P2 --> T2
     P3 --> T3
     P4 --> T4
-    P4 --> T5
+    T1 & T2 & T3 & T4 --> C1
+    T1 & T2 & T3 & T4 --> C3
 
-    T1 --> C1
-    T2 --> C1
-    T3 --> C1
-    T5 --> C2
-    T1 --> C3
-    T2 --> C3
-    T3 --> C3
-    T4 --> C3
-
-    C3 ==>|HTTPS / MQTT over TLS<br/>v1/devices/me/telemetry| TB[(ThingsBoard Cloud<br/>rover01 · gateway01)]
+    P4 -. in-process only<br/>arm / drive / stop .-> P1
+    C3 ==>|HTTPS device token<br/>/api/v1/token/telemetry| TB[(ThingsBoard Cloud<br/>rover01 · gateway01)]
+    NOCMD[No MQTT or cloud<br/>motion command topic]:::note
+    classDef note fill:#fff4e5,stroke:#e0a040,color:#333

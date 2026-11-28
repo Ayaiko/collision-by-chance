@@ -3,6 +3,8 @@
 wiki นี้เก็บความรู้สะสมของโปรเจกต์ **Autonomous Symbol Search Rover** (รถสี่ล้อที่หาสัญลักษณ์บนกำแพงในเขาวงกตเอง — 2110575 IoT Systems and Digital Solutions, 2026/1)
 LLM เป็นผู้เขียนและดูแลหน้า wiki ส่วนคนเป็นผู้ป้อนแหล่งข้อมูลและตัดสินใจ
 
+กติกาการพัฒนาโค้ดอยู่ที่ [../AGENTS.md](../AGENTS.md) (contract-first, TDD, ห้ามเปิดมอเตอร์) — สัญญา v1 ที่ใช้จริง: [../docs/rover-v1-interfaces.md](../docs/rover-v1-interfaces.md) และ `../shared/rover_v1/*.json`; หลักฐานการรัน: [../docs/rover-v1-progress.md](../docs/rover-v1-progress.md)
+
 แหล่งอ้างอิงหลักของสถาปัตยกรรม: [raw/2026-11-29-rover-architecture.md](raw/2026-11-29-rover-architecture.md) (snapshot) และ [../docs/architecture.md](../docs/architecture.md) (ฉบับที่แก้ต่อได้ในรีโป)
 
 ## โครงสร้าง

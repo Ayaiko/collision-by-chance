@@ -7,6 +7,21 @@ updated: 2026-11-29
 
 # Development roadmap
 
+## Work packages ของสัญญา v1 ([rover-v1-interfaces.md §6](../docs/rover-v1-interfaces.md))
+
+| Slice | งาน | สถานะ (2026-11-29) | ที่ยังค้าง |
+|---|---|---|---|
+| 0 | baseline, overlay kit, pinned skills | **done** — tested (unit) | CI บน GitHub ยังไม่รัน |
+| 1 | serial codec C++/Python + bridge + HAL | **ส่วน software done** — tested (unit + native C++) | Arduino HAL, compile บอร์ดจริง, พอร์ตจริง |
+| 2 | Pi BMP280/IR/camera adapters + mocks | **ส่วน software done** — tested (unit) | driver จริง, Picamera2, smoke test บน Pi |
+| 3 | dataset, classifier, OpenCV ROI, manifest | **manifest เท่านั้น** — tested (unit) | ทั้งหมดที่เหลือ (ไม่มีภาพ/OpenCV/TFLite) |
+| 4 | mission, navigator, simulated scenes | **done (forward-only)** — tested (unit + sim) | stop-turn-scan, E2E กับ node จำลองผ่าน serial |
+| 5 | MQTT mapping + cloud sync | **mapping/queue done** — tested (unit); ThingsBoard provisioning พร้อมให้ผู้ใช้รัน | paho adapter, ACL, ThingsBoard จริง, dashboard, durable spool |
+| 6 | firmware safety + motor driver | **SafetyController portable done** — tested (native C++) | MotorDriver จริง, GPIO, Arduino loop, ทดสอบยกล้อ (ต้องได้รับอนุญาต) |
+| 7 | integration + evaluation | pending | ทั้งหมด |
+
+## แผนเดิมตามเอกสารสถาปัตยกรรม
+
 กำหนดส่ง slide/video: **2 ธันวาคม 2026, 09:00** ([requirements](requirements.md))
 
 | # | ขั้น | สถานะ | งานย่อยที่ยังค้าง |
@@ -22,8 +37,8 @@ updated: 2026-11-29
 ## โครงรีโปเป้าหมาย (proposed)
 
 ```text
-firmware/esp32/          # sensors, NDJSON, motor controller, safety      — ยังไม่มี (มีแค่ firmware/.gitkeep)
-gateway/serial_bridge/   # serial ↔ MQTT                                    — ยังไม่มี
+firmware/rover_v1/       # ports.hpp, wire codec, SafetyController         — มีแล้ว (portable C++, ยังไม่มี HAL)
+gateway/rover_v1/        # contract, bridge, adapters, mission, events, cloud — มีแล้ว (แทน serial_bridge/ ฯลฯ)
 gateway/sensors/         # BMP280, IR decoder                               — ยังไม่มี
 gateway/camera/          # Picamera2 capture                                — มี record_wall.py
 gateway/vision/          # OpenCV ROI + CNN inference                       — ยังไม่มี
@@ -31,7 +46,7 @@ gateway/navigation/      # planner, mission state machine                   — 
 gateway/cloud_sync/      # ThingsBoard publisher, buffer                    — ยังไม่มี
 gateway/mosquitto/       # broker + ACL                                     — ตอนนี้คือ gateway/install-broker.py
 training/                # dataset, training, export (laptop)               — ยังไม่มี
-shared/                  # serial/MQTT schemas, class mapping               — ยังไม่มี
+shared/rover_v1/         # serial schema, MQTT topics, classes, fixtures      — มีแล้ว
 simulator/               # mock data, ไม่ขับมอเตอร์จริง                    — ตอนนี้คือ gateway/sim
 tests/                   # unit, bench, integration, evaluation             — มี bench sketch 01–10
 docs/                    # wiring, setup, architecture, results             — มี

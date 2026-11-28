@@ -1,67 +1,66 @@
 ---
 id: communication
 type: architecture
-design: proposed
-implementation: "ยังไม่มี serial bridge, ไม่มี firmware NDJSON, ไม่มี cloud sync — broker setup และ roverctl.py มีแต่เป็นของสัญญาเดิม (legacy)"
-sources: [../raw/2026-11-29-rover-architecture.md, ../../docs/serial-contract.md, ../../docs/mqtt-contract.md]
+design: proposed (v1 contract)
+implementation: "codec Python/C++, serial bridge, event mapping, cloud sync, ThingsBoard sender — tested (unit/mock); ยังไม่เคยต่อพอร์ตจริง, broker จริง หรือ ThingsBoard จริง"
+sources: [../../docs/rover-v1-interfaces.md, ../../shared/rover_v1/serial.schema.json, ../../shared/rover_v1/mqtt-topics.json, ../../docs/rover-v1-progress.md]
 updated: 2026-11-29
 ---
 
-# การสื่อสาร: USB Serial → MQTT ในรถ → ThingsBoard
+# การสื่อสาร v1: USB Serial → MQTT ในรถ → ThingsBoard
 
 ![MQTT data flow](../../docs/diagrams/mqtt-data-flow.png)
 
-สัญญาฉบับเต็ม: [docs/serial-contract.md](../../docs/serial-contract.md) · [docs/mqtt-contract.md](../../docs/mqtt-contract.md)
-สัญญาเดิม (ESP32 ต่อ Wi-Fi MQTT ตรง): [docs/legacy/mqtt-wifi-bench.md](../../docs/legacy/mqtt-wifi-bench.md)
+แหล่งความจริง (machine-readable): [`serial.schema.json`](../../shared/rover_v1/serial.schema.json) · [`mqtt-topics.json`](../../shared/rover_v1/mqtt-topics.json) · [`classes.json`](../../shared/rover_v1/classes.json) · golden fixtures [`shared/rover_v1/fixtures/`](../../shared/rover_v1/fixtures)
+เอกสาร: [rover-v1-interfaces.md §3–4](../../docs/rover-v1-interfaces.md) — ร่างก่อนหน้า (`docs/serial-contract.md`, `docs/mqtt-contract.md`) ถูกแทนที่แล้ว ([legacy](../legacy.md))
 
-## 1. ESP32 ↔ Pi: USB Serial — `proposed`
+## 1. USB Serial v1 (ESP32 ↔ Pi)
 
-- 115200 baud, 8N1, **NDJSON** (หนึ่งบรรทัดต่อหนึ่ง JSON), USB-UART bridge หรือ native USB CDC ตามบอร์ดจริง
-- Pi หาพอร์ตจาก `/dev/serial/by-id/` ก่อน ไม่งั้นดู `/dev/ttyUSB*`, `/dev/ttyACM*` — ห้าม hardcode ตามชื่อบอร์ด
-- `pyserial`; มีเพียง serial bridge ที่เปิดพอร์ต; รับมือ disconnect/reconnect, บอร์ดรีเซ็ต, ข้อความขาด/เสีย
-- ขนส่ง: telemetry, command, heartbeat, ACK/status — **ไม่ส่งภาพกล้อง**
-- envelope: `v`, `type`, `device_id`, `boot_id`, `seq`, `uptime_ms`, `data`
+- UTF-8 JSON + LF, ≤ 2048 ไบต์ก่อน LF, CRLF รับได้; 115200 8N1; ไม่มีข้อความ debug บนสาย
+- Node ใช้ clock monotonic นับจากบูต (`uptime_ms`), `boot_id` เปลี่ยนทุกบูต, `seq` เพิ่มทุก frame; Pi ใช้ clock ของตัวเอง — **ห้ามเทียบ clock ข้ามบอร์ด**
 
-กติกาความปลอดภัยของคำสั่ง: เริ่มแบบ disarmed ต้อง arm/mission handshake, ตรวจ `session_id` และ `command_id` ที่เพิ่มขึ้นเสมอ, ปฏิเสธซ้ำ/เก่า/ผิด, จำกัดความเร็ว, หมดอายุด้วย monotonic clock ของ ESP32 (`ttl_ms`), เมื่อ reconnect/reset ให้ล้างคำสั่งและ re-arm
-`actual_action` คือสถานะที่ controller ใช้จริง ไม่ใช่ความเร็วล้อที่วัดได้ (ไม่มี encoder) — ACK ไม่ใช่หลักฐานว่ามอเตอร์หมุน
-
-## 2. MQTT ในรถ (Mosquitto บน Pi) — `proposed`
-
-serial bridge แปลงข้อความ ESP32 ↔ MQTT, บริการเซนเซอร์ Pi และ AI publish ตรง, mission manager publish คำสั่งให้ bridge ส่งต่อ
-ใช้ auth/ACL ในเครื่อง, bind loopback เว้นแต่ตั้งใจเปิด debug บน LAN ที่เชื่อถือได้
-
-| Topic | Publisher | Fields หลัก |
+| Frame | ผู้ส่ง | ความหมาย |
 |---|---|---|
-| `rover/node/distance` | ESP32 ผ่าน bridge | `distance_mm`, `valid` |
-| `rover/node/motion` | ESP32 ผ่าน bridge | `accel_{x,y,z}_ms2`, `gyro_{x,y,z}_dps`, `roll_deg`, `pitch_deg`, `valid` |
-| `rover/node/light` | ESP32 ผ่าน bridge | `light_raw`, `valid` |
-| `rover/node/obstacle` | ESP32 ผ่าน bridge | `detected`, `valid` |
-| `rover/gateway/environment` | Pi BMP280 | `temperature_c`, `pressure_hpa`, `valid` |
-| `rover/gateway/ir` | Pi IR | `protocol`, `address`, `command`, `action`, `target_class` |
-| `rover/ai/detection` | Pi inference | `target_class`, `detected_class`, `confidence`, `bbox`, `fps`, `inference_ms`, `frame_id`, `valid` |
-| `rover/mission/status` | Mission manager | `mission_id`, `state`, `target_class`, `reason` |
-| `rover/control/command` | Mission manager | `session_id`, `command_id`, `action`, `speed_pct`, `ttl_ms` |
-| `rover/control/status` | ESP32 ผ่าน bridge | `command_id`, `actual_action`, `safety_override`, `reason` |
-| `rover/device/heartbeat` | ESP32 ผ่าน bridge | `uptime_ms`, `boot_id` |
+| `hello` | ESP32 | identity หลังบูต, `motor_enabled:false` เสมอ |
+| `telemetry` | ESP32 | snapshot 4 sample (`distance` mm 0–4000, `motion` m/s² + **rad/s** + roll/pitch°, `light` 0–4095, `obstacle` bool) แต่ละตัวมี `valid`, `sample_ms`, `value` (null ถ้า invalid), `reason`; มี `simulated` |
+| `arm` | Pi | เปิด session ใหม่ ผูกกับ `observed_seq` ล่าสุด — **ไม่ขยับมอเตอร์** |
+| `drive` | Pi | `session_id`, `command_id`, `seq` เพิ่มขึ้น, `observed_seq`, `action`, `speed_pct` 1–100, `ttl_ms` 1–300 |
+| `stop` | Pi | priority, ไม่ต้องมี lease, ยกเลิก session |
+| `status` | ESP32 | ผลของคำสั่งที่อ้าง, `accepted`, `actual_action`, `motor_enabled`, `reason` — ยืนยันสถานะ logic เท่านั้น ไม่ใช่ความเร็วล้อ |
 
-- metadata: `device_id`, `seq`, `simulated`, validity, timestamp; Pi เพิ่มเวลารับ UTC และเก็บ `uptime_ms` ของ ESP32
-- ค่าที่ไม่มีใช้ `null` + `valid:false` — ห้ามปลอมค่า
-- QoS 0 สำหรับข้อมูลถี่, QoS 1 สำหรับ event ที่จัดการซ้ำได้; คำสั่งเคลื่อนที่ **ห้าม retain**; STOP มี priority และมี watchdog ภายในเป็น fallback
-- อัตราเสนอสำหรับ bench (ไม่ใช่ requirement ที่วัดแล้ว): ระยะ/proximity 10–20 Hz, IMU 10–20 Hz, แสง 2–5 Hz, BMP280 1 Hz, heartbeat 1 Hz, refresh คำสั่ง 5–10 Hz
+กติกา: arm ชัดแจ้ง (ไม่ re-arm อัตโนมัติ), รอ status accepted ก่อน drive, ไม่มีคิวคำสั่ง, duplicate seq ไม่ต่อ lease, TTL นับจากที่ node รับ, stop/reset/fault ยกเลิก session และต้องมี observation ใหม่ + start ใหม่
 
-## 3. ThingsBoard Cloud — `proposed`
+**สิ่งที่มีแล้ว (tested แบบ unit/native):**
+- Python: `gateway/rover_v1/serial_contract.py` (kit), `serial_bridge.py` (drain แบบมีขอบเขต, reboot/seq, link timeout, gate arm→drive, FakeTransport, PySerialTransport, discover `/dev/serial/by-id`)
+- C++17: `firmware/rover_v1/src/wire.cpp` encode node frames ตรง golden แบบ byte-exact, decode คำสั่งเข้มกว่า Python (ไม่รับ escape/non-ASCII); `safety.cpp` SafetyController
+- ยังไม่ได้: พอร์ตจริง, Arduino build
 
-- บริการ cloud sync บน Pi subscribe telemetry ที่เลือก แล้วส่งออก HTTPS Device API หรือ MQTT over TLS; token อยู่ใน secrets ในเครื่อง ห้ามเข้า Git
-- device: `rover01` (ข้อมูล ESP32) และ `gateway01` (เซนเซอร์ Pi + AI + mission) — ตรวจสถานะบัญชีจริงก่อนสร้าง/ใช้ซ้ำ
-- map topic ภายในไปที่ `v1/devices/me/telemetry` ด้วย credential แยกต่อ device; topic ภายใน**ไม่ใช่** endpoint ของ ThingsBoard
-- downsample telemetry ปกติ (เริ่ม ~5 วินาที), ส่ง event ภารกิจ/alert ทันที, เก็บ timestamp ต้นฉบับ
-- buffer SQLite/spool แบบจำกัดขนาดเมื่อออฟไลน์; sync แบบ async ไม่บล็อก AI/navigation/serial
-- dashboard: ระยะ, obstacle, roll/pitch, แสง, อุณหภูมิ/ความกด, target/found class, confidence/FPS/latency, สถานะ controller และภารกิจ, กราฟย้อนหลัง; แยกข้อมูล stale และ simulated; **วิดีโอสดอยู่ในเครื่องเท่านั้น**
+## 2. MQTT ในรถ — namespace `rover/v1/...`
 
-## สิ่งที่มีในรีโปตอนนี้
-| ของ | สถานะ |
-|---|---|
-| `gateway/install-broker.py` (Mosquitto + บัญชีแยก Pi/ESP32, listener LAN) | `tested` (Pi จริง + client จำลอง) — แต่ ACL/topic เป็นของสัญญาเดิม ต้องปรับเป็น loopback + topic ใหม่ |
-| `gateway/roverctl.py` (`ping`/`stop`/`auto-preview`) | `tested` (mock) — **legacy contract** |
-| `tests/10_mqtt_test` | `tested` (compile) — **legacy** (ESP32 Wi-Fi MQTT) |
-| serial bridge, NDJSON firmware, cloud sync | `proposed` |
+| Topic | Publisher | Fields (+ common: `device_id`, `event_id`, `received_utc_ms`, `simulated`) |
+|---|---|---|
+| `rover/v1/node/distance` | serial bridge | `distance_mm`, `valid`, `sample_ms`, `reason` (+ `boot_id`, `seq`, `uptime_ms`) |
+| `rover/v1/node/motion` | serial bridge | `accel_{x,y,z}_ms2`, `gyro_{x,y,z}_rad_s`, `roll_deg`, `pitch_deg`, `valid`, `sample_ms`, `reason` |
+| `rover/v1/node/light` | serial bridge | `light_raw`, `valid`, `sample_ms`, `reason` |
+| `rover/v1/node/obstacle` | serial bridge | `detected`, `valid`, `sample_ms`, `reason` |
+| `rover/v1/control/status` | serial bridge | `command_id`, `actual_action`, `motor_enabled`, `accepted`, `reason` |
+| `rover/v1/device/heartbeat` | serial bridge | `connected`, `boot_id` |
+| `rover/v1/gateway/environment` | BMP280 adapter | `temperature_c`, `pressure_hpa`, `valid` |
+| `rover/v1/gateway/ir` | IR adapter | `protocol`, `address`, `command`, `repeat`, `event` |
+| `rover/v1/ai/detection` | inference | `frame_id`, `label`, `confidence`, `bbox_xyxy`, `inference_ms`, `fps`, `valid` |
+| `rover/v1/mission/status` | mission manager | `mission_id`, `state`, `target_class`, `reason` |
+
+- **ไม่มี command topic** — mission manager เรียก serial bridge ใน process เดียวผ่าน `CommandOwner` ([navigation](../navigation.md))
+- QoS 0 สำหรับ node/heartbeat, QoS 1 สำหรับ event, ไม่ retain (`EventPublisher`)
+- topic เดิม `rover/node/...` ของ bench Wi-Fi ไม่ถูกแก้ ([legacy](../legacy.md))
+
+**สิ่งที่มีแล้ว:** `gateway/rover_v1/events.py` (`EventMapper`, `EventPublisher`, `FakeEventBus`) — tested (unit). **ยังไม่ได้:** adapter paho/Mosquitto, ACL/loopback
+
+## 3. ThingsBoard Cloud — observation only
+
+- device `rover01` (ข้อมูล ESP32) และ `gateway01` (Pi sensors + AI + mission)
+- provisioning: `scripts/setup-thingsboard.py` (ผู้ใช้รันเอง, API key จาก env/prompt ไม่ถูกเก็บ) → device token ใน `~/.config/rover-gateway/thingsboard.json` (mode 600) — ดู [docs/thingsboard-setup.md](../../docs/thingsboard-setup.md)
+- ส่งข้อมูล: `CloudSync` (downsample ~5 s ต่อ topic, event ส่งทันที, dedupe, จำกัดจำนวน/ไบต์, backoff, enqueue ไม่ทำ I/O) → `ThingsBoardHttpSender` → `POST /api/v1/<device-token>/telemetry` พร้อม timestamp เดิม
+- ไม่มี RPC / คำสั่งจาก cloud
+
+**สถานะ:** tested กับ HTTP จำลองเท่านั้น — ยังไม่เคยรันกับบัญชีจริง, ยังไม่มี dashboard, buffer ยังอยู่ในหน่วยความจำ
