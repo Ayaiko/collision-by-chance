@@ -1,0 +1,41 @@
+%%{init: {"flowchart": {"curve": "basis"}} }%%
+flowchart LR
+    OP([Operator<br/>IR remote])
+
+    subgraph ROVER[Rover — everything onboard]
+        direction LR
+        subgraph NODE[ESP32 — Sensor Node]
+            direction TB
+            S1[VL53L0X<br/>distance · I2C]
+            S2[MPU6050<br/>IMU · I2C]
+            S3[KY-018<br/>light · ADC]
+            S4[KY-032<br/>proximity · GPIO]
+            SAFE{{Local safety<br/>+ command watchdog}}
+            MOT[Motor PWM<br/>+ direction]
+            S1 & S2 & S3 & S4 --> SAFE --> MOT
+        end
+        DRV[2 × dual H-bridge] --> WHEELS[4 × TT gear motor<br/>skid-steer]
+        MOT --> DRV
+
+        subgraph GW[Raspberry Pi — Gateway + Edge AI]
+            direction TB
+            BR[USB Serial bridge]
+            MQ[(Mosquitto<br/>local MQTT)]
+            AI[Picamera2 + OpenCV ROI<br/>+ lightweight CNN]
+            SENS[Gateway sensor service]
+            NAV[Mission manager<br/>+ navigation]
+            SYNC[Cloud sync<br/>+ local buffer]
+            BR <--> MQ
+            AI --> MQ
+            SENS --> MQ
+            NAV <--> MQ
+            MQ --> SYNC
+        end
+        CAM[CSI camera] --> AI
+        BMP[BMP280<br/>temp · pressure · I2C] --> SENS
+        IR[KY-022<br/>IR receiver · GPIO] --> SENS
+        NODE <==>|USB Serial · NDJSON<br/>telemetry ↔ commands| BR
+    end
+
+    OP -.->|IR code| IR
+    SYNC ==>|HTTPS / MQTT over TLS| TB[(ThingsBoard Cloud<br/>time-series + dashboard)]

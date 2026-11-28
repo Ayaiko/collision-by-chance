@@ -1,5 +1,10 @@
 # ผลตรวจ ESP32-C3 สำหรับ rover
 
+> **บันทึกประวัติ (verified history) — ไม่แก้ผลเดิม.** ผลในหน้านี้ได้ก่อนสถาปัตยกรรม Autonomous Symbol Search Rover ([architecture.md](architecture.md))
+> - คอมไพล์ sketch 01–08 ยังใช้เป็น bench test ได้ (ถ้าใช้ ESP32-C3 SuperMini); 09 Wi-Fi และ 10 MQTT เป็น legacy เพราะแบบใหม่ใช้ USB Serial
+> - ผลทดสอบ Pi gateway ด้านล่างเป็นการทดสอบกับ client ESP32 **จำลอง** ตาม [สัญญา MQTT เดิม](legacy/mqtt-wifi-bench.md) ไม่ใช่ผลจากบอร์ดจริง
+> - ยังไม่มีผลจากเซนเซอร์จริง มอเตอร์ serial bridge กล้อง AI หรือ ThingsBoard
+
 ## ขอบเขตเครื่องที่ตรวจ
 
 โฮสต์ที่เข้าถึงในแชตเป็น macOS 26.6 arm64 (Darwin 25.6.0) ผู้ใช้ยืนยันว่ายังไม่ได้เสียบบอร์ด Arduino CLI board list รายงานเฉพาะ /dev/cu.Bluetooth-Incoming-Port และ /dev/cu.debug-console โดยไม่มีบอร์ดที่จับคู่ได้ ไม่พบ Arduino IDE, Arduino CLI หรือ ESP32 core เดิมใน PATH และตำแหน่ง Arduino มาตรฐานบน Mac จึงใช้ Arduino CLI และ sketchbook ชั่วคราวแยกสำหรับ cross-compile

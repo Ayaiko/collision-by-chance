@@ -1,0 +1,47 @@
+flowchart TB
+    OP[Operator / IR remote]
+    subgraph ROVER[Mobile rover — onboard]
+        CAM[CSI camera]
+        BMP[BMP280 — pressure and temperature]
+        IR[KY-022 — IR receiver]
+        subgraph PI[Raspberry Pi — Gateway and Edge AI]
+            CAMAPP[Picamera2 + OpenCV]
+            AI[Lightweight CNN inference service]
+            GW[Gateway sensor service]
+            NAV[Mission manager + navigation planner]
+            MQTT[Local Mosquitto MQTT broker]
+            BRIDGE[USB Serial bridge]
+            SYNC[Cloud sync + local buffer]
+            LOG[Local evaluation logs]
+        end
+        subgraph ESP[ESP32 — Sensor Node]
+            READ[Sensor acquisition]
+            SAFE[Local safety + command watchdog]
+            MOTOR[Motor PWM and direction control]
+        end
+        S1[VL53L0X — distance]
+        S2[MPU6050 — IMU]
+        S3[KY-018 — light]
+        S4[KY-032 — IR proximity]
+        DRV[Motor drivers]
+        WHEELS[4 TT gear motors]
+        CAM -->|CSI| CAMAPP --> AI -->|detection events| MQTT
+        BMP -->|I2C| GW
+        IR -->|GPIO| GW --> MQTT
+        S1 -->|I2C| READ
+        S2 -->|I2C| READ
+        S3 -->|ADC| READ
+        S4 -->|GPIO| READ
+        READ --> SAFE
+        READ -->|USB Serial telemetry| BRIDGE
+        BRIDGE -->|USB Serial command| SAFE
+        SAFE --> MOTOR --> DRV --> WHEELS
+        BRIDGE <-->|publish / subscribe| MQTT
+        MQTT <-->|telemetry / motion requests| NAV
+        MQTT --> SYNC
+        MQTT --> LOG
+    end
+    OP -->|IR coded signal| IR
+    SYNC -->|Outbound HTTPS or MQTT over TLS| TB[ThingsBoard Cloud]
+    TB --> DB[Time-series storage]
+    TB --> DASH[Live and historical dashboard]

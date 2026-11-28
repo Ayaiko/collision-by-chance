@@ -1,0 +1,8 @@
+flowchart LR
+    MB[Motor battery + fuse + cutoff] --> MD[Motor drivers] --> M[TT motors x4]
+    PB[Dedicated regulated 5 V supply] --> PI[Raspberry Pi]
+    PI -->|CSI| CAM[Camera]
+    PI -->|USB data + power where suitable| ESP[ESP32]
+    PI --> GS[Gateway sensors]
+    ESP --> NS[Node sensors]
+    ESP -->|Logic control + compatible common GND| MD

@@ -1,0 +1,19 @@
+stateDiagram-v2
+    direction LR
+    [*] --> IDLE
+    IDLE --> READY: select target
+    READY --> EXPLORE: start and safety checks pass
+    EXPLORE --> SCAN: junction or obstacle
+    SCAN --> EXPLORE: feasible heading found
+    SCAN --> BACKTRACK: dead end with safe return
+    BACKTRACK --> EXPLORE: return verified
+    EXPLORE --> VERIFY: candidate target detected
+    VERIFY --> EXPLORE: wrong or uncertain candidate
+    VERIFY --> FOUND: confirmed target
+    FOUND --> IDLE: reset
+    EXPLORE --> SAFE_STOP: fault or stop request
+    SCAN --> SAFE_STOP: unsafe clearance
+    BACKTRACK --> SAFE_STOP: fault
+    VERIFY --> SAFE_STOP: fault
+    READY --> SAFE_STOP: fault
+    SAFE_STOP --> IDLE: explicit reset

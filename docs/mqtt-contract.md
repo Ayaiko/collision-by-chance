@@ -1,27 +1,55 @@
-# MQTT บน LAN สำหรับชุดทดสอบ
+# MQTT contract (ในรถ, Mosquitto บน Raspberry Pi)
 
-ESP32-C3 ติดต่อ Mosquitto บน Raspberry Pi โดยใช้บัญชี LAN จากไฟล์ secrets ฝั่ง gateway เป็นผู้ซิงก์ขึ้น ThingsBoard คอนฟิกเริ่มต้นใช้ TCP port 1883 บนเครือข่ายทดสอบที่เชื่อถือได้ ข้อมูล login แบบนี้เดินทางเป็น plaintext บน LAN
+> **สถานะ: proposed** — ยังไม่มี serial bridge, บริการเซนเซอร์ Pi, inference service หรือ mission manager ที่ publish ตามสัญญานี้
+> ที่มา: [architecture.md §5.2–5.3](architecture.md) · สัญญาเดิมที่ ESP32 ต่อ MQTT ตรง: [legacy/mqtt-wifi-bench.md](legacy/mqtt-wifi-bench.md)
 
-| Topic | ทิศทาง | Payload / ความหมาย |
-|---|---|---|
-| rover/node/distance | C3 → Pi | ช่องสำหรับ VL53L0X |
-| rover/node/motion | C3 → Pi | ช่องสำหรับ MPU6050 |
-| rover/node/environment | C3 → Pi | ช่องสำหรับ BMP280 |
-| rover/node/obstacle | C3 → Pi | ช่องสำหรับ KY-032 |
-| rover/device/heartbeat | C3 → Pi | connected, rssi_dbm, motor_enabled |
-| rover/control/command | Pi → C3 | id, action, issued_at, expires_at |
-| rover/control/status | C3 → Pi | connection หรือผลตรวจคำสั่งพร้อม command_id เมื่ออ่านได้ |
+ESP32 **ไม่ได้ต่อ broker เอง** — serial bridge บน Pi เป็นผู้ publish/subscribe แทน ([serial-contract](serial-contract.md))
+บริการเซนเซอร์บน Pi และ AI publish ตรง; mission manager publish คำสั่งที่ bridge ส่งต่อให้ ESP32
 
-ชุดทดสอบเครือข่ายส่ง heartbeat และตัวอย่างทั้งสี่ช่องทุก 5 วินาที โดยใส่ `valid=false`, `value=null` และเหตุผล `sensor_not_sampled_in_network_test` ทุกครั้ง โปรแกรมฝั่งรับควรเว้นการเก็บ value เป็นค่าที่วัดจริง ส่วนเวลาได้รับยังบันทึกได้ แต่ละข้อความที่โปรแกรมส่งมี node, boot, seq และ uptime_ms โดย seq เพิ่มต่อการพยายามส่งแต่ละครั้ง ใช้ (node, boot, seq) เมื่อวิเคราะห์ข้อความซ้ำ ช่องว่างในลำดับอาจเกิดขึ้นเมื่อส่งไม่สำเร็จ
+## Broker
+- Mosquitto บน Pi, ใช้ auth + ACL ในเครื่อง
+- bind `127.0.0.1` เป็นค่าเริ่มต้น เปิด LAN เฉพาะเมื่อตั้งใจ debug บนเครือข่ายที่เชื่อถือได้
+- ⚠️ `gateway/install-broker.py` ปัจจุบันตั้ง listener บน LAN IP และ ACL ตามสัญญาเดิม — ต้องปรับก่อนใช้กับสัญญานี้
 
-สถานะ connected เป็น retained และ broker มี retained Last Will สำหรับ disconnected ซึ่งเตรียมไว้ล่วงหน้าด้วย node และ boot ข้อความตอบคำสั่งและข้อมูลรายคาบเป็น non-retained ฝั่งส่งคำสั่งควรตั้ง retain=false ใช้ QoS 1 ได้ ฝั่ง ESP32 ส่ง telemetry แบบ QoS 0 คำสั่ง bench เป็น idempotent เมื่อ broker ส่งซ้ำอาจได้ ACK ซ้ำ
+## Topics
 
-คำสั่งใช้ Unix epoch UTC เป็นวินาที ตัวอย่างต่อไปนี้ให้สร้างเวลา ณ ตอนส่งบน Pi แล้วส่งค่า JSON ที่พิมพ์ไปยัง rover/control/command ด้วยบัญชี LAN ของทีม
+| Topic | Publisher | Fields หลัก | QoS / retain (เสนอ) |
+|---|---|---|---|
+| `rover/node/distance` | ESP32 ผ่าน bridge | `distance_mm`, `valid` | 0 / no |
+| `rover/node/motion` | ESP32 ผ่าน bridge | `accel_x_ms2`, `accel_y_ms2`, `accel_z_ms2`, `gyro_x_dps`, `gyro_y_dps`, `gyro_z_dps`, `roll_deg`, `pitch_deg`, `valid` | 0 / no |
+| `rover/node/light` | ESP32 ผ่าน bridge | `light_raw`, `valid` | 0 / no |
+| `rover/node/obstacle` | ESP32 ผ่าน bridge | `detected`, `valid` | 0 / no |
+| `rover/gateway/environment` | Pi BMP280 service | `temperature_c`, `pressure_hpa`, `valid` | 0 / no |
+| `rover/gateway/ir` | Pi IR service | `protocol`, `address`, `command`, `action`, `target_class` | 1 / no |
+| `rover/ai/detection` | Pi inference service | `target_class`, `detected_class`, `confidence`, `bbox`, `fps`, `inference_ms`, `frame_id`, `valid` | 1 / no |
+| `rover/mission/status` | Mission manager | `mission_id`, `state`, `target_class`, `reason` | 1 / no |
+| `rover/control/command` | Mission manager | `session_id`, `command_id`, `action`, `speed_pct`, `ttl_ms` | 1 / **ห้าม retain** |
+| `rover/control/status` | ESP32 ผ่าน bridge | `command_id`, `actual_action`, `safety_override`, `reason` | 1 / no |
+| `rover/device/heartbeat` | ESP32 ผ่าน bridge | `uptime_ms`, `boot_id` | 0 / no |
 
-```sh
-python3 -c 'import json,time,uuid; t=int(time.time()); print(json.dumps(dict(id=str(uuid.uuid4()),action="ping",issued_at=t,expires_at=t+10)))'
-```
+คอลัมน์ QoS เป็นข้อเสนอตามหลัก "QoS 0 สำหรับข้อมูลถี่, QoS 1 สำหรับ event ที่จัดการซ้ำได้" ยังไม่ได้ตกลงรายข้อ
 
-คำสั่งจะผ่านได้เมื่อบอร์ดมีเวลาอ้างอิงที่ใช้ได้ และ issued_at ≤ เวลาปัจจุบัน < expires_at โดยหน้าต่างอายุไม่เกิน 60 วินาที ผลตอบกลับมี ack_bench_only, malformed, clock_unavailable, expired, invalid_window หรือ unsupported ชุดนี้ยอมรับ ping และ stop เพื่อทดสอบสัญญาเท่านั้น motor_enabled เป็น false ตลอด และทุก sketch ไม่มี output pin สำหรับมอเตอร์
+## กติกา
+- ทุก telemetry มี `device_id`, `seq` (ถ้ามี), `simulated`, validity และ timestamp; Pi เพิ่มเวลารับ UTC และเก็บ `uptime_ms` ของ ESP32
+- ค่าที่ไม่มี: `null` + `valid:false` — ห้ามปลอมระยะหรือค่าอื่น
+- คำสั่งเคลื่อนที่ไม่ retain และห้าม replay/queue เมื่อ reconnect; STOP มี priority; watchdog ภายใน ESP32 เป็น fallback
+- อัตราเสนอสำหรับ bench (ไม่ใช่ค่าที่วัดแล้ว): distance/proximity 10–20 Hz, IMU 10–20 Hz, light 2–5 Hz, BMP280 1 Hz, heartbeat 1 Hz, command refresh 5–10 Hz
+- safety sensing และการหยุดมอเตอร์ต้องไม่ขึ้นกับอัตรา publish
 
-เครือข่าย Wi-Fi ลองเชื่อมใหม่ตามเวลาทุก 15 วินาที MQTT มี worker แยก ดูแล socket ทั้งหมด ลองใหม่ทุก 5 วินาทีโดยไม่ขวาง Arduino loop แล้ว subscribe ใหม่หลังเชื่อมสำเร็จ
+## ThingsBoard Cloud (outbound จาก Pi)
+- บริการ cloud sync subscribe topic ที่เลือก แล้วส่ง HTTPS Device API หรือ MQTT over TLS
+- device `rover01` = ข้อมูลจาก ESP32, `gateway01` = เซนเซอร์ Pi + AI + mission (ตรวจบัญชีจริงก่อนสร้าง)
+- ส่งไปที่ `v1/devices/me/telemetry` ด้วย credential แยกต่อ device — topic ภายในข้างบน**ไม่ใช่** endpoint ของ ThingsBoard
+- downsample telemetry ปกติ (~5 s เริ่มต้น), ส่ง event ทันที, เก็บ timestamp ต้นฉบับ, buffer แบบจำกัดเมื่อออฟไลน์
+- **ไม่มี cloud RPC สั่งมอเตอร์**; token อยู่ใน secrets ในเครื่อง ไม่เข้า Git
+
+## Migration จากสัญญาเดิม
+| เดิม | ใหม่ |
+|---|---|
+| ESP32 publish ตรง (`10_mqtt_test`) | serial bridge publish แทน |
+| `rover/node/environment` | `rover/gateway/environment` |
+| (แบบเดิมบางฉบับ) `rover/gateway/light` | `rover/node/light` |
+| `rover/ai/gesture` | `rover/ai/detection` |
+| field `value`, `node`, `boot` | field ตามชนิด, `device_id`, `boot_id` |
+| คำสั่ง `id`, `issued_at`, `expires_at` (epoch + NTP) | `session_id`, `command_id`, `ttl_ms` (monotonic ESP32) |
+| `rover/preview/manual` (`roverctl.py intent`) | ไม่มีในแบบใหม่ |

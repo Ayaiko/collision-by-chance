@@ -1,0 +1,9 @@
+flowchart LR
+    A[CSI camera frames] --> B[Picamera2 capture]
+    B --> C[OpenCV ROI / color / contour extraction]
+    C --> D[Crop and resize 64 x 64 RGB]
+    D --> E[Lightweight CNN classifier]
+    E --> F[Target match + confidence + multi-frame confirmation]
+    F -->|valid detection| G[MQTT detection event]
+    G --> H[Mission manager]
+    H --> I[Stop / recheck / continue]
