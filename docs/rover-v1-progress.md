@@ -27,3 +27,24 @@ Branch: `feat/rover-v1-contracts` (แตกจาก `docs/symbol-search-archit
 **รีวิว Superpowers ก่อนติดตั้ง:** commit `22f0b463` (Release v7.0.2, 2026-11-03); skill ทั้ง 12 เป็น Markdown + helper script ในเครื่อง (รวม 1,934 บรรทัด); brainstorming companion server bind `127.0.0.1` โดยค่าเริ่มต้น, `rm -rf` จำกัดเฉพาะ `/tmp/*`, มีการโหลดรูปโลโก้จาก `primeradiant.com` (ปิดได้ด้วย `SUPERPOWERS_DISABLE_TELEMETRY` หรือ `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`); CLI `skills@1.9.1` มาจาก `github.com/vercel-labs/skills`
 
 **ยังไม่ได้ตรวจ:** CI workflow บน GitHub (ยังไม่ได้รัน), Arduino cross-compile, ฮาร์ดแวร์ใด ๆ
+
+## Slice 1 — serial codec + bridge (software part) (2026-11-29)
+
+| สิ่งที่ทำ | ไฟล์ | หลักฐาน |
+|---|---|---|
+| Golden fixtures ใช้ร่วมสองภาษา | `shared/rover_v1/fixtures/{valid,invalid}/*.ndjson` (valid 7 node + 4 command, invalid 36) | `tests/contracts/test_fixtures.py` RED (ไม่มีไฟล์) → GREEN 4 tests |
+| Pi serial bridge + FakeTransport + PySerialTransport + port discovery | `gateway/rover_v1/serial_bridge.py` | `tests/contracts/test_serial_bridge.py` RED (ไม่มีโมดูล) → 2 fail → แก้ root cause → GREEN 25 tests |
+| C++17 node codec (encode hello/telemetry/status, decode arm/drive/stop, LineReader) | `firmware/rover_v1/include/wire.hpp`, `firmware/rover_v1/src/wire.cpp` | `tests/contracts/cpp_wire_test.cpp` RED (ไม่มี header) → PASS; encode ตรง golden แบบ byte-exact, ปฏิเสธ invalid commands ทุกบรรทัด |
+| Runner + CI | `scripts/check-rover-v1.py` เพิ่ม stage C++ (SKIPPED ≠ pass), workflow เพิ่ม wire test | `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exit 0: contracts 69, sim 7, gesture 4, voice 3, cpp_ports_smoke 0, cpp_wire_test 0 |
+
+**Debug record (bridge):** 2 tests ล้ม (`frames` ได้ 1 จาก 2) → trace พบ `poll()` อ่านครั้งเดียว 512 B แต่สองเฟรมยาว 647 B → แก้ให้ drain แบบมีขอบเขต (`MAX_READS_PER_POLL=16`) → เพิ่ม regression `test_poll_drains_more_than_one_read_chunk` และยืนยันว่า test นี้ล้มเมื่อจำลองพฤติกรรมเดิม (`MAX_READS_PER_POLL=1` → 0 frames)
+
+**ตรวจว่า C++ test จับข้อผิดได้จริง:** รันด้วย root ผิด → 6 failures; mutant ที่ยอม `speed_pct:0` → test จับได้ 1 failure
+
+**ข้อตกลงที่เพิ่ม:** reason ของ sample ที่ node ส่งได้มาจาก `Fault` เท่านั้น (`timeout`, `out_of_range`, `disconnected`, `invalid`, `not_calibrated`); C++ decoder เข้มกว่า Python: ปฏิเสธ JSON escape และ non-ASCII (ปลอดภัยฝั่ง fail-closed); float เข้ารหัส `%.7g` (float32) + ".0" สำหรับค่าจำนวนเต็ม
+
+**ยังไม่ได้ทำ/ตรวจ (pending):**
+- Arduino HAL จริงของ VL53L0X/MPU6050/KY-018/KY-032 และ cross-compile สำหรับบอร์ดจริง — ไม่มี `arduino-cli`/PlatformIO ในเครื่อง และยังไม่ยืนยันบอร์ด (C3 SuperMini หรือ DevKit V1)
+- ทดสอบ `PySerialTransport` กับพอร์ตจริง — ไม่มี pyserial และไม่มีบอร์ด (โค้ด import แบบ lazy, ยังไม่เคยรัน)
+- CI บน GitHub ยังไม่เคยรัน: workflow ใช้ g++ + `-Wshadow -Wconversion` ซึ่งตรวจในเครื่องด้วย clang เท่านั้น
+- ไม่มี motor output ใด ๆ

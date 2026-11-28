@@ -1,0 +1,4 @@
+{"v":1,"type":"arm","boot_id":"boot-a1","session_id":"s1","command_id":"c1","seq":1,"observed_seq":2}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"FORWARD","speed_pct":20,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c3","seq":3,"observed_seq":3,"action":"LEFT","speed_pct":1,"ttl_ms":1}
+{"v":1,"type":"stop","command_id":"stop1"}

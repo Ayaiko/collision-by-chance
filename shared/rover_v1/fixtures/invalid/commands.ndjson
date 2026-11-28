@@ -1,0 +1,27 @@
+# one rejected case per line; comments start with '#'
+{"v":2,"type":"stop","command_id":"stop1"}
+{"v":1,"type":"stop","command_id":"stop1","extra":true}
+{"v":1,"type":"stop"}
+{"v":1,"v":1,"type":"stop","command_id":"stop1"}
+{"v":1,"type":"stop","command_id":""}
+{"v":1,"type":"stop","command_id":"bad id"}
+{"v":1.0,"type":"stop","command_id":"stop1"}
+{"v":1,"type":"launch","command_id":"x1"}
+{"v":1,"type":"arm","boot_id":"boot-a1","session_id":"s1","command_id":"c1","seq":0,"observed_seq":2}
+{"v":1,"type":"arm","boot_id":"boot-a1","session_id":"s1","command_id":"c1","seq":true,"observed_seq":2}
+{"v":1,"type":"arm","boot_id":"boot-a1","session_id":"s1","command_id":"c1","seq":"1","observed_seq":2}
+{"v":1,"type":"arm","boot_id":"boot-a1","session_id":"s1","command_id":"c1","seq":1}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"FORWARD","speed_pct":20,"ttl_ms":301}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"FORWARD","speed_pct":0,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"FORWARD","speed_pct":101,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"STOP","speed_pct":20,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"forward","speed_pct":20,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"FORWARD","speed_pct":20.5,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":2,"observed_seq":3,"action":"FORWARD","speed_pct":20,"ttl_ms":300,"pwm":255}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":9007199254740992,"observed_seq":3,"action":"FORWARD","speed_pct":20,"ttl_ms":300}
+{"v":1,"type":"drive","boot_id":"boot-a1","session_id":"s1","command_id":"c2","seq":-1,"observed_seq":3,"action":"FORWARD","speed_pct":20,"ttl_ms":300}
+{"v":1,"type":"stop","command_id":"stop1"}garbage
+{"v":1,"type":"stop","command_id":"stop1"
+["v",1]
+null
+{"v":NaN,"type":"stop","command_id":"stop1"}
