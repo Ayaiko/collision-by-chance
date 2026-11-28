@@ -63,3 +63,24 @@ RED (ไม่มีโมดูล) → 1 fail → ตรวจแล้วพ�
 Regression: `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exit 0 (contracts 86, sim 7, gesture 4, voice 3, C++ 2/2)
 
 **Pending:** wrapper driver จริง (smbus2/Adafruit BMP280, gpio-ir/LIRC, Picamera2) และ smoke test บน Pi จริง; keymap จริงต้องอ่านจากรีโมตด้วย `tests/08_ky022_test` หรือ ir-keytable ก่อน
+
+## Slice 3 (บางส่วน) — model manifest (2026-11-29)
+
+`gateway/rover_v1/model_manifest.py` + `tests/contracts/test_model_manifest.py`: RED (ไม่มีโมดูล) → GREEN 6 tests — ปฏิเสธโมเดลที่ลำดับ label ไม่ตรง `classes.json`, input shape/dtype ต่าง, ไม่ประกาศ normalization, หรือมี metrics โดยไม่ระบุ evaluation set
+
+**Pending ทั้งหมดของ slice 3:** dataset, การฝึก, OpenCV ROI extractor, CNN inference, benchmark บน Pi — ไม่มี OpenCV/numpy/TFLite ในเครื่องและยังไม่มีภาพจริง ไม่มีตัวเลข accuracy/FPS ใด ๆ
+
+## Slice 4 — mission, navigator, simulated scenes, command owner (2026-11-29)
+
+| สิ่งที่ทำ | ไฟล์ |
+|---|---|
+| `MissionController` (IDLE→READY→EXPLORE→VERIFY→FOUND; BLOCKED/FAULT/STOPPED latched จนกว่า reset), ยืนยันด้วย frame ต่างกัน ≥ N ภายใน window, หยุดก่อน verify, low-confidence/unknown/decoy ไม่จบภารกิจ, กล้องไม่ ok → FAULT, sensor วิกฤต invalid → FAULT, search timeout → BLOCKED | `gateway/rover_v1/mission.py` |
+| `ForwardNavigator` — bench policy: FORWARD หรือ STOP เท่านั้น | เดียวกัน |
+| `CorridorScene` — ฉาก 1 มิติ (simulated) สำหรับ target/decoy/wall/camera-loss | เดียวกัน |
+| `CommandOwner` — ผู้สร้างคำสั่งเคลื่อนที่ทางเดียว: arm session ใหม่ → รอ status accepted → drive (seq เพิ่ม, TTL ≤ 300), STOP ส่งครั้งเดียว, LEFT/RIGHT/REVERSE ถูกปฏิเสธ, ไม่มีคิว | เดียวกัน |
+
+`tests/contracts/test_mission.py`: RED (ไม่มีโมดูล) → 1 fail → trace: frame แรกหลุด window ถูกต้อง แต่ verify window คงที่ก็หมดพอดี จึงกลับ EXPLORE ตามแบบ (ซึ่ง test `test_unconfirmed_candidate_resumes_explore` กำหนดไว้แล้ว) → ปรับ assertion ให้ตรงเจตนา (ต้องไม่ FOUND + ต้องเป็น EXPLORE/not_confirmed) และเพิ่ม `test_three_frames_inside_window_confirm` → GREEN 26 tests
+
+Regression: `SDKROOT=...MacOSX26.5.sdk python scripts/check-rover-v1.py` → exit 0 (contracts 118, sim 7, gesture 4, voice 3, C++ 2/2)
+
+**ข้อจำกัด:** ผลฉากเป็น simulation เท่านั้น ไม่ใช่หลักฐานการวิ่งจริง; ยังไม่มี stop-turn-scan/backtracking (ต้องมี clearance test จริงและหลักฐานตำแหน่งทางแยกก่อน); ยังไม่มี E2E ที่มี node จำลองตอบ status ผ่าน serial (ทดสอบ CommandOwner กับ bridge + status ที่ป้อนเอง)
