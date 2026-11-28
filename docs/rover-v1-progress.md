@@ -109,3 +109,13 @@ Mutation check: ลบการกัน duplicate seq → 3 failures; ลบ `d
 Regression: exit 0 (contracts 139, sim 7, gesture 4, voice 3, C++ 3/3)
 
 **Pending (ห้ามทำเองอัตโนมัติ):** MotorDriver จริง + GPIO/PWM (ยังไม่เลือก driver), Arduino main loop ที่เชื่อม HAL + codec + safety, cross-compile, ทดสอบยกล้อ — ต้องได้รับอนุญาตจากผู้ควบคุมและมี physical cutoff ก่อน; ค่าธรณี 350 mm / 300 ms / 15° / 25% ยังไม่ได้ calibrate
+
+## Cloud — ThingsBoard provisioning + sender (2026-11-29)
+
+`gateway/rover_v1/thingsboard.py`, `scripts/setup-thingsboard.py`, `docs/thingsboard-setup.md`; tests `tests/contracts/test_thingsboard.py`: RED (ไม่มีโมดูล) → GREEN 9 tests (HTTP จำลอง): สร้าง/ใช้ device เดิม, dry-run ไม่เปลี่ยนสถานะ, error ไม่รั่ว key, บังคับ HTTPS, ไฟล์ token mode 600 ไม่มี API key, sender ใช้ device token เท่านั้น
+CLI ตรวจ error path ด้วย key ปลอมและ host ที่ไม่มีจริง (ไม่ได้ติดต่อ ThingsBoard จริง): http ถูกปฏิเสธ, `--out` ใน repo ถูกปฏิเสธ, host ไม่มีจริงรายงาน network error
+Header `X-Authorization: ApiKey <key>` ตามเอกสาร ThingsBoard (REST API / API Keys, ≥ 4.3)
+
+**ไม่ได้ใช้ API key ที่ผู้ใช้ส่งมาในแชต** และไม่ได้บันทึกลงไฟล์ใด ๆ (ตรวจด้วย grep ทั้ง tracked และ untracked ไม่พบ) — ผู้ใช้ต้องรันสคริปต์เองและควร revoke key นั้น เพราะอยู่ในบันทึกแชตแล้ว
+
+Regression: exit 0 (contracts 148, sim 7, gesture 4, voice 3, C++ 3/3)
