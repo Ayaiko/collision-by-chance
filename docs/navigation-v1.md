@@ -1,6 +1,6 @@
 # Reactive navigation v1b — ค้นหาเป้าหมายในพื้นที่ไม่มีโครงสร้าง
 
-> **สถานะ (2026-11-29):** software + simulation เท่านั้น — `gateway/rover_v1/navigation.py`, `sim_world.py`, `vision.py` มี unit / contract / integration / regression tests และ benchmark 36 seeds × 2 สนาม **ยังไม่เคยวิ่งบนรถจริง** การหมุนตัวบนฮาร์ดแวร์ยังปิดอยู่จนกว่าจะมี commissioning record
+> **สถานะ:** navigation ผ่าน unit และ simulation แล้ว มีโหมดอ่านเซนเซอร์และ CSI เพื่อทดสอบ planner แบบไม่สั่งมอเตอร์ — `gateway/rover_v1/navigation.py`, `sim_world.py`, `vision.py` มี unit / contract / integration / regression tests และ benchmark 36 seeds × 2 สนาม **ยังไม่เคยวิ่งบนรถจริง** การหมุนตัวบนฮาร์ดแวร์ยังปิดอยู่จนกว่าจะมี commissioning record
 
 ## แก้ข้อกำหนด: ไม่ใช่รถแก้เขาวงกต
 
@@ -162,6 +162,10 @@ python3 scripts/run-gateway-v1.py --simulate
 - **VL53L0X > 2 m = invalid** ตามสัญญา serial และ gate ไม่ยอมเดินเข้า reading ที่ invalid → ในที่โล่งรถเลือกได้เฉพาะทิศที่มีวัตถุภายใน 2 m (สนามใหญ่ใช้เวลานานกว่าและ timeout มากกว่า) — เป็นคำถามเปิด #26
 - โซนลื่น: ตรวจ "ติด" ได้และ recovery แต่หนีไม่ออกจึงจบ `INCOMPLETE` อย่างตรงไปตรงมา
 - ชนที่เหลือมาจากเซนเซอร์หน้าอย่างเดียวมองข้างไม่เห็น — ตรวจด้วย IMU bump แล้วหยุดทันที (ในซิม)
+
+## เตรียมใช้งานกับรถขับสองล้อ
+
+ใช้ `scripts/run-gateway-v1.py --live-observe` เพื่อเก็บ telemetry จริง และเพิ่ม `--target` เพื่อเทียบผลกล้องกับคำสั่งเสนอของ planner โหมดนี้รันแยกจากเว็บกล้อง ใช้ serial v1 เดิม และเก็บผลลง JSONL ใน Pi โดยไม่ส่งคำสั่งไปมอเตอร์ [ขั้นตอนเก็บข้อมูลและรายการค่าที่ต้องวัด](navigation-calibration-2wd.md)
 
 ## ยังไม่มี (pending)
 

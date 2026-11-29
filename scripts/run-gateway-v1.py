@@ -8,13 +8,16 @@
 Gateway integration simulation (simulated serial node and optional broker/cloud):
   python3 scripts/run-gateway-v1.py --simulate --sim-gateway --no-mqtt --no-cloud --seconds 10
 
-Live on the Pi (motion stays disabled: the gateway only ever sends STOP):
+On the Pi, read-only navigation and sensor logging:
+  python3 scripts/run-gateway-v1.py --live-observe --target red_triangle --seconds 30
+
+Live telemetry gateway (motion stays disabled):
   python3 scripts/run-gateway-v1.py --serial-port /dev/serial/by-id/<esp32>
 
 MQTT profile: ~/.config/rover-gateway/mqtt-v1.json (from setup-mosquitto-v1.py).
 ThingsBoard tokens: ~/.config/rover-gateway/thingsboard.json (setup-thingsboard.py).
-BMP280 / KY-022 / Picamera2 drivers and the vision detector are not wired yet
-(pending hardware); live mode reports them missing instead of using mocks.
+The standard live telemetry gateway still needs its BMP280 and KY-022 adapters.
+The read-only observer uses the CSI camera when a target is supplied.
 """
 import argparse
 import json
@@ -41,12 +44,18 @@ def main():
     p.add_argument("--sim-seed", type=int, help="2-D seed (default: demo 3, other presets 100)")
     p.add_argument("--sim-target", choices=sorted(runner.NAV_SIM_TARGETS), help="target to select and start in simulation")
     p.add_argument("--allow-motion", action="store_true", help="exercise arm/drive with --sim-gateway")
+    p.add_argument("--live-observe", action="store_true",
+                   help="record physical inputs locally without writing to the node")
+    p.add_argument("--target", choices=sorted(runner.SIM_SELECT),
+                   help="enable CSI navigation preview for this symbol with --live-observe")
     p.add_argument("--serial-port", help="live: ESP32 port (default: discover /dev/serial/by-id)")
     p.add_argument("--mqtt-profile", type=Path)
     p.add_argument("--no-mqtt", action="store_true", help="no broker (simulate only)")
     p.add_argument("--tb-credentials", type=Path)
     p.add_argument("--no-cloud", action="store_true", help="do not send to ThingsBoard")
-    p.add_argument("--seconds", type=float, default=0, help="time budget (0 = mission default in 2-D or until Ctrl+C in gateway)")
+    p.add_argument("--seconds", type=float, default=0,
+                   help="time budget (0: mission default in 2-D, 30 s for observation, "
+                        "or until Ctrl+C in gateway)")
     p.add_argument("--period-ms", type=int, help="tick interval in ms (2-D: 100, gateway: 50)")
     a = p.parse_args()
 
@@ -59,6 +68,16 @@ def main():
 
     if a.simulate and a.serial_port:
         p.error("--serial-port is only valid in live mode")
+
+    if a.target is not None and not a.live_observe:
+        p.error("--target requires --live-observe")
+    if a.live_observe:
+        if any((a.simulate, a.reactive, a.sim_scenario is not None, a.sim_seed is not None,
+                a.mqtt_profile, a.tb_credentials)):
+            p.error("--live-observe reads physical inputs and outputs local JSON Lines")
+        from gateway.rover_v1.live_navigation import run_observation
+        return run_observation(serial_port=a.serial_port, target=a.target,
+                               seconds=a.seconds or 30, period_ms=a.period_ms or 50)
 
     gateway_sim = any((a.sim_gateway, a.allow_motion, a.mqtt_profile, a.tb_credentials))
     if a.reactive and not (a.simulate and a.sim_gateway):

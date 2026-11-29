@@ -43,7 +43,9 @@ python3 -m venv .local/venv
 .local/venv/bin/python scripts/run-gateway-v1.py --simulate --sim-gateway --reactive --no-mqtt --no-cloud --sim-target green_circle --allow-motion --seconds 15
 ```
 
-การทดสอบ Gateway แบบอ่านข้อมูลจาก Pi ต้องใช้ ESP32 ที่รัน firmware serial v1 โหมดนี้ส่งคำสั่ง STOP ได้
+สำหรับเก็บค่าเซนเซอร์และทดสอบ navigation บน Pi แบบอ่านอย่างเดียว ใช้ `--live-observe` ตาม [ขั้นตอนคาลิเบรตรถขับสองล้อ](navigation-calibration-2wd.md)
+
+การทดสอบ Gateway ที่ต่อ MQTT จาก Pi ต้องใช้ ESP32 ที่รัน firmware serial v1 โหมด Gateway ส่งคำสั่ง STOP ได้
 
 ```bash
 sudo python3 scripts/setup-mosquitto-v1.py --user <pi-user> --dry-run

@@ -9,8 +9,8 @@
 Both produce `Detection`s; the mission only trusts several fresh frames.
 `confidence` from the symbol path is a geometric match score, not a
 probability or accuracy. cv2/numpy are imported lazily so the core stays
-hardware- and dependency-free. Status: the pure parts are unit-tested; the
-cv2/numpy code paths and the real model have NOT been executed in this repo yet.
+hardware- and dependency-free. The symbol path has an OpenCV test on a generated
+image. The pretrained bottle model still needs a hardware test.
 """
 import math
 import time
@@ -77,7 +77,7 @@ def classify_shape(f, min_area_px=400):
 
 
 class OpenCvSymbolDetector:
-    """Frame (RGB888) -> symbol Detections. Requires cv2 + numpy (not executed in CI yet)."""
+    """Frame (RGB888) -> symbol Detections. Requires cv2 + numpy."""
 
     def __init__(self, cv2, np, *, min_area_px=400, clock=time.monotonic):
         self.cv2, self.np, self.min_area_px, self.clock = cv2, np, min_area_px, clock

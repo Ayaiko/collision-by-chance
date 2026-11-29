@@ -56,16 +56,32 @@ class PySerialTransport:
     """Real USB serial adapter. Imports pyserial lazily so the core stays hardware-free."""
     simulated = False
 
-    def __init__(self, port, baudrate=115200):
+    def __init__(self, port, baudrate=115200, *, read_only=False):
         import serial  # pyserial; only required on the Pi
-        self._serial = serial.Serial(port, baudrate=baudrate, bytesize=8, parity="N",
-                                     stopbits=1, timeout=0, write_timeout=0.05)
+
+        self.read_only = read_only
+        options = dict(baudrate=baudrate, bytesize=8, parity="N", stopbits=1,
+                       timeout=0, write_timeout=0.05)
+        if read_only:
+            self._serial = serial.Serial(port=None, exclusive=True, **options)
+            self._serial.dtr = self._serial.rts = False
+            self._serial.port = port
+            try:
+                self._serial.open()
+                self._serial.reset_input_buffer()
+            except OSError:
+                self._serial.close()
+                raise
+        else:
+            self._serial = serial.Serial(port, **options)
 
     def read(self, max_bytes, timeout_s):
         self._serial.timeout = timeout_s
         return self._serial.read(max_bytes)
 
     def write(self, frame):
+        if self.read_only:
+            raise BridgeError("read_only_serial_transport")
         written = self._serial.write(frame)
         if written != len(frame):
             raise OSError("partial_write")
