@@ -28,7 +28,10 @@ button, label, a { -webkit-tap-highlight-color: transparent; }
 .engine-group { display: flex; align-items: center; gap: 10px; color: #e2dff0; font: 550 13px/1.2 var(--latin); }
 .engine { gap: 7px; color: #eeeafc; font: 550 13px/1.25 var(--latin); padding: 6px 11px; border: 1px solid #6b6091; border-radius: 20px; }
 .engine .icon { width: 15px; height: 15px; }
-.intro { margin: clamp(27px, 3.2vw, 46px) 0 27px; }
+.view-nav { display: flex; gap: 8px; margin-top: 22px; }
+.view-nav a { color: var(--indigo); padding: 7px 13px; border-radius: 8px; text-decoration: none; font-weight: 650; }
+.view-nav a:hover, .view-nav a[aria-current="page"] { background: #eae5f8; }
+.intro { margin: clamp(16px, 2vw, 25px) 0 27px; }
 h1, h2, p { margin: 0; }
 h1 { font-size: clamp(29px, 3.35vw, 46px); font-weight: 750; letter-spacing: -.038em; line-height: 1.44; }
 .intro p { color: var(--muted); margin-top: 3px; font-size: clamp(14px, 1.15vw, 16px); }
@@ -49,6 +52,8 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -.025em; line-height: 1.
 .choose { gap: 7px; background: var(--indigo); color: white; border: 0; border-radius: 7px; padding: 7px 15px; font-weight: 600; margin-top: 9px; }
 .choose:hover { background: #403578; }
 .choose .icon { width: 16px; height: 16px; }
+.camera-status { color: var(--muted); }
+.camera-status[data-mode="live"] { color: #14714b; }
 .sample-title { margin: 17px 0 9px; color: #515364; font-size: 13px; font-weight: 600; }
 .samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .samples button { display: grid; gap: 4px; align-content: start; background: none; border: 0; color: var(--muted); font-size: 12px; padding: 0; text-align: center; }
@@ -122,6 +127,7 @@ footer a { color: inherit; text-underline-offset: 3px; }
   .formats { font-size: 10px; grid-column: 2; align-self: start; }
   .choose { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 8px 10px; font-size: 13px; }
   .choose .icon { display: none; }
+  .camera-panel .choose { margin-top: 9px; }
   .sample-title { margin-top: 11px; }
   .thumb { max-height: 76px; }
   .stage { aspect-ratio: 1.55; }

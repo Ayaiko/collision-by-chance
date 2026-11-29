@@ -29,9 +29,13 @@
     </div>
   </header>
   <main>
+    <nav class="view-nav" aria-label="โหมดทดสอบ">
+      <a id="upload-link" href="/" aria-current="page">อัปโหลดภาพ</a>
+      <a id="camera-link" href="/camera">กล้องสด</a>
+    </nav>
     <div class="intro">
-      <h1>ทดสอบการตรวจจับสัญลักษณ์</h1>
-      <p>อัปโหลดภาพเพื่อตรวจหาวงกลมสีเขียว สามเหลี่ยมสีแดง และสี่เหลี่ยมจัตุรัสสีน้ำเงิน</p>
+      <h1 id="page-title">ทดสอบการตรวจจับสัญลักษณ์</h1>
+      <p id="page-description">อัปโหลดภาพเพื่อตรวจหาวงกลมสีเขียว สามเหลี่ยมสีแดง และสี่เหลี่ยมจัตุรัสสีน้ำเงิน</p>
     </div>
     <div class="workspace">
       <div class="controls">
@@ -63,6 +67,13 @@
             </div>
           </fieldset>
         </section>
+        <section class="panel camera-panel" aria-labelledby="camera-heading" hidden>
+          <header class="panel-title"><svg class="icon"><use href="#i-scan"/></svg><h2 id="camera-heading">กล้อง Raspberry Pi</h2></header>
+          <div class="source-body">
+            <p id="camera-status" class="camera-status" role="status">กำลังเชื่อมต่อกล้อง…</p>
+            <button id="camera-toggle" class="choose" type="button">พักภาพสด</button>
+          </div>
+        </section>
       </div>
       <div class="output">
         <section class="panel viewer" aria-labelledby="viewer-heading">
@@ -90,7 +101,7 @@
         </section>
       </div>
     </div>
-    <footer><span>Collision by Chance</span><a href="/samples/credits">ที่มาของภาพตัวอย่าง</a></footer>
+    <footer><span>Collision by Chance</span><a id="credits-link" href="/samples/credits">ที่มาของภาพตัวอย่าง</a></footer>
   </main>
 </body>
 </html>

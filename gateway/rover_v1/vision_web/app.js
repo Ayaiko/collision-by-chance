@@ -16,12 +16,11 @@ let request;
 
 function report(text, mode) {
   const message = byId("message");
-  message.className = "message";
-  if (mode) message.classList.add(mode);
-  message.textContent = text;
+  message.className = mode ? "message " + mode : "message";
+  if (message.textContent !== text) message.textContent = text;
 }
 
-function clearView() {
+function resetResult() {
   preview.hidden = true;
   preview.removeAttribute("src");
   boxSvg.replaceChildren();
@@ -29,8 +28,12 @@ function clearView() {
   byId("dimensions").textContent = "";
   byId("count").textContent = "–";
   byId("timing").hidden = true;
-  byId("filename").textContent = source.name;
   byId("stage-state").hidden = false;
+}
+
+function clearView() {
+  resetResult();
+  byId("filename").textContent = source.name;
   byId("stage-state").textContent = "กำลังประมวลผลภาพ…";
   byId("stage").setAttribute("aria-busy", "true");
   report("กำลังตรวจจับสัญลักษณ์…");
@@ -90,6 +93,8 @@ function addRow(detection, index, ink) {
 
 function showResult(data) {
   const { width, height, processing_ms, detections } = data;
+  boxSvg.replaceChildren();
+  byId("detections").replaceChildren();
   if (data.engine_host) {
     byId("engine-host").textContent = data.engine_host;
     byId("engine-host").hidden = false;
@@ -153,34 +158,131 @@ function chooseFile(file) {
   analyze();
 }
 
-byId("choose").addEventListener("click", () => byId("file").click());
-byId("file").addEventListener("change", (event) => {
-  chooseFile(event.target.files[0]);
-  event.target.value = "";
-});
-for (const button of sampleButtons) {
-  button.addEventListener("click", () => {
-    const sample = button.dataset.sample;
-    source = { sample, name: sample + ".jpg" };
-    analyze();
+function startUpload() {
+  byId("choose").addEventListener("click", () => byId("file").click());
+  byId("file").addEventListener("change", (event) => {
+    chooseFile(event.target.files[0]);
+    event.target.value = "";
   });
-}
-document.querySelectorAll("input[name=size]").forEach((radio) => radio.addEventListener("change", analyze));
-byId("overlay").addEventListener("change", (event) => { byId("boxes").hidden = !event.target.checked; });
+  for (const button of sampleButtons) {
+    button.addEventListener("click", () => {
+      const sample = button.dataset.sample;
+      source = { sample, name: sample + ".jpg" };
+      analyze();
+    });
+  }
+  document.querySelectorAll("input[name=size]").forEach((radio) => radio.addEventListener("change", analyze));
 
-const dropZone = byId("drop-zone");
-let dragDepth = 0;
-for (const name of ["dragenter", "dragover", "dragleave", "drop"]) {
-  dropZone.addEventListener(name, (event) => {
-    event.preventDefault();
-    if (name === "dragenter") dragDepth++;
-    if (name === "dragover") event.dataTransfer.dropEffect = "copy";
-    if (name === "dragleave") dragDepth = Math.max(0, dragDepth - 1);
-    if (name === "drop") {
-      dragDepth = 0;
-      chooseFile(event.dataTransfer.files[0]);
-    }
-    dropZone.classList.toggle("is-over", dragDepth > 0);
-  });
+  const dropZone = byId("drop-zone");
+  let dragDepth = 0;
+  for (const name of ["dragenter", "dragover", "dragleave", "drop"]) {
+    dropZone.addEventListener(name, (event) => {
+      event.preventDefault();
+      if (name === "dragenter") dragDepth++;
+      if (name === "dragover") event.dataTransfer.dropEffect = "copy";
+      if (name === "dragleave") dragDepth = Math.max(0, dragDepth - 1);
+      if (name === "drop") {
+        dragDepth = 0;
+        chooseFile(event.dataTransfer.files[0]);
+      }
+      dropZone.classList.toggle("is-over", dragDepth > 0);
+    });
+  }
+  analyze();
 }
-analyze();
+
+function startCamera() {
+  document.title = "กล้องสด | Rover Vision Lab";
+  byId("page-title").textContent = "ภาพสดจาก Raspberry Pi";
+  byId("page-description").textContent = "ดูภาพจากกล้องและกรอบสัญลักษณ์ที่ OpenCV ตรวจพบ";
+  byId("upload-link").removeAttribute("aria-current");
+  byId("camera-link").setAttribute("aria-current", "page");
+  document.querySelector(".input-panel").hidden = true;
+  document.querySelector(".settings-panel").hidden = true;
+  document.querySelector(".camera-panel").hidden = false;
+  byId("credits-link").hidden = true;
+  byId("viewer-heading").textContent = "ภาพจากกล้อง";
+  byId("filename").textContent = "กล้อง CSI";
+  preview.alt = "ภาพจากกล้อง Raspberry Pi";
+
+  const button = byId("camera-toggle");
+  const state = byId("camera-status");
+  const stage = byId("stage");
+  const placeholder = byId("stage-state");
+  let running = false;
+  let current;
+  let nextFrame;
+
+  function setStatus(text, mode) {
+    state.dataset.mode = mode;
+    if (state.textContent !== text) state.textContent = text;
+  }
+
+  async function poll() {
+    const controller = new AbortController();
+    current = controller;
+    const started = performance.now();
+    const timeout = setTimeout(() => controller.abort(), 3500);
+    let retryDelay = 1000;
+    try {
+      const response = await fetch("/api/v1/camera/frame", { signal: controller.signal, cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.error) throw new Error(data.error || "อ่านภาพจากกล้องไม่ได้");
+      const image = new Image();
+      image.src = data.preview;
+      await image.decode();
+      if (!running || current !== controller) return;
+      if (controller.signal.aborted) throw new Error("ไม่ได้รับภาพจาก Pi ทันเวลา");
+      showResult(data);
+      stage.dataset.frameId = data.frame_id;
+      stage.setAttribute("aria-busy", "false");
+      const simulated = data.source === "simulated";
+      byId("filename").textContent = simulated ? "ภาพจำลอง" : "กล้อง CSI";
+      setStatus(simulated ? "กำลังแสดงภาพจำลอง" : "กำลังแสดงภาพสด", simulated ? "simulated" : "live");
+      retryDelay = Math.max(0, 125 - (performance.now() - started));
+    } catch (error) {
+      if (!running || current !== controller) return;
+      resetResult();
+      delete stage.dataset.frameId;
+      stage.setAttribute("aria-busy", "false");
+      placeholder.textContent = "ไม่มีภาพจากกล้อง";
+      report(error.name === "AbortError" || error instanceof TypeError
+        ? "ไม่ได้รับภาพจาก Pi กำลังลองเชื่อมต่อใหม่…" : error.message, "error");
+      setStatus("กำลังลองเชื่อมต่อใหม่…", "waiting");
+    } finally {
+      clearTimeout(timeout);
+      if (running && current === controller) nextFrame = setTimeout(poll, retryDelay);
+    }
+  }
+
+  function setRunning(active) {
+    running = active;
+    button.textContent = active ? "พักภาพสด" : "เริ่มภาพสด";
+    if (active) {
+      resetResult();
+      stage.setAttribute("aria-busy", "true");
+      placeholder.textContent = "กำลังรอภาพจากกล้อง…";
+      report("กำลังรอภาพจากกล้อง…");
+      setStatus("กำลังเชื่อมต่อกล้อง…", "waiting");
+      poll();
+    } else {
+      clearTimeout(nextFrame);
+      current?.abort();
+      current = null;
+      resetResult();
+      delete stage.dataset.frameId;
+      stage.setAttribute("aria-busy", "false");
+      placeholder.textContent = "พักภาพสดแล้ว";
+      report("กดเริ่มภาพสดเพื่อดูภาพจากกล้องต่อ");
+      setStatus("พักภาพสด", "paused");
+    }
+  }
+
+  button.addEventListener("click", () => setRunning(!running));
+  window.addEventListener("pagehide", () => setRunning(false));
+  setRunning(true);
+}
+
+byId("overlay").addEventListener("change", (event) => { byId("boxes").hidden = !event.target.checked; });
+if (location.pathname === "/camera") startCamera();
+else startUpload();
