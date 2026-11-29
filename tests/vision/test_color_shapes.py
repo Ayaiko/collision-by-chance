@@ -3,8 +3,8 @@ import unittest
 import cv2
 import numpy as np
 
-from gateway.rover_v1.interfaces import Frame
 from gateway.rover_v1 import color_shapes
+from gateway.rover_v1.interfaces import Frame
 
 
 def frame_of(rgb):

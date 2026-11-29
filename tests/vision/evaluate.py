@@ -69,7 +69,7 @@ def match_frame(actual, predicted):
 
 
 def score(truth, predictions):
-    counts = {label: dict(tp=0, fp=0, fn=0) for label in TARGETS.values()}
+    counts = {label: {"tp": 0, "fp": 0, "fn": 0} for label in TARGETS.values()}
     by_file = prediction_rows(truth, predictions)
     for row in truth:
         predicted = by_file[row["file"]]
@@ -86,7 +86,7 @@ def compare(truth, before, after):
     """Paired object-level counts; indices refer to each file's object list."""
     old, new = prediction_rows(truth, before), prediction_rows(truth, after)
     subsets = {
-        group: dict(targets=0, before=0, after=0, gained=0, lost=0)
+        group: {"targets": 0, "before": 0, "after": 0, "gained": 0, "lost": 0}
         for group in ("all", "small", "tilted")
     }
     changes = {}
@@ -95,12 +95,12 @@ def compare(truth, before, after):
         a, false_a = match_frame(actual, old[file])
         b, false_b = match_frame(actual, new[file])
         if a != b or false_a or false_b:
-            changes[file] = dict(
-                gained=sorted(b - a),
-                lost=sorted(a - b),
-                false_before=sorted(false_a),
-                false_after=sorted(false_b),
-            )
+            changes[file] = {
+                "gained": sorted(b - a),
+                "lost": sorted(a - b),
+                "false_before": sorted(false_a),
+                "false_after": sorted(false_b),
+            }
         for i, obj in enumerate(actual):
             if obj["label"] not in TARGETS.values():
                 continue
@@ -115,12 +115,12 @@ def compare(truth, before, after):
                 counts["after"] += i in b
                 counts["gained"] += i in b and i not in a
                 counts["lost"] += i in a and i not in b
-    return dict(
-        by_subset=subsets,
-        changes=changes,
-        before=score(truth, before),
-        after=score(truth, after),
-    )
+    return {
+        "by_subset": subsets,
+        "changes": changes,
+        "before": score(truth, before),
+        "after": score(truth, after),
+    }
 
 
 def main():

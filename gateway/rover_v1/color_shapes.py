@@ -11,7 +11,6 @@ import numpy as np
 
 from .interfaces import Candidate, Frame
 
-
 # OpenCV's 8-bit HSV hue spans 0..179 and red straddles both ends.
 HUES = {"green": ((35, 89),), "red": ((0, 11), (169, 179)), "blue": ((94, 132),)}
 TARGETS = {
@@ -100,17 +99,17 @@ def shape_of(contour):
     polygon = cv2.approxPolyDP(hull, 0.035 * cv2.arcLength(hull, True), True)
     # Pixel stair steps truncate the fitted corners more on small signs.
     quad_coverage = 0.80 if min(width, height) < 30 else 0.89
+    # A narrow rectangle needs additional evidence of perspective distortion.
     if (
         len(polygon) == 4
         and (fill >= 0.74 or (fill >= 0.60 and area >= 0.90 * hull_area))
         and cv2.contourArea(polygon) >= quad_coverage * hull_area
+        and (
+            (aspect >= 0.75 and fill >= 0.74)
+            or (aspect >= 0.50 and _sheared_quad(polygon))
+        )
     ):
-        # A narrow right-angled rectangle is ambiguous. Shear supplies additional
-        # perspective evidence when a tilted square has unequal apparent sides.
-        if (aspect >= 0.75 and fill >= 0.74) or (
-            aspect >= 0.50 and _sheared_quad(polygon)
-        ):
-            return "square"
+        return "square"
     if len(polygon) >= 6 and 0.68 <= fill <= 0.86 and len(contour) >= 5:
         major, minor = cv2.fitEllipse(contour)[1]
         ellipse_area = math.pi * major * minor / 4
@@ -318,7 +317,7 @@ def detect(frame):
                 label = "unknown"
             index = len(detections)
             detections.append(
-                dict(bbox_xyxy=box, color=color, shape=shape, label=label)
+                {"bbox_xyxy": box, "color": color, "shape": shape, "label": label}
             )
         if label == "unknown" and min(w, h) >= 3 and max(w, h) <= 20:
             seeds.append((color, seed, index))
@@ -336,7 +335,7 @@ def detect(frame):
                 for d in detections
             ):
                 continue
-            result = dict(bbox_xyxy=box, color=color, shape=shape, label=label)
+            result = {"bbox_xyxy": box, "color": color, "shape": shape, "label": label}
             if index is None:
                 detections.append(result)
             else:
