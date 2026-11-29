@@ -1,0 +1,444 @@
+[
+  {
+    "file": "images/roboflow-047xEhyjsmGH4RgxPCEt.jpg",
+    "author": "Zlls Workspace",
+    "title": "teknofest_iha_bayrak 047xEhyjsmGH4RgxPCEt",
+    "source": "https://universe.roboflow.com/zlls-workspace-1vsay/teknofest_iha_bayrak",
+    "image_url": "https://source.roboflow.com/mACiDwhcy1SSx5rbSm3qNR6pv2P2/047xEhyjsmGH4RgxPCEt/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "photograph of printed or cut-paper shapes",
+    "downloaded_size": [
+      2296,
+      4080
+    ],
+    "saved_size": [
+      270,
+      480
+    ],
+    "source_sha256": "89ea3bc6e5eac9506df490e8caee514d8184d9fbb5cce6a8b68e983024bfa341",
+    "sha256": "1d3044c9278127c5c58117997c761cebf2003d50e312aa1f80d30f7809c20857",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-24JoyOPo4zXNOLt8UE4Q.jpg",
+    "author": "IOT",
+    "title": "shape-detection-vzdvq 24JoyOPo4zXNOLt8UE4Q",
+    "source": "https://universe.roboflow.com/iot-gmbvh/shape-detection-vzdvq",
+    "image_url": "https://source.roboflow.com/C1C2aMWgKFV765SUtDByj66xEY62/24JoyOPo4zXNOLt8UE4Q/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "photograph of printed or cut-paper shapes",
+    "downloaded_size": [
+      640,
+      640
+    ],
+    "saved_size": [
+      480,
+      480
+    ],
+    "source_sha256": "581d9da27ed5d7cf12d40fa74ddc33787e682035fa6ee03efb6948272dd3d796",
+    "sha256": "74146be1dfeec9b51ca22e035f27fa48a715afc05a7a054cc18204c3af26defa",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-4dGQhFHQ31zOUgWFcszB.jpg",
+    "author": "IOT",
+    "title": "shape-detection-vzdvq 4dGQhFHQ31zOUgWFcszB",
+    "source": "https://universe.roboflow.com/iot-gmbvh/shape-detection-vzdvq",
+    "image_url": "https://source.roboflow.com/C1C2aMWgKFV765SUtDByj66xEY62/4dGQhFHQ31zOUgWFcszB/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "photograph of printed or cut-paper shapes",
+    "downloaded_size": [
+      640,
+      640
+    ],
+    "saved_size": [
+      480,
+      480
+    ],
+    "source_sha256": "91e4fa8dac4cdefe0c752aa513cd8ef546442d269b99dc21d3bdfafa71f9f548",
+    "sha256": "2f34323d3284ab07dc418a03dc8d34c5cecbedf24c25b520514184d94194c448",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-4v11fVZvNEDh313hX4Kz.jpg",
+    "author": "IOT",
+    "title": "shape-detection-vzdvq 4v11fVZvNEDh313hX4Kz",
+    "source": "https://universe.roboflow.com/iot-gmbvh/shape-detection-vzdvq",
+    "image_url": "https://source.roboflow.com/C1C2aMWgKFV765SUtDByj66xEY62/4v11fVZvNEDh313hX4Kz/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "photograph of printed or cut-paper shapes",
+    "downloaded_size": [
+      640,
+      640
+    ],
+    "saved_size": [
+      480,
+      480
+    ],
+    "source_sha256": "8ab2e438034608fa7ea2d04a518043343de8edfd785692245d458270cc6c3236",
+    "sha256": "31c29de1784e1dab474fc1c81c030afe94b42ba7e4729bfc200f87d4de31c8c1",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-118164025.jpg",
+    "author": "Globetrotter19",
+    "title": "Touristenpfad Rotes Dreieck, 2022 Jánoshegy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Touristenpfad_Rotes_Dreieck,_2022_J%C3%A1noshegy.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Touristenpfad_Rotes_Dreieck%2C_2022_J%C3%A1noshegy.jpg/960px-Touristenpfad_Rotes_Dreieck%2C_2022_J%C3%A1noshegy.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "4fade10f09a9269981da65ce48d533e483df0de4aaa157cd96f8acf0ab23fe76",
+    "sha256": "753574f7bad71d8d799c13b38eae9a7a7e79146d9d5c3ff77ce71451e74e85b1",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-118306244.jpg",
+    "author": "Globetrotter19",
+    "title": "Wanderweg Zeichen, Rot, blau, gelber Streifen, gelber Kreis, grünes, blaues Kreuz, rotes Dreieck, Zentrum, 2022 Dobogókő.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wanderweg_Zeichen,_Rot,_blau,_gelber_Streifen,_gelber_Kreis,_gr%C3%BCnes,_blaues_Kreuz,_rotes_Dreieck,_Zentrum,_2022_Dobog%C3%B3k%C5%91.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wanderweg_Zeichen%2C_Rot%2C_blau%2C_gelber_Streifen%2C_gelber_Kreis%2C_gr%C3%BCnes%2C_blaues_Kreuz%2C_rotes_Dreieck%2C_Zentrum%2C_2022_Dobog%C3%B3k%C5%91.jpg/960px-Wanderweg_Zeichen%2C_Rot%2C_blau%2C_gelber_Streifen%2C_gelber_Kreis%2C_gr%C3%BCnes%2C_blaues_Kreuz%2C_rotes_Dreieck%2C_Zentrum%2C_2022_Dobog%C3%B3k%C5%91.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "acf1018604fcfd604d0d0c693dc85bfa2d93a040c545e02e81bf5b769f85450c",
+    "sha256": "ef365053f7652cfaf68ed16c35ebcb18e276c1b85669fb3fbad74b560c61adf9",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-118333651.jpg",
+    "author": "Globetrotter19",
+    "title": "Wegweiser Rotes Dreieck Wegweiser, Waldbrandwarnzeichen, 2022 Dobogókő.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wegweiser_Rotes_Dreieck_Wegweiser,_Waldbrandwarnzeichen,_2022_Dobog%C3%B3k%C5%91.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Wegweiser_Rotes_Dreieck_Wegweiser%2C_Waldbrandwarnzeichen%2C_2022_Dobog%C3%B3k%C5%91.jpg/960px-Wegweiser_Rotes_Dreieck_Wegweiser%2C_Waldbrandwarnzeichen%2C_2022_Dobog%C3%B3k%C5%91.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "4e3583c90f031ab87ac3b25fd5abbd7455fc803a96118740fe7bd12902a035f5",
+    "sha256": "06ec21db234c0aad92ed73720766be69137022640f5074f4aacb0ba23b568735",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-17425177.jpg",
+    "author": "Xnatedawgx",
+    "title": "Green circle, Mt Falcon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_circle,_Mt_Falcon.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Green_circle%2C_Mt_Falcon.jpg/960px-Green_circle%2C_Mt_Falcon.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "1abf9d1e30e78a2c61ed9d21cde3f6a5d73185e27b319467bd13d693b0b6e802",
+    "sha256": "129fa14a232c954c4c9c3e03684e3584d33a5b3d6bd6d86411262e9666ce9cb4",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-118707980.jpg",
+    "author": "Globetrotter19",
+    "title": "Schlucht, 'Blauer Quadrat' Wanderweg, 2022 Pilisszentkereszt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Schlucht,_%27Blauer_Quadrat%27_Wanderweg,_2022_Pilisszentkereszt.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Schlucht%2C_%27Blauer_Quadrat%27_Wanderweg%2C_2022_Pilisszentkereszt.jpg/960px-Schlucht%2C_%27Blauer_Quadrat%27_Wanderweg%2C_2022_Pilisszentkereszt.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "0696cf88ab34df45cca3cc18e0a15d97b7237aa5738d254de8743424caf4f1c3",
+    "sha256": "e8d670b4ecfdc7e779ae7bebffa9cb56f4b0dff2f480dfe276d1ad0b5b549cad",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-126820823.jpg",
+    "author": "Globetrotter19",
+    "title": "'Grüner Streifen' Wanderweg, Kőbányaistrasse, 2022 Budakalász.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Gr%C3%BCner_Streifen%27_Wanderweg,_K%C5%91b%C3%A1nyaistrasse,_2022_Budakal%C3%A1sz.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%27Gr%C3%BCner_Streifen%27_Wanderweg%2C_K%C5%91b%C3%A1nyaistrasse%2C_2022_Budakal%C3%A1sz.jpg/960px-%27Gr%C3%BCner_Streifen%27_Wanderweg%2C_K%C5%91b%C3%A1nyaistrasse%2C_2022_Budakal%C3%A1sz.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "8c51a1cbbe6b40717c87c954ad3b835e5c75e0ae40341043ab3365106c5def61",
+    "sha256": "eef0e765c006b32fc8a2dc8068759208396a6a5b452f46e4000946d210e7e27d",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-185427996.jpg",
+    "author": "Globetrotter19",
+    "title": "Lehrpfad der Remete-Schlucht, W Eingang, Schranke, Wegmarkierungen, 2026 Remeteszőlős.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lehrpfad_der_Remete-Schlucht,_W_Eingang,_Schranke,_Wegmarkierungen,_2026_Remetesz%C5%91l%C5%91s.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lehrpfad_der_Remete-Schlucht%2C_W_Eingang%2C_Schranke%2C_Wegmarkierungen%2C_2026_Remetesz%C5%91l%C5%91s.jpg/960px-Lehrpfad_der_Remete-Schlucht%2C_W_Eingang%2C_Schranke%2C_Wegmarkierungen%2C_2026_Remetesz%C5%91l%C5%91s.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "c47d1596737eea0485ea58bfc6aae9074738cc752927329563faddf91b3dd83f",
+    "sha256": "590aaebb14260050675724fa4f4ea07e3d51ba894d64aad94ef3106f1d9a66c0",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-118306231.jpg",
+    "author": "Globetrotter19",
+    "title": "Müllbehälter, Nistkasten, Wanderweg Zeichen, Zentrum, 2022 Dobogókő.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCllbeh%C3%A4lter,_Nistkasten,_Wanderweg_Zeichen,_Zentrum,_2022_Dobog%C3%B3k%C5%91.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/M%C3%BCllbeh%C3%A4lter%2C_Nistkasten%2C_Wanderweg_Zeichen%2C_Zentrum%2C_2022_Dobog%C3%B3k%C5%91.jpg/960px-M%C3%BCllbeh%C3%A4lter%2C_Nistkasten%2C_Wanderweg_Zeichen%2C_Zentrum%2C_2022_Dobog%C3%B3k%C5%91.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "2219af6af2c8dd4f878592c0147055e005548e2a3f2e255fa4bb1988d1ea13a7",
+    "sha256": "783cda5b94919339e312775d13758cc95ff6c9ea0775d1d71012435268d46bdf",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-118196910.jpg",
+    "author": "Globetrotter19",
+    "title": "Aussichtsturm, Wanderwegzeichen, 2022 Jánoshegy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aussichtsturm,_Wanderwegzeichen,_2022_J%C3%A1noshegy.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Aussichtsturm%2C_Wanderwegzeichen%2C_2022_J%C3%A1noshegy.jpg/960px-Aussichtsturm%2C_Wanderwegzeichen%2C_2022_J%C3%A1noshegy.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "6190c70379fa0950e2c22b10df4db2644c359adc2753490f939a9cd5f6481547",
+    "sha256": "5b13f2ff2a1c26da4e91bf9ab3332cf02c49e0a2ded20029404e139fb7ad50f9",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-147022392.jpg",
+    "author": "Globetrotter19",
+    "title": "Királystrasse, Rote, gelbe, grüne Wanderwege, 2024 Dömös.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kir%C3%A1lystrasse,_Rote,_gelbe,_gr%C3%BCne_Wanderwege,_2024_D%C3%B6m%C3%B6s.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Kir%C3%A1lystrasse%2C_Rote%2C_gelbe%2C_gr%C3%BCne_Wanderwege%2C_2024_D%C3%B6m%C3%B6s.jpg/960px-Kir%C3%A1lystrasse%2C_Rote%2C_gelbe%2C_gr%C3%BCne_Wanderwege%2C_2024_D%C3%B6m%C3%B6s.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1321
+    ],
+    "saved_size": [
+      349,
+      480
+    ],
+    "source_sha256": "4d6ec60e4680b997d49c149f42c1fae46925cfba79192cd19d176130b6abad0f",
+    "sha256": "538fddf19c93e5802432b2d75334b95d40e13c34485e78ff69a9914c6ba44a5f",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-74533591.jpg",
+    "author": "Guilhem Vellut from Annecy, France",
+    "title": "Dambach @ Alsace (44590485745).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dambach_@_Alsace_(44590485745).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Dambach_%40_Alsace_%2844590485745%29.jpg/960px-Dambach_%40_Alsace_%2844590485745%29.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      640
+    ],
+    "saved_size": [
+      480,
+      320
+    ],
+    "source_sha256": "c7604c4afea53922576e15a2fd64b57b89bc189aaf6217f5e48e0d900ca0d36d",
+    "sha256": "01f34cc3a9653d147f9c67c8f6e53891855c0c1df967be09499697e0200addba",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-101011860.jpg",
+    "author": "Will Keightley",
+    "title": "Parachute at Ski Santa Fe.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Parachute_at_Ski_Santa_Fe.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Parachute_at_Ski_Santa_Fe.jpg/960px-Parachute_at_Ski_Santa_Fe.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "771ed146460c76ae1b6cad9afaa7a454efc254c4f53f51ff00409fdbf1de6257",
+    "sha256": "35d46e599bcfcfb8d8684334580b8ca1f3b169f863e247a67437af0dd34440a1",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-201800581.jpg",
+    "author": "Globetrotter19",
+    "title": "'Aufforstung' Informationstafel, Bükk Blue Wanderweg, 2026 Felsőtárkány.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Aufforstung%27_Informationstafel,_B%C3%BCkk_Blue_Wanderweg,_2026_Fels%C5%91t%C3%A1rk%C3%A1ny.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/%27Aufforstung%27_Informationstafel%2C_B%C3%BCkk_Blue_Wanderweg%2C_2026_Fels%C5%91t%C3%A1rk%C3%A1ny.jpg/960px-%27Aufforstung%27_Informationstafel%2C_B%C3%BCkk_Blue_Wanderweg%2C_2026_Fels%C5%91t%C3%A1rk%C3%A1ny.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "6c83fc31a4f0444b717fd08a50202d2723322f7f9f027ee76e1e25249c6cfacd",
+    "sha256": "2464dc9ed4612099b9ce02665c845613e9b71a0ebe7186ea44ce09380a0133f8",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-6956934.jpg",
+    "author": "Peter from Wellesley",
+    "title": "Crested Butte Mountain trail markers.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crested_Butte_Mountain_trail_markers.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Crested_Butte_Mountain_trail_markers.jpg/960px-Crested_Butte_Mountain_trail_markers.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      638
+    ],
+    "saved_size": [
+      480,
+      319
+    ],
+    "source_sha256": "7efd72d1ca8b8efc5983371d37a7f7611cbcafe7d3852761f11ff6cc02525e0a",
+    "sha256": "8158be86e1592ef11b779d1a2992ec2e5dad921aea454dab02df0016e2d47a29",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-53630195.jpg",
+    "author": "Kinney",
+    "title": "Mammoth Lakes, CA 93546, USA - panoramio (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mammoth_Lakes,_CA_93546,_USA_-_panoramio_(1).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Mammoth_Lakes%2C_CA_93546%2C_USA_-_panoramio_%281%29.jpg/960px-Mammoth_Lakes%2C_CA_93546%2C_USA_-_panoramio_%281%29.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "context": "outdoor photograph",
+    "attribution": "Kinney",
+    "downloaded_size": [
+      960,
+      1337
+    ],
+    "saved_size": [
+      345,
+      480
+    ],
+    "source_sha256": "6f9c1c9556f4eb5a0281ec800af20947bf70b661749b67eeee2410f048ee7502",
+    "sha256": "b080bb293aa233ab757b14fa94d9f9c8a1fd76bb53ec4c3c6ab534f3424b2e98",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-177105101.jpg",
+    "author": "Niranjan Arminius",
+    "title": "Sugarbush Ski Trail Signage 2 2015.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sugarbush_Ski_Trail_Signage_2_2015.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Sugarbush_Ski_Trail_Signage_2_2015.jpg/960px-Sugarbush_Ski_Trail_Signage_2_2015.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      625
+    ],
+    "saved_size": [
+      480,
+      313
+    ],
+    "source_sha256": "4376ee2cd602f68a04a9dd97a806f15a581af627ed6680b01abdbe57a9552af6",
+    "sha256": "1a86d4c2757d41bd6f05fb9e35ad7642f1a6c5c2d597f3da9493022941c6c515",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-30513868.jpg",
+    "author": "This Photo was taken by Wolfgang Moroder . Feel free to use my photos, but please mention me as the author and send me a message . This image is not in the public domain . Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media , if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved. Please if you think that any changes should be required, please inform the author. Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract .",
+    "title": "Groomed skirun from Seceda Val Gardena.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Groomed_skirun_from_Seceda_Val_Gardena.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Groomed_skirun_from_Seceda_Val_Gardena.jpg/960px-Groomed_skirun_from_Seceda_Val_Gardena.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "context": "outdoor photograph",
+    "downloaded_size": [
+      960,
+      641
+    ],
+    "saved_size": [
+      480,
+      321
+    ],
+    "source_sha256": "b09b90e99ca6d1538d0d0531f77132276bf3fc7856b4f2802a7916a317ca1fcd",
+    "sha256": "3cf205f3f8bc0dd7ee2e53116c4ab2ab6370b0a4bf5e4c6f5028f345f3be1012",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  }
+]
