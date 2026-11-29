@@ -140,6 +140,68 @@ class ColorShapeTests(unittest.TestCase):
             [d["label"] for d in result if d["label"] != "unknown"], ["green_circle"]
         )
 
+    def test_dim_printed_targets_and_decoys_survive_fragmented_value_mask(self):
+        rgb = np.full((105, 270, 3), 95, np.uint8)
+        red, green, blue = (34, 8, 12), (10, 33, 16), (10, 17, 37)
+        cv2.fillConvexPoly(rgb, np.int32([(14, 47), (49, 30), (39, 57)]), red)
+        cv2.circle(rgb, (77, 44), 14, green, -1)
+        cv2.fillConvexPoly(
+            rgb, np.int32([(113, 29), (138, 37), (130, 61), (106, 52)]), blue
+        )
+        cv2.circle(rgb, (163, 43), 13, red, -1)
+        cv2.rectangle(rgb, (190, 29), (215, 54), green, -1)
+        cv2.fillConvexPoly(rgb, np.int32([(232, 56), (243, 29), (258, 55)]), blue)
+        # Uneven illumination crosses the ordinary HSV value cutoff in bands.
+        rgb[:, ::4] = np.clip(rgb[:, ::4].astype(np.int16) + 10, 0, 255)
+        rows = [
+            d for d in color_shapes.detect(frame_of(rgb)) if d["label"] != "unknown"
+        ]
+        self.assertCountEqual(
+            [d["label"] for d in rows], ["red_triangle", "green_circle", "blue_square"]
+        )
+        self.assertTrue(all(d["bbox_xyxy"][0] < 140 for d in rows))
+
+    def test_dim_triangle_can_overlap_a_different_bright_triangles_box(self):
+        rgb = np.full((130, 130, 3), 190, np.uint8)
+        cv2.fillConvexPoly(rgb, np.int32([(20, 20), (80, 20), (20, 80)]), (180, 20, 23))
+        cv2.fillConvexPoly(rgb, np.int32([(26, 85), (85, 85), (85, 26)]), (34, 8, 12))
+        rows = color_shapes.detect(frame_of(rgb))
+        self.assertEqual(sum(d["label"] == "red_triangle" for d in rows), 2)
+
+    def test_magenta_triangle_is_not_promoted_as_burgundy(self):
+        for hue in (165, 168):
+            with self.subTest(hue=hue):
+                hsv = np.full((95, 110, 3), (0, 0, 190), np.uint8)
+                cv2.fillConvexPoly(
+                    hsv, np.int32([(16, 55), (78, 24), (62, 69)]), (hue, 220, 155)
+                )
+                rgb = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
+                rows = color_shapes.detect(frame_of(rgb))
+                self.assertFalse(any(d["label"] == "red_triangle" for d in rows))
+
+    def test_screen_and_tabletop_tangram_triangles_remain_distinct_in_dim_light(self):
+        from pathlib import Path
+
+        path = (
+            Path(__file__).parent
+            / "fixtures/small-tilted-2/images/commons-63144086.jpg"
+        )
+        rgb = cv2.cvtColor(color_shapes.read_bgr(path), cv2.COLOR_BGR2RGB)
+        dim = cv2.GaussianBlur((rgb * 0.55).astype(np.uint8), (3, 3), 0.7)
+        triangles = sorted(
+            d["bbox_xyxy"]
+            for d in color_shapes.detect(frame_of(dim))
+            if d["label"] == "red_triangle"
+        )
+        self.assertEqual(len(triangles), 2)
+        for x, y in [(151, 129), (171, 285)]:
+            self.assertTrue(
+                any(
+                    left <= x < right and top <= y < bottom
+                    for left, top, right, bottom in triangles
+                )
+            )
+
     def test_gray_image_and_malformed_frame(self):
         self.assertEqual(
             color_shapes.detect(frame_of(np.full((240, 320, 3), 120, np.uint8))), []
