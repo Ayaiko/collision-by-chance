@@ -1,0 +1,645 @@
+[
+  {
+    "file": "images/roboflow-0VShqbI7L4iHffWQEv9n.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          193,
+          136,
+          247,
+          190
+        ],
+        "small": false,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          254,
+          132,
+          307,
+          186
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          307,
+          128,
+          350,
+          177
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-0pvZYRRE98EVhpGl3UqA.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          68,
+          119,
+          136,
+          183
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          150,
+          119,
+          217,
+          185
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          229,
+          122,
+          304,
+          185
+        ],
+        "small": false,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-0KljqmO3HTbOE5Lw6vDx.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          40,
+          93,
+          113,
+          164
+        ],
+        "small": false,
+        "tilted": false
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          247,
+          167,
+          320,
+          240
+        ],
+        "small": false,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          196,
+          94,
+          264,
+          167
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          55,
+          181,
+          130,
+          248
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          126,
+          239,
+          199,
+          314
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          329,
+          222,
+          403,
+          289
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          32,
+          280,
+          107,
+          353
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          201,
+          279,
+          275,
+          350
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-0DGvRjU4nKpBjY7ezf81.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          232,
+          94,
+          251,
+          153
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-062BqCxMDMqvSouwuzhn.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          311,
+          107,
+          319,
+          114
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          344,
+          129,
+          351,
+          136
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          315,
+          163,
+          322,
+          171
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          341,
+          169,
+          349,
+          177
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          270,
+          171,
+          278,
+          178
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          250,
+          144,
+          258,
+          151
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          228,
+          114,
+          236,
+          121
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          312,
+          215,
+          316,
+          219
+        ],
+        "small": true,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/commons-35597024.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          126,
+          126,
+          265,
+          224
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The flat metal inset rests on a receding tabletop. Its four edges project to a slanted parallelogram."
+      }
+    ]
+  },
+  {
+    "file": "images/commons-63144086.jpg",
+    "objects": [
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          136,
+          120,
+          167,
+          138
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          135,
+          266,
+          207,
+          306
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The flat red tangram triangle is viewed from above and the side. Its plane follows the receding tabletop."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          177,
+          265,
+          233,
+          325
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          203,
+          269,
+          242,
+          310
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-122573508.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          36,
+          18,
+          172,
+          85
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          29,
+          109,
+          97,
+          172
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          109,
+          110,
+          191,
+          183
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          200,
+          30,
+          259,
+          154
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          272,
+          24,
+          332,
+          149
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          347,
+          17,
+          459,
+          145
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-33402556.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          223,
+          96,
+          239,
+          108
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "Only the upper shoulder portion of the disk remains on the garment, curving toward the side."
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          228,
+          117,
+          242,
+          139
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The right-hand print curves away at the side of the chest and is visibly narrower than the center-row disks."
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          222,
+          148,
+          233,
+          170
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The side of the garment compresses the visible disk horizontally."
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          223,
+          179,
+          235,
+          201
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The print follows an oblique fold along the side of the shirt."
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          223,
+          211,
+          241,
+          234
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The print is foreshortened at the side seam."
+      }
+    ]
+  },
+  {
+    "file": "images/commons-1167827.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          14,
+          202,
+          67,
+          232
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The floor mat is seen from the side, flattening the circular print into an ellipse."
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          73,
+          190,
+          125,
+          217
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The full disk lies on the receding floor plane."
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          129,
+          178,
+          177,
+          206
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The full disk lies on the receding floor plane."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          39,
+          242,
+          105,
+          275
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          109,
+          227,
+          168,
+          261
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          0,
+          256,
+          36,
+          289
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          88,
+          283,
+          154,
+          330
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-76978308.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          79,
+          95,
+          95,
+          114
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          81,
+          134,
+          97,
+          151
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          118,
+          217,
+          130,
+          229
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-152523761.jpg",
+    "objects": [
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          217,
+          151,
+          234,
+          174
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The red dayboard recedes toward its side and has a narrower projected face than the neighboring panel."
+      }
+    ]
+  },
+  {
+    "file": "images/commons-17995145.jpg",
+    "objects": [
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          57,
+          119,
+          105,
+          206
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The triangular dayboard is visibly narrower than its span on a frontal view and the rear board shows a different orientation."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          179,
+          128,
+          220,
+          212
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-185427999.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          232,
+          205,
+          241,
+          215
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The directional sign recedes along its right end, skewing the white square backing around the blue blaze."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          198,
+          203,
+          219,
+          211
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-185427989.jpg",
+    "objects": []
+  },
+  {
+    "file": "images/commons-52372591.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          139,
+          139,
+          249,
+          262
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-0Boho9XK129d16Vy94Zw.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          27,
+          209,
+          41,
+          227
+        ]
+      }
+    ]
+  }
+]

@@ -45,3 +45,6 @@
 - เขียนใหม่: navigation (v1b 15 states, scoring, safety การหมุน, simulator, benchmark)
 - อัปเดต: overview, AGENTS, sensors/vl53l0x (out_of_range), testing (5 suites ใหม่), roadmap (slice 4), index, open-questions (#6 ปรับ, เพิ่ม #26–#30)
 - ผลใหม่เป็น simulation/unit เท่านั้น — ไม่มีผลฮาร์ดแวร์; การหมุนบนรถจริงยังปิด
+
+## [2026-11-29] test | ตรวจป้ายบน Raspberry Pi
+- ทดสอบตรวจป้ายจากไฟล์บน Pi 5 ด้วย OpenCV และ MobileNetV2 [ผลและหลักฐาน](../docs/vision-poc/README.md)

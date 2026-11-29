@@ -1,0 +1,359 @@
+[
+  {
+    "file": "images/roboflow-0VShqbI7L4iHffWQEv9n.jpg",
+    "author": "2023PNUSmartboat",
+    "title": "buoy-and-color 0VShqbI7L4iHffWQEv9n",
+    "source": "https://universe.roboflow.com/2023pnusmartboat-ktg6o/buoy-and-color",
+    "image_url": "https://source.roboflow.com/QM8FrIVfdJcJUzad11tKMc21zRa2/0VShqbI7L4iHffWQEv9n/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "indoor robotics display board",
+    "downloaded_size": [
+      4608,
+      2592
+    ],
+    "saved_size": [
+      480,
+      270
+    ],
+    "source_sha256": "071603083c873d675db705ed8026648e4c5e7bdc8a8b2db6009b241e637acc9b",
+    "sha256": "2a608a4169b73c1a2d91ecfb3d60d0510d8cb30a8102f3c121f0fe529cd88860",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-0pvZYRRE98EVhpGl3UqA.jpg",
+    "author": "2023PNUSmartboat",
+    "title": "buoy-and-color 0pvZYRRE98EVhpGl3UqA",
+    "source": "https://universe.roboflow.com/2023pnusmartboat-ktg6o/buoy-and-color",
+    "image_url": "https://source.roboflow.com/QM8FrIVfdJcJUzad11tKMc21zRa2/0pvZYRRE98EVhpGl3UqA/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "indoor robotics display board",
+    "downloaded_size": [
+      4608,
+      2592
+    ],
+    "saved_size": [
+      480,
+      270
+    ],
+    "source_sha256": "e0a8ef4bd9595b3b2a14cf986fa18d713f09df8fec31ced7b7b48e2486cb288f",
+    "sha256": "1aec60e4781478d2233e591f2df2fec8dbe955a12f40e0eacfbb72a2230a5391",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-0KljqmO3HTbOE5Lw6vDx.jpg",
+    "author": "kmutt",
+    "title": "red_green_object_detection 0KljqmO3HTbOE5Lw6vDx",
+    "source": "https://universe.roboflow.com/kmutt-eghvb/red_green_object_detection",
+    "image_url": "https://source.roboflow.com/1LrEsddKNdXIeFhIu4zFkkxiV302/0KljqmO3HTbOE5Lw6vDx/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "bench-top colored tokens",
+    "downloaded_size": [
+      640,
+      480
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "0e0fab80a381b9ddd55700af8319610050e73745019098a6818f848e8a88e586",
+    "sha256": "28a385e12b45071bb6cea5a01133ab79d412fba0d4a0fd1af5267e99d85b408b",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-0DGvRjU4nKpBjY7ezf81.jpg",
+    "author": "Roboboat",
+    "title": "roboboat-khwy6 0DGvRjU4nKpBjY7ezf81",
+    "source": "https://universe.roboflow.com/roboboat-woo2w/roboboat-khwy6",
+    "image_url": "https://source.roboflow.com/HqTcAUBAUnSrVnhNOXAoTXeippr2/0DGvRjU4nKpBjY7ezf81/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "robotics water course, cross-marker distractor",
+    "downloaded_size": [
+      5184,
+      3456
+    ],
+    "saved_size": [
+      480,
+      320
+    ],
+    "source_sha256": "baa504f4546dc5a6e62bcbf2112a2decc4aa37b76fb26aac4600017202eca8e4",
+    "sha256": "b12df9f059da965a8668a2fc1c9772d3a6773c042cb91d5974ab7b3f617f7bbc",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-062BqCxMDMqvSouwuzhn.jpg",
+    "author": "Shapes",
+    "title": "shapes_color 062BqCxMDMqvSouwuzhn",
+    "source": "https://universe.roboflow.com/shapes-t2ft3/shapes_color",
+    "image_url": "https://source.roboflow.com/LFtUBjOoW3XtHGe5hvcn4HDpaM93/062BqCxMDMqvSouwuzhn/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "flat colored field targets photographed from the air",
+    "downloaded_size": [
+      6000,
+      3376
+    ],
+    "saved_size": [
+      480,
+      270
+    ],
+    "source_sha256": "3e64fb8ce441c4c9d121609078010e3425d0d1239d41d6ca481ca425939fc1ea",
+    "sha256": "e1d9e6b63e5f37232f981ae920f9f29bd71412da9c595cdffab0c763a8301349",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-35597024.jpg",
+    "author": "Syrupisbetterthanjelly",
+    "title": "Montessori Metal Insets Tray.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Montessori_Metal_Insets_Tray.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Montessori_Metal_Insets_Tray.jpg/960px-Montessori_Metal_Insets_Tray.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "blue square Montessori inset on a tray",
+    "downloaded_size": [
+      960,
+      717
+    ],
+    "saved_size": [
+      480,
+      359
+    ],
+    "source_sha256": "28a22e664dc02a626ca5689afbb48ad62982aee448c64bb6724dbeea8d983103",
+    "sha256": "c5e82804680b880ca9f3c0bfb9daf31413f31515782d6ae39d993c0541622300",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-63144086.jpg",
+    "author": "Le Cube",
+    "title": "11-03-15-mediation.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:11-03-15-mediation.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/11-03-15-mediation.jpg/960px-11-03-15-mediation.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "classroom tangram and tablet display",
+    "downloaded_size": [
+      960,
+      1278
+    ],
+    "saved_size": [
+      361,
+      480
+    ],
+    "source_sha256": "25f67003bc357ef89f95b0a1b229ee792351e160a785b484eaa8fcd9725a3f91",
+    "sha256": "7b43e615fcb3ab19b3b538fec91743efed4d3f77aae7da665b3557ef9e9f10c6",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-122573508.jpg",
+    "author": "Tomruen",
+    "title": "21st-century-pattern-blocks.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:21st-century-pattern-blocks.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/21st-century-pattern-blocks.jpg/960px-21st-century-pattern-blocks.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "tabletop pattern blocks",
+    "downloaded_size": [
+      960,
+      659
+    ],
+    "saved_size": [
+      480,
+      330
+    ],
+    "source_sha256": "352907199be74435a5840f8861446c758ddda06d260d6e0965e6dd84dd121249",
+    "sha256": "11d5aace97c0df74e29dd9a17c9fd3c5dc78ee68154d347ada02b7e2f9e1072c",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-33402556.jpg",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "title": "Anime Expo 2011 - Twister Guy (5892749591).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anime_Expo_2011_-_Twister_Guy_(5892749591).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Anime_Expo_2011_-_Twister_Guy_%285892749591%29.jpg/960px-Anime_Expo_2011_-_Twister_Guy_%285892749591%29.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "context": "printed circles on a costume",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "45c2ee5fc58c2df3e636b65ab54567d208a0843ec035bd1a7876a8f3554fa653",
+    "sha256": "c5411915bb0b548c2035701684bdb59c2ae79a506a28002ec71e44d426636cea",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-1167827.jpg",
+    "author": "Jerry Daykin from Cambridge, United Kingdom",
+    "title": "Twister18-12-03 (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Twister18-12-03_(1).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Twister18-12-03_%281%29.jpg/960px-Twister18-12-03_%281%29.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "context": "printed indoor game mat",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "040bb9180074c5f239d905e6a826a91b12036bb1c89e89d53a4a8eabfe7f2e02",
+    "sha256": "b009c12288dca5cfede4e6c00e8d3811ecbf942c9de24279ddf74f426dd992d2",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-76978308.jpg",
+    "author": "Xnatedawgx",
+    "title": "10th Mountain and Slades trail sign, Ski Cooper.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:10th_Mountain_and_Slades_trail_sign,_Ski_Cooper.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/10th_Mountain_and_Slades_trail_sign%2C_Ski_Cooper.jpg/960px-10th_Mountain_and_Slades_trail_sign%2C_Ski_Cooper.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "printed ski trail sign",
+    "downloaded_size": [
+      960,
+      1707
+    ],
+    "saved_size": [
+      270,
+      480
+    ],
+    "source_sha256": "f022e0b83ee50f25053f327efe61cb700591579fa4ce01b5770a8f4797127109",
+    "sha256": "6eda174a815ad87d504cd76dc98a69cb084814c738996679d61cee407e1cfa3e",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-152523761.jpg",
+    "author": "Chris Light",
+    "title": "Channel marker 2790.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Channel_marker_2790.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Channel_marker_2790.jpg/960px-Channel_marker_2790.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "waterway navigation dayboard",
+    "downloaded_size": [
+      960,
+      640
+    ],
+    "saved_size": [
+      480,
+      320
+    ],
+    "source_sha256": "ce580763baafc805a96a2ff0a052a114566352062113764d5043c4d1d3315218",
+    "sha256": "eaba694f12f346f5861217b299784083f4019c3a7a45384d567d30ccf242a45a",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-17995145.jpg",
+    "author": "Mary Hollinger, NESDIS/NODC biologist, NOAA (ret.).",
+    "title": "Line2615 - Flickr - NOAA Photo Library.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Line2615_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Line2615_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Line2615_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "license": "Public domain",
+    "license_url": null,
+    "context": "waterway navigation dayboard",
+    "downloaded_size": [
+      960,
+      1693
+    ],
+    "saved_size": [
+      272,
+      480
+    ],
+    "source_sha256": "38a368fe4ef77e23b01e635faf8748a7a744e19d4998bd74e8e8ff623f36aa4a",
+    "sha256": "06b7506c061c259a838089dacfcfc8b2c5a2944299c107e3184d385942c52c67",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-185427999.jpg",
+    "author": "Globetrotter19",
+    "title": "Lehrpfad der Remete-Schlucht, Wanderwegweiser, Verbotszeichen, 2026 Remeteszőlős.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lehrpfad_der_Remete-Schlucht,_Wanderwegweiser,_Verbotszeichen,_2026_Remetesz%C5%91l%C5%91s.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lehrpfad_der_Remete-Schlucht%2C_Wanderwegweiser%2C_Verbotszeichen%2C_2026_Remetesz%C5%91l%C5%91s.jpg/960px-Lehrpfad_der_Remete-Schlucht%2C_Wanderwegweiser%2C_Verbotszeichen%2C_2026_Remetesz%C5%91l%C5%91s.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "printed hiking blaze",
+    "downloaded_size": [
+      960,
+      1280
+    ],
+    "saved_size": [
+      360,
+      480
+    ],
+    "source_sha256": "7da7a9845f82a38883a77ce8117e25d00c0aa6365be75d4f41563c23f65841e6",
+    "sha256": "dff2629b60723f82110fb091ceb24c4da4ee873c6f2ba34da45e3eac3f0508e9",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-185427989.jpg",
+    "author": "Globetrotter19",
+    "title": "Gedenktafeln, Remetehöhle, 2026 Remeteszőlős.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gedenktafeln,_Remeteh%C3%B6hle,_2026_Remetesz%C5%91l%C5%91s.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Gedenktafeln%2C_Remeteh%C3%B6hle%2C_2026_Remetesz%C5%91l%C5%91s.jpg/960px-Gedenktafeln%2C_Remeteh%C3%B6hle%2C_2026_Remetesz%C5%91l%C5%91s.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "context": "unmarked cave scene",
+    "downloaded_size": [
+      960,
+      720
+    ],
+    "saved_size": [
+      480,
+      360
+    ],
+    "source_sha256": "6c04924ba924237bd6ef64a26cb2bd35729ca935d8d3e3220276a6957a132541",
+    "sha256": "65c7b604c2cb7a91d2147648308bc9d50d94dd867d397c25d64e9107210203a4",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/commons-52372591.jpg",
+    "author": "Andrew Malone",
+    "title": "Birds nest on lateral mark Christmas Cove Maine (1339016053).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Birds_nest_on_lateral_mark_Christmas_Cove_Maine_(1339016053).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Birds_nest_on_lateral_mark_Christmas_Cove_Maine_%281339016053%29.jpg/960px-Birds_nest_on_lateral_mark_Christmas_Cove_Maine_%281339016053%29.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "context": "wrong-color square navigation dayboard",
+    "downloaded_size": [
+      960,
+      640
+    ],
+    "saved_size": [
+      480,
+      320
+    ],
+    "source_sha256": "f777d4bcae2bf928605ecab9aef594fda3c377d0f55137f3a9befbd4e0f909c1",
+    "sha256": "cd7136d3df6c65c400dc9202d7ba30109c7c559ada8a49ad52dd3c800adf724d",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  },
+  {
+    "file": "images/roboflow-0Boho9XK129d16Vy94Zw.jpg",
+    "author": "yolo",
+    "title": "colored-shape-finder-ilj1j 0Boho9XK129d16Vy94Zw",
+    "source": "https://universe.roboflow.com/yolo-xmttd/colored-shape-finder-ilj1j",
+    "image_url": "https://source.roboflow.com/TozGSVS8mIeAVgNQJXkoBDdJBBr1/0Boho9XK129d16Vy94Zw/original.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "context": "photographed display symbol",
+    "downloaded_size": [
+      1920,
+      1080
+    ],
+    "saved_size": [
+      480,
+      270
+    ],
+    "source_sha256": "471f77ceaa070b103a3712474009ac8434a2031b73f9e90f9a8b1d3a8537b33d",
+    "sha256": "2bc7cc9aebee651474ec2ebc98c402b52160061784dba0455d94da107f2d3b33",
+    "modifications": "Apply source EXIF orientation, RGB conversion, aspect-preserving fit within 480x480 without enlargement, JPEG quality 95. Ground truth manually annotated."
+  }
+]

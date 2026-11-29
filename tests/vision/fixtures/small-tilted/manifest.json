@@ -1,0 +1,800 @@
+[
+  {
+    "file": "images/roboflow-047xEhyjsmGH4RgxPCEt.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          60,
+          16,
+          138,
+          104
+        ],
+        "small": false,
+        "tilted": true,
+        "tilt_evidence": "The two paper edges converge and the square projects as a parallelogram."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          65,
+          125,
+          139,
+          212
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          67,
+          273,
+          145,
+          356
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          67,
+          388,
+          143,
+          475
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-24JoyOPo4zXNOLt8UE4Q.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          150,
+          78,
+          252,
+          185
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          306,
+          69,
+          425,
+          191
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          83,
+          212,
+          187,
+          321
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          192,
+          221,
+          298,
+          319
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          119,
+          358,
+          229,
+          456
+        ],
+        "small": false,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-4dGQhFHQ31zOUgWFcszB.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          160,
+          111,
+          266,
+          220
+        ],
+        "small": false,
+        "tilted": false
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          331,
+          146,
+          463,
+          280
+        ],
+        "small": false,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          170,
+          241,
+          279,
+          336
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          246,
+          236,
+          356,
+          338
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          123,
+          344,
+          230,
+          451
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/roboflow-4v11fVZvNEDh313hX4Kz.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          276,
+          91,
+          417,
+          235
+        ],
+        "small": false,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          156,
+          231,
+          267,
+          334
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          332,
+          285,
+          436,
+          393
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          169,
+          354,
+          268,
+          464
+        ],
+        "small": false,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/commons-118164025.jpg",
+    "objects": [
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          40,
+          126,
+          47,
+          132
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The white painted patch recedes on the side of the left trunk, with skewed side edges visible in the source."
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          141,
+          132,
+          145,
+          136
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          423,
+          143,
+          433,
+          152
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The foreground tree presents a receding white parallelogram around the symbol."
+      }
+    ]
+  },
+  {
+    "file": "images/commons-118306244.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          28,
+          111,
+          43,
+          117
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          30,
+          152,
+          41,
+          160
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          37,
+          180,
+          46,
+          189
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          42,
+          204,
+          53,
+          215
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          311,
+          97,
+          331,
+          105
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          311,
+          133,
+          325,
+          146
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          311,
+          167,
+          318,
+          175
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          304,
+          190,
+          317,
+          200
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-118333651.jpg",
+    "objects": [
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          207,
+          175,
+          212,
+          180
+        ],
+        "small": true,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/commons-17425177.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          152,
+          93,
+          178,
+          122
+        ],
+        "small": true,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/commons-118707980.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          189,
+          148,
+          196,
+          155
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          136,
+          178,
+          157,
+          184
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          137,
+          205,
+          145,
+          213
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-126820823.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          129,
+          82,
+          150,
+          93
+        ]
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          170,
+          92,
+          182,
+          110
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The trail disk appears vertically elongated and its white backing wraps away around the tree."
+      }
+    ]
+  },
+  {
+    "file": "images/commons-185427996.jpg",
+    "objects": [
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          318,
+          165,
+          324,
+          171
+        ],
+        "small": true,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/commons-118306231.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          258,
+          145,
+          269,
+          150
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          257,
+          154,
+          269,
+          166
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          258,
+          172,
+          266,
+          179
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          256,
+          184,
+          265,
+          193
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          255,
+          195,
+          265,
+          206
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-118196910.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          255,
+          33,
+          270,
+          40
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          261,
+          45,
+          267,
+          52
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The placard narrows toward the side of the trunk and the triangle projects asymmetrically."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          259,
+          56,
+          269,
+          66
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-147022392.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          160,
+          73,
+          189,
+          84
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          154,
+          118,
+          179,
+          126
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          188,
+          117,
+          202,
+          131
+        ],
+        "small": true,
+        "tilted": false
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          168,
+          159,
+          192,
+          167
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          168,
+          180,
+          191,
+          186
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-74533591.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          145,
+          136,
+          191,
+          166
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          194,
+          130,
+          233,
+          169
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          236,
+          132,
+          273,
+          168
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          281,
+          132,
+          316,
+          168
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-101011860.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          90,
+          247,
+          122,
+          284
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-201800581.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          211,
+          129,
+          223,
+          136
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-6956934.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          50,
+          59,
+          53,
+          74
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          54,
+          58,
+          58,
+          72
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          51,
+          83,
+          55,
+          96
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          51,
+          111,
+          55,
+          127
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          49,
+          137,
+          53,
+          151
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          49,
+          165,
+          53,
+          179
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          47,
+          189,
+          52,
+          207
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The piste panel is viewed edge-on: vertical sides of the blue square remain long while horizontal sides project to about five pixels."
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          47,
+          216,
+          52,
+          233
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The common post and long rectangular backing are seen obliquely; a square marker is horizontally compressed."
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          47,
+          242,
+          52,
+          259
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The square on the bottom sign shares the strongly foreshortened panel plane."
+      }
+    ]
+  },
+  {
+    "file": "images/commons-53630195.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          152,
+          120,
+          164,
+          134
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          153,
+          183,
+          166,
+          201
+        ],
+        "small": true,
+        "tilted": true,
+        "tilt_evidence": "The Run Roadrunner sign points away from the lens, turning the square into a narrow parallelogram."
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          247,
+          177,
+          266,
+          194
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/commons-177105101.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          186,
+          162,
+          197,
+          174
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          181,
+          184,
+          193,
+          196
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          181,
+          208,
+          192,
+          220
+        ],
+        "small": true,
+        "tilted": false
+      }
+    ]
+  },
+  {
+    "file": "images/commons-30513868.jpg",
+    "objects": []
+  }
+]

@@ -1,0 +1,15 @@
+ที่มาของภาพตัวอย่าง
+
+กระดานป้าย — Project1, Shapes and Colors Detection
+https://universe.roboflow.com/project1-zkp0i/shapes-and-colors-detection
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+สี่เหลี่ยมน้ำเงิน — Syrupisbetterthanjelly, Montessori Metal Insets Tray
+https://commons.wikimedia.org/wiki/File:Montessori_Metal_Insets_Tray.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+ป้ายเส้นทาง — Globetrotter19, Touristenpfad Rotes Dreieck, 2022 Jánoshegy
+https://commons.wikimedia.org/wiki/File:Touristenpfad_Rotes_Dreieck,_2022_J%C3%A1noshegy.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+ภาพตัวอย่างถูกย่อและเข้ารหัส JPEG สำหรับทดสอบ กรอบที่ซ้อนบนภาพมาจากผลตรวจของ OpenCV

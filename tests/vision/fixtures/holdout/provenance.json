@@ -1,0 +1,119 @@
+[
+  {
+    "file": "images/a7_09JtfIgoWg1DeYjICz6a.jpg",
+    "author": "suiesi",
+    "dataset": "https://universe.roboflow.com/suiesi/iha-gorev-sekilleri-i8hf8",
+    "source": "https://source.roboflow.com/MrvQdacvCLNFPbgfTmWuCGvjhiI2/09JtfIgoWg1DeYjICz6a/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "4d7113b3cc4f1a4fd1b09fd5e41339b77c2dafa2859d8231b434141f070da740"
+  },
+  {
+    "file": "images/b0_1CRNBqAwoWM4t3AQ8LaU.jpg",
+    "author": "MultdisciplinaryProject",
+    "dataset": "https://universe.roboflow.com/multdisciplinaryproject/yesil_ve_mavi_object_detection",
+    "source": "https://source.roboflow.com/1ge4lW2Ey4Ot9krX5vaauUf1CpD2/1CRNBqAwoWM4t3AQ8LaU/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "11d4053f83d72a9f719be316f10cc8d89db18fa3d6fe5b7fafb8f401d49d23f0"
+  },
+  {
+    "file": "images/b10_0lWAObmqvrzgTpx1A31X.jpg",
+    "author": "ComputerVisionAIHub",
+    "dataset": "https://universe.roboflow.com/computervisionaihub-n6cdj/ui_2025_object_detection",
+    "source": "https://source.roboflow.com/dzCFJ5o5EVSERXjvXmcuCCsmx9C2/0lWAObmqvrzgTpx1A31X/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "f859e7a710847a8b852b2f667a82da3fcab01e5684bc51eed6e687d065f602df"
+  },
+  {
+    "file": "images/b1_2PPtDjA3H1HTzZjKWtUa.jpg",
+    "author": "MultdisciplinaryProject",
+    "dataset": "https://universe.roboflow.com/multdisciplinaryproject/yesil_ve_mavi_object_detection",
+    "source": "https://source.roboflow.com/1ge4lW2Ey4Ot9krX5vaauUf1CpD2/2PPtDjA3H1HTzZjKWtUa/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "70883922d459923e5d7b3856bc2a2a4f28e16683f97f472a2719ddb833fdad91"
+  },
+  {
+    "file": "images/b5_0XrfH8l4rbG0N0HSfW4f.jpg",
+    "author": "Networkhelper",
+    "dataset": "https://universe.roboflow.com/networkhelper/ssft-tangram-2",
+    "source": "https://source.roboflow.com/VS6LUXQJY7Q75gEPOQ7sbkzv02P2/0XrfH8l4rbG0N0HSfW4f/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "b8fd94f642d38b06e09c26ee5ae32fd8b6dc17eacab5706d735f5c67920245ce"
+  },
+  {
+    "file": "images/b6_0tQykwm01QaiiYTsLdks.jpg",
+    "author": "Networkhelper",
+    "dataset": "https://universe.roboflow.com/networkhelper/ssft-tangram-2",
+    "source": "https://source.roboflow.com/VS6LUXQJY7Q75gEPOQ7sbkzv02P2/0tQykwm01QaiiYTsLdks/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "79253f04af98369ee3ae72a351433ef086c81db317abea60e42705309dff1f93"
+  },
+  {
+    "file": "images/b9_0cSIRvD1kdWm0Xw8y3PR.jpg",
+    "author": "ComputerVisionAIHub",
+    "dataset": "https://universe.roboflow.com/computervisionaihub-n6cdj/ui_2025_object_detection",
+    "source": "https://source.roboflow.com/dzCFJ5o5EVSERXjvXmcuCCsmx9C2/0cSIRvD1kdWm0Xw8y3PR/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "a7a1460bd38089db22b73234e0154999991da90ea9693bee001904f50613e725"
+  },
+  {
+    "file": "images/c0_01nfejRlwvkreAqMT3hG.jpg",
+    "author": "Rahiq Ayman's Workspace",
+    "dataset": "https://universe.roboflow.com/rahiq-ayman-s-workspace/capstone-cm7nn",
+    "source": "https://source.roboflow.com/ySlnChk0xCbrwFDugHIoptHHP7W2/01nfejRlwvkreAqMT3hG/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "7c550c5a439511b0f64dd006ecee9ad2fbfe16324c46b2a0d887758877ea5760"
+  },
+  {
+    "file": "images/c2_08TngvdCDNJmyKmmWEbD.jpg",
+    "author": "Rahiq Ayman's Workspace",
+    "dataset": "https://universe.roboflow.com/rahiq-ayman-s-workspace/capstone-cm7nn",
+    "source": "https://source.roboflow.com/ySlnChk0xCbrwFDugHIoptHHP7W2/08TngvdCDNJmyKmmWEbD/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "10b3016626f6e88955e5377747062be9a7452f1c634e05d75e4f145756628da9"
+  },
+  {
+    "file": "images/c4_067qpLAusKu0dhCmZKa1.jpg",
+    "author": "Trungs Workspace",
+    "dataset": "https://universe.roboflow.com/trungs-workspace-ghr0y/robot-camera-detector-2",
+    "source": "https://source.roboflow.com/YPX5LuroZERfWv1dNru4QwxJNzE2/067qpLAusKu0dhCmZKa1/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "200687a7040dc60f88a27ff8b160d2441146395c07d88cabca2a258ad3837432"
+  },
+  {
+    "file": "images/c6_0CwcpXf9xTekefcBEetF.jpg",
+    "author": "Trungs Workspace",
+    "dataset": "https://universe.roboflow.com/trungs-workspace-ghr0y/robot-camera-detector-2",
+    "source": "https://source.roboflow.com/YPX5LuroZERfWv1dNru4QwxJNzE2/0CwcpXf9xTekefcBEetF/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "4fe540b137e9138003aecf7849360b9f41f7d2a7e0afd86c2566029931af9f2c"
+  },
+  {
+    "file": "images/c9_0csCirg1JE6ZDd7xpGxu.jpg",
+    "author": "thammasat university",
+    "dataset": "https://universe.roboflow.com/thammasat-university-rta1k/final-pbkh1",
+    "source": "https://source.roboflow.com/rz3cydGVCwSs1Ai7mr1dPX2isJD3/0csCirg1JE6ZDd7xpGxu/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, scaled proportionally to fit 640x640, re-encoded as JPEG; evaluator drew object boxes manually.",
+    "sha256": "26ac30f57b56517560464e4db02c8c7d958d6d1b8e59b2d335d9651a1fc1ded7"
+  },
+  {
+    "file": "images/chelsea.png",
+    "author": "Stefan van der Walt",
+    "dataset": "https://scikit-image.org/docs/0.23.x/api/skimage.data.html",
+    "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.23.2/skimage/data/chelsea.png",
+    "license": "CC0, https://creativecommons.org/publicdomain/zero/1.0/",
+    "modifications": "None",
+    "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+  }
+]
