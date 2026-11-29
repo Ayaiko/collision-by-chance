@@ -86,6 +86,60 @@ class ColorShapeTests(unittest.TestCase):
         rows = color_shapes.detect(frame_of(rgb))
         self.assertEqual([d["label"] for d in rows], ["unknown", "unknown"])
 
+    def test_small_print_with_dark_outline_and_inset_square(self):
+        rgb = np.full((120, 220, 3), 208, np.uint8)
+        # Dark print defines the triangle while the red interior spans just 5 pixels.
+        cv2.fillConvexPoly(rgb, np.int32([(43, 41), (38, 50), (48, 50)]), (28, 28, 32))
+        cv2.circle(rgb, (43, 47), 2, (145, 38, 60), -1)
+        # The inner blue mark and surrounding board are distinct filled components.
+        cv2.rectangle(rgb, (110, 22), (190, 80), (25, 90, 165), -1)
+        cv2.rectangle(rgb, (140, 42), (157, 60), (225, 225, 225), -1)
+        cv2.rectangle(rgb, (145, 47), (152, 54), (25, 90, 165), -1)
+        detections = color_shapes.detect(frame_of(rgb))
+        red = [d for d in detections if d["label"] == "red_triangle"]
+        blue = [
+            d
+            for d in detections
+            if d["label"] == "blue_square" and d["bbox_xyxy"][0] > 130
+        ]
+        self.assertEqual(len(red), 1)
+        self.assertLessEqual(red[0]["bbox_xyxy"][0], 40)
+        self.assertEqual(len(blue), 1)
+
+    def test_wrong_shape_on_light_backing_is_not_promoted_by_color(self):
+        rgb = np.full((100, 140, 3), 210, np.uint8)
+        cv2.circle(rgb, (30, 30), 5, (30, 30, 30), -1)
+        cv2.circle(rgb, (30, 30), 3, (150, 32, 50), -1)
+        cv2.fillConvexPoly(rgb, np.int32([(67, 23), (61, 34), (73, 34)]), (24, 46, 150))
+        targets = [
+            d for d in color_shapes.detect(frame_of(rgb)) if d["label"] != "unknown"
+        ]
+        self.assertEqual(targets, [])
+
+    def test_distinct_primary_triangles_with_overlapping_boxes_both_survive(self):
+        rgb = np.full((110, 110, 3), 210, np.uint8)
+        for points in ([(20, 20), (80, 20), (20, 80)], [(26, 85), (85, 85), (85, 26)]):
+            cv2.fillConvexPoly(rgb, np.int32(points), (190, 16, 25))
+        rows = color_shapes.detect(frame_of(rgb))
+        self.assertEqual(sum(d["label"] == "red_triangle" for d in rows), 2)
+
+    def test_dense_small_marks_have_bounded_refinement_and_keep_primary_target(self):
+        from unittest.mock import patch
+
+        rgb = np.full((300, 400, 3), 210, np.uint8)
+        for y in range(12, 275, 12):
+            for x in range(12, 280, 12):
+                cv2.circle(rgb, (x, y), 2, (160, 8, 22), -1)
+        cv2.circle(rgb, (345, 160), 27, (12, 168, 25), -1)
+        with patch.object(
+            color_shapes, "_small_ink", wraps=color_shapes._small_ink
+        ) as refine:
+            result = color_shapes.detect(frame_of(rgb))
+        self.assertLessEqual(refine.call_count, 32)
+        self.assertEqual(
+            [d["label"] for d in result if d["label"] != "unknown"], ["green_circle"]
+        )
+
     def test_gray_image_and_malformed_frame(self):
         self.assertEqual(
             color_shapes.detect(frame_of(np.full((240, 320, 3), 120, np.uint8))), []
