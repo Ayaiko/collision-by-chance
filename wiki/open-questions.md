@@ -7,6 +7,8 @@ updated: 2026-11-29
 # เรื่องที่ยังต้องตัดสินใจหรือวัดจริง
 
 ## ปิดแล้ว
+- ~~#18 CI ยังไม่เคยรันบน GitHub~~ → ผ่านแล้ว [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) รวม g++ `-Wshadow -Wconversion` (2026-11-29)
+- ~~#22 ลำดับการ merge~~ → ผู้ใช้สั่ง fast-forward `main` ไปที่ `42d44a9` (รวมทั้งสอง branch) 2026-11-29
 - ~~ตำแหน่ง KY-018 และ BMP280~~ → ปิดด้วย [ADR-08](architecture/decisions.md): KY-018 อยู่ ESP32, BMP280 อยู่ Pi (2026-11-29)
 
 ## ฮาร์ดแวร์
@@ -35,8 +37,8 @@ updated: 2026-11-29
 
 ## จากการ implement v1 (2026-11-29)
 17. เลือกบอร์ด ESP32 สุดท้ายและติดตั้ง toolchain (arduino-cli/PlatformIO) เพื่อ cross-compile `firmware/rover_v1` + เขียน HAL
-18. CI workflow `.github/workflows/rover-contracts.yml` ยังไม่เคยรันบน GitHub (g++ + `-Wconversion` ตรวจด้วย clang ในเครื่องเท่านั้น)
+18. ~~CI บน GitHub~~ — ปิดแล้ว (ดูด้านบน); ค้างเล็กน้อย: อัปเดต actions ที่ยังใช้ Node 20
 19. เครื่อง macOS นี้: SDK ค่าเริ่มต้น (27.0) ใหม่กว่า linker — ต้องใช้ `SDKROOT=MacOSX26.5.sdk` หรืออัปเดต Command Line Tools
 20. ThingsBoard: URL ของ instance ที่ใช้, plan/quota, สร้าง dashboard; API key ที่ส่งในแชตควร revoke
 21. ค่าธรณี bench (350 mm, 300 ms, 15°, 25%, confirm 3 frames/1000 ms, confidence 0.7) ต้อง calibrate จากการวัดจริง
-22. จะ merge `docs/symbol-search-architecture` ก่อน แล้ว rebase `feat/rover-v1-contracts` หรือรวมเป็น PR เดียว
+22. ~~ลำดับการ merge~~ — ปิดแล้ว (ดูด้านบน)

@@ -11,7 +11,7 @@ updated: 2026-11-29
 
 | Slice | งาน | สถานะ (2026-11-29) | ที่ยังค้าง |
 |---|---|---|---|
-| 0 | baseline, overlay kit, pinned skills | **done** — tested (unit) | CI บน GitHub ยังไม่รัน |
+| 0 | baseline, overlay kit, pinned skills | **done** — tested (unit) | — (CI บน GitHub ผ่านแล้ว 2026-11-29) |
 | 1 | serial codec C++/Python + bridge + HAL | **ส่วน software done** — tested (unit + native C++) | Arduino HAL, compile บอร์ดจริง, พอร์ตจริง |
 | 2 | Pi BMP280/IR/camera adapters + mocks | **ส่วน software done** — tested (unit) | driver จริง, Picamera2, smoke test บน Pi |
 | 3 | dataset, classifier, OpenCV ROI, manifest | **manifest เท่านั้น** — tested (unit) | ทั้งหมดที่เหลือ (ไม่มีภาพ/OpenCV/TFLite) |

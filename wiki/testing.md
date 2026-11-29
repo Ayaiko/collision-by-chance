@@ -43,7 +43,10 @@ updated: 2026-11-29
 | `cpp_safety_test.cpp` | SafetyController ทุกกรณีของ oracle + link lost/driver fault | native C++ (fake motor) |
 | legacy `gateway/{sim,gesture,voice}` | ต้องผ่านต่อไป | unit/sim |
 
-ผลล่าสุด: exit 0 — contracts 148, sim 7, gesture 4, voice 3, C++ 3/3 (macOS, `SDKROOT=MacOSX26.5.sdk`) · **CI บน GitHub ยังไม่เคยรัน**
+ผลล่าสุด: exit 0 — contracts 148, sim 7, gesture 4, voice 3, C++ 3/3 (macOS, `SDKROOT=MacOSX26.5.sdk`)
+
+CI บน GitHub (ubuntu, Python 3.11, g++): [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) บน `main` @ `42d44a9` (2026-11-29) — ผ่านทุก step: contracts 148, sim 7, gesture 4, voice 3, C++ 3/3 ผ่าน runner + g++ แยกสำหรับ ports smoke, wire และ safety (`-Wshadow -Wconversion`) · หมายเหตุ: `actions/checkout@v4`/`setup-python@v5` เตือนเรื่อง Node 20 deprecated (ยังไม่ทำให้ล้ม)
+
 ทุกอย่างข้างบน**ไม่ใช่**หลักฐานฮาร์ดแวร์ — T01–T10 ยังเป็น pending ทั้งหมด
 
 ## ผลทดสอบที่มีจริงแล้ว (ก่อนสถาปัตยกรรมใหม่)

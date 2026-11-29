@@ -3,7 +3,7 @@
 ไฟล์นี้บันทึกหลักฐานการรันจริงของแต่ละ slice ตาม [rover-v1-interfaces.md §6](rover-v1-interfaces.md) — คำสั่ง, exit code, จำนวน test และสิ่งที่ยังไม่ได้ตรวจ
 ห้ามเขียนว่าผ่านโดยไม่มีผลรันประกอบ ผลจาก mock/sim **ไม่ใช่**หลักฐานฮาร์ดแวร์
 
-Branch: `feat/rover-v1-contracts` (แตกจาก `docs/symbol-search-architecture` @ `8ee271a`, ซึ่งยังไม่ได้ merge เข้า `main`)
+Branch: `feat/rover-v1-contracts` (แตกจาก `docs/symbol-search-architecture` @ `8ee271a`, ; ทั้งหมด fast-forward เข้า `main` @ `42d44a9` ตามคำสั่งผู้ใช้ 2026-11-29)
 
 ## Environment ที่ใช้รัน
 - macOS (Darwin 25.6.0, arm64), Python 3.15.2 (system) + venv `.local/venv` (`jsonschema==4.26.0` จาก `requirements-contracts.txt`)
@@ -26,7 +26,7 @@ Branch: `feat/rover-v1-contracts` (แตกจาก `docs/symbol-search-archit
 
 **รีวิว Superpowers ก่อนติดตั้ง:** commit `22f0b463` (Release v7.0.2, 2026-11-03); skill ทั้ง 12 เป็น Markdown + helper script ในเครื่อง (รวม 1,934 บรรทัด); brainstorming companion server bind `127.0.0.1` โดยค่าเริ่มต้น, `rm -rf` จำกัดเฉพาะ `/tmp/*`, มีการโหลดรูปโลโก้จาก `primeradiant.com` (ปิดได้ด้วย `SUPERPOWERS_DISABLE_TELEMETRY` หรือ `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`); CLI `skills@1.9.1` มาจาก `github.com/vercel-labs/skills`
 
-**ยังไม่ได้ตรวจ:** CI workflow บน GitHub (ยังไม่ได้รัน), Arduino cross-compile, ฮาร์ดแวร์ใด ๆ
+**ยังไม่ได้ตรวจ:** Arduino cross-compile, ฮาร์ดแวร์ใด ๆ
 
 ## Slice 1 — serial codec + bridge (software part) (2026-11-29)
 
@@ -46,7 +46,7 @@ Branch: `feat/rover-v1-contracts` (แตกจาก `docs/symbol-search-archit
 **ยังไม่ได้ทำ/ตรวจ (pending):**
 - Arduino HAL จริงของ VL53L0X/MPU6050/KY-018/KY-032 และ cross-compile สำหรับบอร์ดจริง — ไม่มี `arduino-cli`/PlatformIO ในเครื่อง และยังไม่ยืนยันบอร์ด (C3 SuperMini หรือ DevKit V1)
 - ทดสอบ `PySerialTransport` กับพอร์ตจริง — ไม่มี pyserial และไม่มีบอร์ด (โค้ด import แบบ lazy, ยังไม่เคยรัน)
-- CI บน GitHub ยังไม่เคยรัน: workflow ใช้ g++ + `-Wshadow -Wconversion` ซึ่งตรวจในเครื่องด้วย clang เท่านั้น
+- ~~CI บน GitHub ยังไม่เคยรัน~~ → ผ่านแล้ว [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) (ดูหัวข้อ CI ด้านล่าง)
 - ไม่มี motor output ใด ๆ
 
 ## Slice 2 — Pi gateway adapters + mocks (2026-11-29)
@@ -119,3 +119,11 @@ Header `X-Authorization: ApiKey <key>` ตามเอกสาร ThingsBoard (
 **ไม่ได้ใช้ API key ที่ผู้ใช้ส่งมาในแชต** และไม่ได้บันทึกลงไฟล์ใด ๆ (ตรวจด้วย grep ทั้ง tracked และ untracked ไม่พบ) — ผู้ใช้ต้องรันสคริปต์เองและควร revoke key นั้น เพราะอยู่ในบันทึกแชตแล้ว
 
 Regression: exit 0 (contracts 148, sim 7, gesture 4, voice 3, C++ 3/3)
+
+## CI บน GitHub (2026-11-29)
+
+- Trigger: push `main` @ `42d44a9` (fast-forward จาก `81a3e33`) → [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368), job `python-contracts` 13 s, conclusion **success**
+- `python scripts/check-rover-v1.py`: contracts 148, gateway/sim 7, gateway/gesture 4, gateway/voice 3, cpp_ports_smoke / cpp_wire_test / cpp_safety_test ทั้งหมด EXIT 0
+- step g++ แยก: ports smoke (`-Wall -Wextra -Werror`), wire และ safety (`+ -Wshadow -Wconversion`) ผ่าน
+- คำเตือน: `actions/checkout@v4`, `actions/setup-python@v5` target Node 20 (deprecated) — ยังไม่ล้ม
+- ระดับ: unit/contract/native C++ บน Linux เท่านั้น — ไม่ใช่ Arduino cross-compile และไม่ใช่ฮาร์ดแวร์

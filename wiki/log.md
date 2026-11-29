@@ -20,3 +20,8 @@
 - เขียนใหม่: architecture/communication (serial v1, rover/v1 topics, ThingsBoard), navigation (states v1, CommandOwner)
 - อัปเดต: sensors/* (topic + field v1, สิ่งที่มีในรีโป), history (commit v1), testing (automated suites), roadmap (สถานะ slice), legacy (ร่าง serial/MQTT, SCAN/BACKTRACK), open-questions #17–22, index, AGENTS
 - ไม่มีผลฮาร์ดแวร์ใหม่ — ทุกผลเป็น unit/mock/sim/native C++
+
+## [2026-11-29] update | merge เข้า main + CI บน GitHub ครั้งแรก
+- `main` fast-forward ไป `42d44a9` ตามคำสั่งผู้ใช้; CI [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) ผ่าน (contracts 148, legacy 14, C++ 3/3, g++ `-Wconversion`)
+- อัปเดต: testing, roadmap, history, open-questions (ปิด #18, #22), `../docs/rover-v1-progress.md`
+- ไม่มีผลฮาร์ดแวร์ใหม่

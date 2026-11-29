@@ -26,4 +26,4 @@ updated: 2026-11-29
 | `1ada38f` | node SafetyController (C++17) | `tested` (native C++, fake motor, mutation-checked) | [progress §6](../docs/rover-v1-progress.md) | v1 |
 | `a129656` | ThingsBoard provisioning script + HTTP sender | `tested` (HTTP จำลอง) — **ยังไม่รันกับบัญชีจริง** | [thingsboard-setup](../docs/thingsboard-setup.md) | v1 |
 
-**ยังไม่มีเลย:** ผลจากเซนเซอร์จริง, การขับมอเตอร์, การรัน serial bridge กับพอร์ตจริง, การ cross-compile ESP32, การฝึกโมเดล/accuracy/FPS, การส่งข้อมูลถึง ThingsBoard จริง, ผลแบต, การผ่าน safety ของมอเตอร์บนรถ, CI บน GitHub
+**ยังไม่มีเลย:** ผลจากเซนเซอร์จริง, การขับมอเตอร์, การรัน serial bridge กับพอร์ตจริง, การ cross-compile ESP32, การฝึกโมเดล/accuracy/FPS, การส่งข้อมูลถึง ThingsBoard จริง, ผลแบต, การผ่าน safety ของมอเตอร์บนรถ
