@@ -39,6 +39,7 @@ updated: 2026-11-29
 | `test_mission.py` | state machine, navigator, corridor scenes, CommandOwner | unit + sim |
 | `test_events_cloud.py` | rover/v1 mapping, QoS/retain, CloudSync bounds/backoff | unit |
 | `test_thingsboard.py` | provisioning, token file, HTTP sender | unit (HTTP จำลอง) |
+| `test_tb_dashboard.py` | dashboard ตรงกับ topic/device, ไม่มี key กำกวม/widget ควบคุม/secret, ไฟล์ export ตรงกับ builder, create ไม่เขียนทับ | unit (HTTP จำลอง) |
 | `cpp_wire_test.cpp` | C++ encode = golden byte-exact, decode ปฏิเสธ invalid ทุกบรรทัด, LineReader | native C++ |
 | `cpp_safety_test.cpp` | SafetyController ทุกกรณีของ oracle + link lost/driver fault | native C++ (fake motor) |
 | legacy `gateway/{sim,gesture,voice}` | ต้องผ่านต่อไป | unit/sim |

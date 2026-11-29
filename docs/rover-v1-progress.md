@@ -135,3 +135,13 @@ Regression: exit 0 (contracts 148, sim 7, gesture 4, voice 3, C++ 3/3)
 - `--smoke`: `rover01` created (id `7aa10360-ebb0-11f1-9a44-493a121968cd`), `gateway01` created (id `7c1c58c0-ebb0-11f1-ab4e-dfd4fe9de952`); device token บันทึกที่ `~/.config/rover-gateway/thingsboard.json` (mode 600, นอก repo); API key ไม่ถูกเก็บ; smoke telemetry (`simulated: true`) — `accepted` ทั้งสอง device
 - ระดับ: ยืนยันการเชื่อมต่อ/สิทธิ์/การรับ telemetry ของ ThingsBoard เท่านั้น — ไม่ใช่ข้อมูลเซนเซอร์จริง; `CloudSync` บน Pi ยังไม่เคยส่งจริง
 - ค้าง: dashboard, quota, revoke API key (ผู้ใช้), รัน sender จาก Pi
+
+## ThingsBoard dashboard (2026-11-29)
+
+`gateway/rover_v1/tb_dashboard.py`, `shared/rover_v1/thingsboard/rover-dashboard.json`, `scripts/setup-thingsboard.py --dashboard / --export-dashboard`; test `tests/contracts/test_tb_dashboard.py`
+- RED: `ModuleNotFoundError` (ยังไม่มีโมดูล) → GREEN 14 tests; ระหว่างทาง test ห้าม `rpc` จับคำใน description ได้ → แก้ข้อความ
+- รูปแบบ widget อ้างอิง demo dashboard ของ ThingsBoard v4.4.1 (`thermostats.json`, `rule_engine_statistics.json`) — ดึงมาดูโครงสร้างเท่านั้น ไม่ได้ vendor ไฟล์
+- Mutation check: เพิ่ม key `valid` (กำกวม), key ของอีก device, widget ควบคุม → test จับได้ทั้ง 3
+- พบข้อจำกัด: field ซ้ำข้าม topic (`valid`, `reason`, `sample_ms`) ทับกันเมื่อ CloudSync รวมเป็น device เดียว → ไม่ใช้ใน dashboard, เปิด open-question #23
+- Regression: contracts ของ rover v1 162 tests OK (137 + 25), legacy sim 7 / gesture 4 / voice 3 OK, C++ 3/3 OK — `scripts/check-rover-v1.py` รวม exit 1 **เพราะ `tests/contracts/test_ssh_pi.py` (งาน SSH ของ session อื่นที่ยังไม่ commit) ล้ม 6 ข้อ** ไม่เกี่ยวกับ dashboard
+- ยังไม่ได้: import/สร้าง dashboard ในบัญชีจริงและดูว่า widget render ถูก

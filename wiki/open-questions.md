@@ -40,6 +40,7 @@ updated: 2026-11-29
 17. เลือกบอร์ด ESP32 สุดท้ายและติดตั้ง toolchain (arduino-cli/PlatformIO) เพื่อ cross-compile `firmware/rover_v1` + เขียน HAL
 18. ~~CI บน GitHub~~ — ปิดแล้ว (ดูด้านบน); ค้างเล็กน้อย: อัปเดต actions ที่ยังใช้ Node 20
 19. เครื่อง macOS นี้: SDK ค่าเริ่มต้น (27.0) ใหม่กว่า linker — ต้องใช้ `SDKROOT=MacOSX26.5.sdk` หรืออัปเดต Command Line Tools
-20. ThingsBoard: plan/quota (rate limit ต่อ device), สร้าง dashboard; ยืนยันว่า revoke API key แล้ว (URL ตอบแล้ว: `https://thingsboard.cloud`)
+20. ThingsBoard: plan/quota (rate limit ต่อ device), import dashboard ที่เตรียมไว้แล้วตรวจในบัญชีจริง; ยืนยันว่า revoke API key แล้ว (URL ตอบแล้ว: `https://thingsboard.cloud`)
 21. ค่าธรณี bench (350 mm, 300 ms, 15°, 25%, confirm 3 frames/1000 ms, confidence 0.7) ต้อง calibrate จากการวัดจริง
 22. ~~ลำดับการ merge~~ — ปิดแล้ว (ดูด้านบน)
+23. key ชนกันใน ThingsBoard: `CloudSync` รวมทุก topic ของ device เป็น key ชุดเดียว → `valid`/`reason`/`sample_ms` ข้าม topic ทับกัน — จะเติม prefix ตาม topic (เช่น `distance.valid`) หรือส่ง device แยก? (ต้องแก้สัญญา/mapping ไม่ใช่แค่ dashboard)

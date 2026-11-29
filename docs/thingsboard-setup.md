@@ -40,14 +40,39 @@ python3 scripts/setup-thingsboard.py --url https://thingsboard.cloud --smoke
 `CloudSync(ThingsBoardHttpSender(url, tokens), clock)` ส่งเป็น batch ไปที่ `POST /api/v1/<device-token>/telemetry` โดยใช้ timestamp เดิมของข้อมูล (`[{"ts": ..., "values": {...}}]`), downsample telemetry ปกติ (~5 s), event ส่งทันที, backoff เมื่อเครือข่ายล้ม, **ไม่มี RPC/คำสั่งจาก cloud**
 โหลด token: `url, tokens = load_credentials()` (จาก `gateway/rover_v1/thingsboard.py`)
 
-## 4. Dashboard (ยังต้องสร้างใน UI)
+## 4. Dashboard
 
-ยังไม่มี dashboard JSON ใน repo — สร้างใน ThingsBoard UI โดยใช้ key เหล่านี้:
-- `rover01`: `distance_mm`, `detected`, `roll_deg`, `pitch_deg`, `light_raw`, `actual_action`, `motor_enabled`, `connected`, `valid`, `simulated`
-- `gateway01`: `temperature_c`, `pressure_hpa`, `label`, `confidence`, `fps`, `inference_ms`, `state`, `target_class`
-- แสดงเวลาอัปเดตล่าสุดและแยกข้อมูล `simulated=true` ออกจากข้อมูลจริง
+ไฟล์: [`shared/rover_v1/thingsboard/rover-dashboard.json`](../shared/rover_v1/thingsboard/rover-dashboard.json) สร้างจาก `gateway/rover_v1/tb_dashboard.py` (test: `tests/contracts/test_tb_dashboard.py`) — **ยังไม่เคย import เข้า ThingsBoard จริง**
+
+สร้างได้ 2 ทาง (เลือกทางเดียว):
+
+```bash
+python3 scripts/setup-thingsboard.py --url https://thingsboard.cloud --dashboard --dry-run
+python3 scripts/setup-thingsboard.py --url https://thingsboard.cloud --dashboard
+```
+
+หรือใน UI: **Dashboards → + → Import dashboard** แล้วเลือกไฟล์ JSON ข้างบน (ไม่ต้องใช้ API key)
+
+`--dashboard` สร้าง dashboard ชื่อ `Rover v1 - observation` ถ้ายังไม่มีชื่อนี้ — **ไม่เขียนทับ**ของเดิม (ถ้าต้องการสร้างใหม่ ให้ลบใน UI ก่อน) และไม่แตะ device/token
+
+| แถว | widget | device | key |
+|---|---|---|---|
+| 1 | ค่าล่าสุด (entities table) | `rover01` | `distance_mm`, `detected`, `roll_deg`, `pitch_deg`, `light_raw`, `actual_action`, `motor_enabled`, `connected`, `simulated` |
+| 1 | ค่าล่าสุด (entities table) | `gateway01` | `state`, `target_class`, `label`, `confidence`, `fps`, `temperature_c`, `pressure_hpa`, `simulated` |
+| 2 | กราฟ 15 นาที | `rover01` | `distance_mm`; `roll_deg` + `pitch_deg` |
+| 3 | กราฟ 15 นาที | ทั้งคู่ | `light_raw`; `temperature_c`; `pressure_hpa` |
+| 4 | กราฟ 15 นาที | `gateway01` | `confidence` + `fps`; `inference_ms` |
+| 5 | ตารางประวัติ 24 ชม. | `gateway01` / `rover01` | mission/detection (`state`, `target_class`, `reason`, `label`, `confidence`) / motor-link (`actual_action`, `motor_enabled`, `accepted`, `command_id`, `connected`) |
+
+หลักการ:
+- เลือก device ด้วย **device type** (`rover-node`, `rover-gateway`) → ไฟล์ไม่มี id ของ tenant หรือ token
+- ไม่มี widget ควบคุม/RPC (observation only, ADR-07) — test ตรวจ
+- ค่า `simulated=true` ถูกไฮไลต์สีส้มในตารางค่าล่าสุด
+- รูปแบบ widget (`system.time_series_chart`, `system.cards.entities_table`, `system.cards.timeseries_table`) ยึดตาม demo dashboard ของ ThingsBoard v4.4.1 (Apache-2.0)
+- **ข้อจำกัดที่พบ:** `CloudSync` รวมทุก topic ของ device เดียวเป็น key ชุดเดียว → field ที่ซ้ำกันข้าม topic (`valid`, `reason`, `sample_ms` บน `rover01`; `valid` บน `gateway01`) ทับกันใน ThingsBoard จึงไม่ใส่ใน dashboard (test บังคับ) — ต้องตัดสินใจว่าจะเติม prefix ตาม topic หรือไม่ ([open-questions #23](../wiki/open-questions.md))
 
 ## 5. Pending
-- รันกับบัญชีจริง (ยังไม่ได้รัน), ตรวจ quota/อัตราที่ plan อนุญาต
+- ~~รันกับบัญชีจริง~~ (ทำแล้ว 2026-11-29), ตรวจ quota/อัตราที่ plan อนุญาต
 - service บน Pi ที่ต่อ bridge → EventMapper → CloudSync → sender (ยังไม่มี process หลัก)
-- buffer แบบ durable บนดิสก์ และ dashboard JSON
+- buffer แบบ durable บนดิสก์
+- import dashboard เข้าบัญชีจริงและตรวจว่า widget แสดงผลถูก (ตอนนี้ตรวจแค่โครงสร้างด้วย unit test)

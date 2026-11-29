@@ -16,7 +16,7 @@ updated: 2026-11-29
 | 2 | Pi BMP280/IR/camera adapters + mocks | **ส่วน software done** — tested (unit) | driver จริง, Picamera2, smoke test บน Pi |
 | 3 | dataset, classifier, OpenCV ROI, manifest | **manifest เท่านั้น** — tested (unit) | ทั้งหมดที่เหลือ (ไม่มีภาพ/OpenCV/TFLite) |
 | 4 | mission, navigator, simulated scenes | **done (forward-only)** — tested (unit + sim) | stop-turn-scan, E2E กับ node จำลองผ่าน serial |
-| 5 | MQTT mapping + cloud sync | **mapping/queue done** — tested (unit); ThingsBoard: device สร้างแล้ว + smoke (simulated) accepted | paho adapter, ACL, ส่งข้อมูลจริงจาก Pi, dashboard, durable spool |
+| 5 | MQTT mapping + cloud sync | **mapping/queue done** — tested (unit); ThingsBoard: device สร้างแล้ว + smoke (simulated) accepted; dashboard JSON + `--dashboard` — tested (unit) | paho adapter, ACL, ส่งข้อมูลจริงจาก Pi, import dashboard จริง, key ชนกัน (#23), durable spool |
 | 6 | firmware safety + motor driver | **SafetyController portable done** — tested (native C++) | MotorDriver จริง, GPIO, Arduino loop, ทดสอบยกล้อ (ต้องได้รับอนุญาต) |
 | 7 | integration + evaluation | pending | ทั้งหมด |
 
