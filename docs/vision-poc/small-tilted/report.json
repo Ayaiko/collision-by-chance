@@ -1,0 +1,473 @@
+{
+  "source": "Raspberry Pi 5 Model B Rev 1.1, file replay on CPU",
+  "baseline_commit": "cafffc7",
+  "candidate_commit": "6a73079d06e3006dcb3913d7021a486afb1f1887",
+  "manifest_sha256": "5bb5b078074519cfde472b8f2197b11250638d770de56125ade1faed3b92929e",
+  "opencv_threads": 2,
+  "opencl": false,
+  "fresh_web_photos": {
+    "by_subset": {
+      "all": {
+        "targets": 21,
+        "before": 7,
+        "after": 8,
+        "gained": 2,
+        "lost": 1
+      },
+      "small": {
+        "targets": 11,
+        "before": 1,
+        "after": 0,
+        "gained": 0,
+        "lost": 1
+      },
+      "tilted": {
+        "targets": 13,
+        "before": 3,
+        "after": 4,
+        "gained": 2,
+        "lost": 1
+      }
+    },
+    "changes": {
+      "images/commons-35597024.jpg": {
+        "gained": [
+          0
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-122573508.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [],
+        "false_after": [
+          3,
+          5
+        ]
+      },
+      "images/commons-33402556.jpg": {
+        "gained": [],
+        "lost": [
+          4
+        ],
+        "false_before": [],
+        "false_after": [
+          22
+        ]
+      },
+      "images/commons-1167827.jpg": {
+        "gained": [
+          1
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-76978308.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [],
+        "false_after": [
+          4
+        ]
+      },
+      "images/commons-152523761.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [],
+        "false_after": [
+          38,
+          39
+        ]
+      },
+      "images/commons-185427999.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [],
+        "false_after": [
+          19
+        ]
+      }
+    },
+    "before": {
+      "green_circle": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 7
+      },
+      "red_triangle": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2
+      },
+      "blue_square": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5
+      }
+    },
+    "after": {
+      "green_circle": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 7
+      },
+      "red_triangle": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 2
+      },
+      "blue_square": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 4
+      }
+    }
+  },
+  "dev_regression": {
+    "online": {
+      "before": {
+        "images": 12,
+        "tp": 5,
+        "fp": 0,
+        "fn": 2
+      },
+      "after": {
+        "images": 12,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "holdout": {
+      "before": {
+        "images": 13,
+        "tp": 8,
+        "fp": 1,
+        "fn": 5
+      },
+      "after": {
+        "images": 13,
+        "tp": 10,
+        "fp": 0,
+        "fn": 3
+      }
+    },
+    "synthetic": {
+      "before": {
+        "images": 45,
+        "tp": 34,
+        "fp": 0,
+        "fn": 5
+      },
+      "after": {
+        "images": 45,
+        "tp": 39,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "before": {
+    "images": 17,
+    "tp": 7,
+    "fp": 0,
+    "fn": 14,
+    "images_with_false_alarms": 0,
+    "median_ms": 3.16,
+    "p95_ms": 7.95
+  },
+  "after": {
+    "images": 17,
+    "tp": 8,
+    "fp": 7,
+    "fn": 13,
+    "images_with_false_alarms": 5,
+    "median_ms": 5.38,
+    "p95_ms": 18.85
+  },
+  "dev-first": {
+    "by_subset": {
+      "all": {
+        "targets": 23,
+        "before": 7,
+        "after": 19,
+        "gained": 12,
+        "lost": 0
+      },
+      "small": {
+        "targets": 17,
+        "before": 1,
+        "after": 13,
+        "gained": 12,
+        "lost": 0
+      },
+      "tilted": {
+        "targets": 9,
+        "before": 1,
+        "after": 6,
+        "gained": 5,
+        "lost": 0
+      }
+    },
+    "before": {
+      "images": 21,
+      "tp": 7,
+      "fp": 3,
+      "fn": 16,
+      "by_label": {
+        "green_circle": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        },
+        "red_triangle": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8
+        },
+        "blue_square": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 7
+        }
+      },
+      "median_ms": 6.6,
+      "p95_ms": 8.52
+    },
+    "after": {
+      "images": 21,
+      "tp": 19,
+      "fp": 3,
+      "fn": 4,
+      "by_label": {
+        "green_circle": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "red_triangle": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1
+        },
+        "blue_square": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 3
+        }
+      },
+      "median_ms": 18.25,
+      "p95_ms": 24.37
+    }
+  },
+  "full": {
+    "by_subset": {
+      "all": {
+        "targets": 23,
+        "before": 6,
+        "after": 14,
+        "gained": 8,
+        "lost": 0
+      },
+      "small": {
+        "targets": 17,
+        "before": 0,
+        "after": 8,
+        "gained": 8,
+        "lost": 0
+      },
+      "tilted": {
+        "targets": 9,
+        "before": 1,
+        "after": 6,
+        "gained": 5,
+        "lost": 0
+      }
+    },
+    "before": {
+      "images": 21,
+      "tp": 6,
+      "fp": 4,
+      "fn": 17,
+      "by_label": {
+        "green_circle": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2
+        },
+        "red_triangle": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8
+        },
+        "blue_square": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 7
+        }
+      },
+      "median_ms": 24.97,
+      "p95_ms": 61.08
+    },
+    "after": {
+      "images": 21,
+      "tp": 14,
+      "fp": 4,
+      "fn": 9,
+      "by_label": {
+        "green_circle": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "red_triangle": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 4
+        },
+        "blue_square": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 5
+        }
+      },
+      "median_ms": 45.17,
+      "p95_ms": 101.51
+    }
+  },
+  "second_set_source_detail": {
+    "by_subset": {
+      "all": {
+        "targets": 21,
+        "before": 6,
+        "after": 15,
+        "gained": 9,
+        "lost": 0
+      },
+      "small": {
+        "targets": 11,
+        "before": 1,
+        "after": 5,
+        "gained": 4,
+        "lost": 0
+      },
+      "tilted": {
+        "targets": 13,
+        "before": 2,
+        "after": 9,
+        "gained": 7,
+        "lost": 0
+      }
+    },
+    "paired_changes": {
+      "images/commons-35597024.jpg": {
+        "gained": [
+          0
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-63144086.jpg": {
+        "gained": [
+          0,
+          1
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-122573508.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [],
+        "false_after": [
+          3,
+          5
+        ]
+      },
+      "images/commons-33402556.jpg": {
+        "gained": [
+          1,
+          4
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-1167827.jpg": {
+        "gained": [
+          0,
+          1,
+          2
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-76978308.jpg": {
+        "gained": [
+          1
+        ],
+        "lost": [],
+        "false_before": [],
+        "false_after": []
+      }
+    },
+    "before": {
+      "images": 17,
+      "by_label": {
+        "green_circle": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 8
+        },
+        "red_triangle": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 3
+        },
+        "blue_square": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4
+        }
+      },
+      "median_ms": 12.32,
+      "p95_ms": 46.6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 15,
+      "images_with_false_alarms": 0
+    },
+    "after": {
+      "images": 17,
+      "by_label": {
+        "green_circle": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 3
+        },
+        "red_triangle": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1
+        },
+        "blue_square": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2
+        }
+      },
+      "median_ms": 21.76,
+      "p95_ms": 69.95,
+      "tp": 15,
+      "fp": 2,
+      "fn": 6,
+      "images_with_false_alarms": 1
+    }
+  }
+}
