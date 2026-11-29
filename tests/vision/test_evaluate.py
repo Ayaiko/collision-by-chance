@@ -23,3 +23,51 @@ class ReplayScoreTests(unittest.TestCase):
         row = {"file": "scene", "objects": []}
         with self.assertRaises(ValueError):
             score([row], [row, row])
+
+    def test_paired_results_track_changed_targets_despite_equal_recall(self):
+        from evaluate import compare
+
+        def target(x, small, tilted):
+            return dict(
+                label="red_triangle",
+                bbox_xyxy=[x, 0, x + 8, 8],
+                small=small,
+                tilted=tilted,
+            )
+
+        a, b, extra = (
+            target(0, True, False),
+            target(20, True, True),
+            target(40, False, True),
+        )
+        truth = [dict(file="scene", objects=[a, b])]
+        old = [dict(file="scene", objects=[a])]
+        new = [dict(file="scene", objects=[b, extra])]
+        result = compare(truth, old, new)
+        self.assertEqual(
+            result["by_subset"]["all"],
+            dict(targets=2, before=1, after=1, gained=1, lost=1),
+        )
+        self.assertEqual(result["by_subset"]["tilted"]["gained"], 1)
+        self.assertEqual(result["by_subset"]["small"]["lost"], 1)
+        self.assertEqual(
+            result["changes"]["scene"],
+            dict(gained=[1], lost=[0], false_before=[], false_after=[1]),
+        )
+
+    def test_subset_flags_require_boolean_values_on_targets(self):
+        from evaluate import compare
+
+        row = dict(
+            file="sample.png",
+            objects=[
+                dict(
+                    label="blue_square",
+                    bbox_xyxy=[0, 0, 3, 3],
+                    small="false",
+                    tilted=False,
+                )
+            ],
+        )
+        with self.assertRaisesRegex(ValueError, r"sample.png.*object 0.*small"):
+            compare([row], [row], [row])
