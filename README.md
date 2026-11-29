@@ -6,7 +6,7 @@
 **แนวคิดหลัก:** การนำทางแบบ classical ตัดสินว่ารถไปทางไหนได้ ส่วน AI ขนาดเล็กตัดสินว่าสิ่งที่เห็นตรงกับเป้าหมายหรือไม่
 เป้าหมาย PoC: `green_circle` · `red_triangle` · `blue_square` (+ คลาส `unknown`)
 
-> **สถานะ:** สถาปัตยกรรมเป็น **แบบ PoC ที่เสนอ** ([docs/architecture.md](docs/architecture.md)) และสัญญา v1 ([docs/rover-v1-interfaces.md](docs/rover-v1-interfaces.md)) — มีโค้ดที่ไม่ขึ้นกับฮาร์ดแวร์พร้อม test แล้ว (serial codec Python/C++, serial bridge, Pi adapters + mock, mission state machine, MQTT mapping, cloud sync, node safety controller, ThingsBoard provisioning) **ทั้งหมดทดสอบด้วย unit/mock/sim เท่านั้น** ยังไม่มีการรันบนบอร์ดจริง ไม่มีการขับมอเตอร์ ไม่มีโมเดล AI ที่ฝึกแล้ว — หลักฐานรายขั้นอยู่ใน [docs/rover-v1-progress.md](docs/rover-v1-progress.md)
+> **สถานะ:** สถาปัตยกรรมเป็น **แบบ PoC ที่เสนอ** ([docs/architecture.md](docs/architecture.md)) และสัญญา v1 ([docs/rover-v1-interfaces.md](docs/rover-v1-interfaces.md)) — มีโค้ดที่ไม่ขึ้นกับฮาร์ดแวร์พร้อม test แล้ว (serial codec Python/C++, serial bridge, Pi adapters + mock, mission state machine, MQTT mapping, cloud sync, node safety controller, ThingsBoard provisioning) ทดสอบส่วนควบคุมด้วย unit/mock/sim และทดสอบการตรวจป้ายจากไฟล์ภาพบน Raspberry Pi 5 จริงด้วย OpenCV และ MobileNetV2 ที่ฝึกไว้แล้ว — หลักฐานรายขั้นอยู่ใน [docs/rover-v1-progress.md](docs/rover-v1-progress.md)
 
 ## สถาปัตยกรรม
 
@@ -33,6 +33,8 @@
 ![MQTT data flow](docs/diagrams/mqtt-data-flow.png)
 
 ### AI pipeline
+
+คำสั่งตรวจป้ายจากรูปที่มีให้ พร้อมผลเปรียบเทียบ OpenCV และ MobileNetV2 บน Pi 5 อยู่ใน [รายงานการทดสอบภาพ](docs/vision-poc/README.md)
 
 ![AI pipeline](docs/diagrams/ai-pipeline.png)
 
@@ -75,7 +77,7 @@
 | `gateway/gesture/`, `gateway/voice/` | ทดสอบในซิม — **legacy, นอกขอบเขต** |
 | `gateway/rover_v1/` serial_contract, serial_bridge, pi_adapters, mission, events, cloud_sync, model_manifest, thingsboard | tested (unit/mock/sim) — ยังไม่ต่อฮาร์ดแวร์/บริการจริง |
 | `firmware/rover_v1/` wire codec + SafetyController (C++17) | tested (native C++ บน macOS) — **ยังไม่ cross-compile ESP32, ไม่มี HAL/GPIO/มอเตอร์** |
-| Arduino HAL, motor driver, Picamera2/OpenCV/CNN, Mosquitto adapter, Pi main service | **ยังไม่มี (pending)** |
+| Arduino HAL, motor driver, Picamera2 live capture, Mosquitto adapter, Pi main service | **ยังไม่มี (pending)** |
 
 ## Rover v1 tests (ไม่ต้องมีฮาร์ดแวร์)
 

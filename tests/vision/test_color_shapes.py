@@ -1,0 +1,68 @@
+import unittest
+
+import cv2
+import numpy as np
+
+from gateway.rover_v1.interfaces import Frame
+from gateway.rover_v1 import color_shapes
+
+
+def frame_of(rgb):
+    height, width = rgb.shape[:2]
+    return Frame(7, 125, width, height, rgb.tobytes())
+
+
+class ColorShapeTests(unittest.TestCase):
+    def test_three_targets_one_decoy_and_pixel_boxes(self):
+        rgb = np.full((120, 400, 3), 230, np.uint8)
+        cv2.circle(rgb, (50, 60), 30, (0, 170, 0), -1)
+        cv2.fillConvexPoly(
+            rgb, np.int32([(115, 90), (150, 30), (185, 90)]), (210, 0, 0)
+        )
+        cv2.rectangle(rgb, (215, 30), (275, 90), (0, 0, 210), -1)
+        cv2.circle(rgb, (345, 60), 30, (210, 0, 0), -1)
+        result = sorted(
+            color_shapes.detect(frame_of(rgb)), key=lambda d: d["bbox_xyxy"][0]
+        )
+        self.assertEqual(
+            [d["label"] for d in result],
+            ["green_circle", "red_triangle", "blue_square", "unknown"],
+        )
+        self.assertEqual(result[2]["bbox_xyxy"], (215, 30, 276, 91))
+        candidates = color_shapes.extract(frame_of(rgb))
+        self.assertEqual(len(candidates), 4)
+        for c in candidates:
+            self.assertEqual((c.frame_id, len(c.rgb64)), (7, 64 * 64 * 3))
+
+    def test_gray_image_and_malformed_frame(self):
+        self.assertEqual(
+            color_shapes.detect(frame_of(np.full((240, 320, 3), 120, np.uint8))), []
+        )
+        with self.assertRaises(ValueError):
+            color_shapes.extract(Frame(1, 0, 30, 80, b""))
+
+    def test_panoramic_strip_has_bounded_thumbnail_allocation(self):
+        from unittest.mock import patch
+
+        original = np.full
+
+        def bounded(shape, *args, **kwargs):
+            self.assertLessEqual(max(shape[:2]), 64)
+            return original(shape, *args, **kwargs)
+
+        rgb = np.zeros((30, 4096, 3), np.uint8)
+        rgb[10:15, :, 0] = 220
+        with patch.object(color_shapes.np, "full", side_effect=bounded):
+            self.assertEqual(len(color_shapes.extract(frame_of(rgb))), 1)
+
+    def test_invisible_colored_pixels_do_not_produce_a_target(self):
+        import tempfile
+        from pathlib import Path
+
+        bgra = np.zeros((100, 100, 4), np.uint8)
+        cv2.circle(bgra, (50, 50), 20, (0, 180, 0, 0), -1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "transparent.png"
+            self.assertTrue(cv2.imwrite(str(path), bgra))
+            bgr = color_shapes.read_bgr(path)
+        self.assertTrue(np.all(bgr == 255))

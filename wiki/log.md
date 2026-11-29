@@ -34,3 +34,5 @@
 ## [2026-11-29] update | ThingsBoard dashboard
 - เพิ่ม dashboard JSON + `scripts/setup-thingsboard.py --dashboard` (tested unit, ยังไม่ import จริง)
 - อัปเดต: architecture/communication, testing, roadmap, open-questions (#20, เพิ่ม #23 key ชนกัน), `../docs/thingsboard-setup.md`, `../docs/rover-v1-progress.md`
+
+- 2026-11-29 — ทดสอบตรวจป้ายจากไฟล์บน Pi 5 ด้วย OpenCV และ MobileNetV2 [ผลและหลักฐาน](../docs/vision-poc/README.md)

@@ -2,14 +2,14 @@
 id: vision-pipeline
 type: ai
 design: proposed
-implementation: "ยังไม่มีโค้ด OpenCV ROI, CNN, dataset หรือ inference service — มีแค่ gateway/camera/record_wall.py สำหรับอัดวิดีโอ"
-sources: [../raw/2026-11-29-rover-architecture.md, ../../gateway/camera/record_wall.py]
+implementation: "tested: ตรวจรูปจากไฟล์บน Pi 5 ด้วย OpenCV และ MobileNetV2; กล้องสดและ mission integration ยัง pending"
+sources: [../raw/2026-11-29-rover-architecture.md, ../../gateway/camera/record_wall.py, ../../docs/vision-poc/README.md]
 updated: 2026-11-29
 ---
 
 # AI: Hybrid OpenCV + Lightweight CNN
 
-ทั้งหน้านี้เป็น **proposed** — ยังไม่มีการฝึก ยังไม่มีผล accuracy/FPS ใด ๆ
+ส่วนตรวจป้ายจากไฟล์ภาพบน Pi 5 เป็น **tested** แล้ว ทั้ง OpenCV และ MobileNetV2 ส่วน pipeline กล้องสดและ CNN 64×64 ด้านล่างเป็น **proposed** [ผลเทียบจากภาพจริงและภาพสังเคราะห์](../../docs/vision-poc/README.md)
 
 ## Pipeline
 
