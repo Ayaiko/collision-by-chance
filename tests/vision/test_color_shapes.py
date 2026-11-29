@@ -223,6 +223,26 @@ class ColorShapeTests(unittest.TestCase):
         with patch.object(color_shapes.np, "full", side_effect=bounded):
             self.assertEqual(len(color_shapes.extract(frame_of(rgb))), 1)
 
+    def test_warm_printed_red_triangles_reject_orange_and_muted_pink(self):
+        hsv = np.full((100, 480, 3), (92, 18, 156), np.uint8)
+        swatches = [
+            (10, 132, 102),  # Printed red under the Pi camera.
+            (11, 126, 92),
+            (178, 145, 85),  # Red ink on the opposite side of the hue wrap.
+            (21, 155, 139),  # Orange.
+            (174, 91, 101),  # Pink under the same camera and light.
+            (9, 200, 210),  # Bright saturated orange close to red hue.
+        ]
+        for i, hsv_color in enumerate(swatches):
+            vertices = np.int32([(8, 17), (61, 42), (10, 70)]) + [i * 80, 0]
+            cv2.fillConvexPoly(hsv, vertices.astype(np.int32), hsv_color)
+        rgb = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
+        detections = color_shapes.detect(frame_of(rgb), calibrate_printed_red=True)
+        accepted = sorted(
+            d["bbox_xyxy"][0] for d in detections if d["label"] == "red_triangle"
+        )
+        self.assertEqual(accepted, [8, 88, 168])
+
     def test_invisible_colored_pixels_do_not_produce_a_target(self):
         import tempfile
         from pathlib import Path

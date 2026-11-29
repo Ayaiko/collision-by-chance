@@ -78,9 +78,9 @@ def analyze(raw, size):
     return analyze_frame(frame, rgb)
 
 
-def analyze_frame(frame, rgb):
+def analyze_frame(frame, rgb, *, calibrate_printed_red=False):
     start = perf_counter()
-    objects = detect(frame)
+    objects = detect(frame, calibrate_printed_red=calibrate_printed_red)
     elapsed = (perf_counter() - start) * 1000
     preview = BytesIO()
     rgb.save(preview, format="JPEG", quality=90)
@@ -225,7 +225,7 @@ class VisionServer(ThreadingHTTPServer):
         frame = self.camera.capture()
         rgb = Image.frombytes("RGB", (frame.width, frame.height), frame.rgb888)
         return {
-            **analyze_frame(frame, rgb),
+            **analyze_frame(frame, rgb, calibrate_printed_red=True),
             "source": "simulated" if self.camera.simulated else "csi",
             "frame_id": frame.frame_id,
             "captured_ms": frame.captured_ms,

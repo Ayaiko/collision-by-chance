@@ -36,7 +36,9 @@ class CameraEndpointTests(unittest.TestCase):
         self,
     ):
         rgb = Image.new("RGB", (120, 80), "white")
-        ImageDraw.Draw(rgb).rectangle((30, 10, 59, 39), fill=(0, 0, 210))
+        draw = ImageDraw.Draw(rgb)
+        draw.rectangle((30, 10, 59, 39), fill=(0, 0, 210))
+        draw.polygon([(73, 53), (102, 53), (86, 26)], fill=(124, 80, 58))
         opened, closed = [], []
 
         class Sensor:
@@ -68,8 +70,13 @@ class CameraEndpointTests(unittest.TestCase):
                     [
                         (item["label"], item["bbox_xyxy"])
                         for item in result["detections"]
+                        if item["label"] == "blue_square"
                     ],
                     [("blue_square", [30, 10, 60, 40])],
+                )
+                self.assertEqual(
+                    {item["label"] for item in result["detections"]},
+                    {"blue_square", "red_triangle"},
                 )
                 self.assertTrue(result["preview"].startswith("data:image/jpeg;base64,"))
             with self.assertRaises(HTTPError) as failure:

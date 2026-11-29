@@ -497,8 +497,36 @@ def _dim_recoveries(frame, pixels, detections, outlines):
                 known[color].append((new_box, contour))
 
 
-def detect(frame):
+def _calibrate_csi_red(hsv):
+    """Normalize red ink shifts measured on the Pi's indoor print test."""
+    hue, saturation, value = hsv.transpose(2, 0, 1)
+    warm_ink = (
+        (8 <= hue)
+        & (hue <= 11)
+        & (90 <= saturation)
+        & (saturation <= 160)
+        & (value <= 170)
+    )
+    # Only adjust the red segmentation channels. The RGB source and hence the
+    # displayed colors and the local contrast fit remain the camera's own.
+    hue[warm_ink] = 5
+
+
+def _is_muted_pink(hsv, box):
+    x, y, right, bottom = box
+    if min(right - x, bottom - y) < 12:
+        return False
+    hue, saturation, value = hsv[y:bottom, x:right].transpose(2, 0, 1)
+    red = ((hue <= 11) | (hue >= 163)) & (saturation >= 62) & (value >= 40)
+    pink = red & (hue >= 169) & (saturation < 105) & (value >= 80)
+    count = np.count_nonzero(red)
+    return count > 0 and np.count_nonzero(pink) >= 0.75 * count
+
+
+def detect(frame, *, calibrate_printed_red=False):
     pixels = _frame_pixels(frame)
+    if calibrate_printed_red:
+        _calibrate_csi_red(pixels[1])
     outlines = {}
     detections = []
     floor = _proposal_floor(frame)
@@ -547,6 +575,12 @@ def detect(frame):
             else:
                 detections[index] = result
     _dim_recoveries(frame, pixels, detections, outlines)
+    if calibrate_printed_red:
+        for item in detections:
+            if item["label"] == "red_triangle" and _is_muted_pink(
+                pixels[1], item["bbox_xyxy"]
+            ):
+                item["label"] = "unknown"
     return detections
 
 
