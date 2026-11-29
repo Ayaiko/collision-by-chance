@@ -151,17 +151,53 @@
                   "_hash": 0.08
                 },
                 {
+                  "name": "distance_valid",
+                  "type": "timeseries",
+                  "label": "ToF valid",
+                  "color": "#2196f3",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "_hash": 0.09
+                },
+                {
+                  "name": "motion_valid",
+                  "type": "timeseries",
+                  "label": "IMU valid",
+                  "color": "#4caf50",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "_hash": 0.1
+                },
+                {
+                  "name": "obstacle_valid",
+                  "type": "timeseries",
+                  "label": "IR valid",
+                  "color": "#f44336",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "_hash": 0.11
+                },
+                {
                   "name": "simulated",
                   "type": "timeseries",
                   "label": "Simulated",
-                  "color": "#2196f3",
+                  "color": "#ffc107",
                   "settings": {
                     "columnWidth": "0px",
                     "useCellContentFunction": false,
                     "useCellStyleFunction": true,
                     "cellStyleFunction": "return value === 'true' || value === true ? {color: 'rgb(230, 81, 0)', fontWeight: 600} : {};"
                   },
-                  "_hash": 0.09
+                  "_hash": 0.12
                 }
               ]
             }
@@ -313,17 +349,41 @@
                   "decimals": 1
                 },
                 {
+                  "name": "environment_valid",
+                  "type": "timeseries",
+                  "label": "BMP280 valid",
+                  "color": "#795548",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "_hash": 0.08
+                },
+                {
+                  "name": "detection_valid",
+                  "type": "timeseries",
+                  "label": "AI valid",
+                  "color": "#2196f3",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "_hash": 0.09
+                },
+                {
                   "name": "simulated",
                   "type": "timeseries",
                   "label": "Simulated",
-                  "color": "#795548",
+                  "color": "#4caf50",
                   "settings": {
                     "columnWidth": "0px",
                     "useCellContentFunction": false,
                     "useCellStyleFunction": true,
                     "cellStyleFunction": "return value === 'true' || value === true ? {color: 'rgb(230, 81, 0)', fontWeight: 600} : {};"
                   },
-                  "_hash": 0.08
+                  "_hash": 0.1
                 }
               ]
             }
@@ -2592,9 +2652,9 @@
                   "_hash": 0.03
                 },
                 {
-                  "name": "command_id",
+                  "name": "status_reason",
                   "type": "timeseries",
-                  "label": "command_id",
+                  "label": "reason",
                   "color": "#ffc107",
                   "settings": {
                     "columnWidth": "0px",

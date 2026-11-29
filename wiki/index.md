@@ -37,6 +37,7 @@ wiki ความรู้ของโปรเจกต์ **Autonomous Symbol 
 ## สัญญาและหลักฐาน v1 (นอก wiki)
 - [rover-v1-interfaces](../docs/rover-v1-interfaces.md) — สัญญา v1 ที่ใช้จริง (interface, serial, MQTT, work packages)
 - [rover-v1-progress](../docs/rover-v1-progress.md) — ผลรันจริงของแต่ละ slice
+- [gateway-v1](../docs/gateway-v1.md) — Pi gateway: serial → MQTT → ThingsBoard, วิธีรัน, กติกาความปลอดภัย
 - [thingsboard-setup](../docs/thingsboard-setup.md) — ตั้งค่า device บน ThingsBoard
 
 ## Raw sources

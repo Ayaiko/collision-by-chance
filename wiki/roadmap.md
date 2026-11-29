@@ -16,9 +16,9 @@ updated: 2026-11-29
 | 2 | Pi BMP280/IR/camera adapters + mocks | **ส่วน software done** — tested (unit) | driver จริง, Picamera2, smoke test บน Pi |
 | 3 | dataset, classifier, OpenCV ROI, manifest | **manifest เท่านั้น** — tested (unit) | ทั้งหมดที่เหลือ (ไม่มีภาพ/OpenCV/TFLite) |
 | 4 | mission, navigator, simulated scenes | **done (forward-only)** — tested (unit + sim) | stop-turn-scan, E2E กับ node จำลองผ่าน serial |
-| 5 | MQTT mapping + cloud sync | **mapping/queue done** — tested (unit); ThingsBoard: device สร้างแล้ว + smoke (simulated) accepted; dashboard JSON + `--dashboard` — tested (unit) | paho adapter, ACL, ส่งข้อมูลจริงจาก Pi, import dashboard จริง, key ชนกัน (#23), durable spool |
+| 5 | MQTT mapping + cloud sync | **software done** — paho adapter, broker conf + ACL, cloud key mapping (#23), background upload — tested (unit + E2E Mosquitto จริง/ESP32 จำลอง); ThingsBoard device + dashboard อยู่บนบัญชีจริง | รันบน Pi, ส่งข้อมูลจริงจาก ESP32, durable spool, re-import dashboard ที่มีคอลัมน์ validity |
 | 6 | firmware safety + motor driver | **SafetyController portable done** — tested (native C++) | MotorDriver จริง, GPIO, Arduino loop, ทดสอบยกล้อ (ต้องได้รับอนุญาต) |
-| 7 | integration + evaluation | pending | ทั้งหมด |
+| 7 | integration + evaluation | **software loop บางส่วน** — `GatewayService` + runner `--simulate` (E2E ผ่าน broker จริง) | driver Pi จริง, detector, รันบน Pi, ESP32 จริง, ประเมินผล |
 
 ## แผนเดิมตามเอกสารสถาปัตยกรรม
 

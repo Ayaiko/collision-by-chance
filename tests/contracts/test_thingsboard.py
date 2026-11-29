@@ -121,6 +121,23 @@ class SenderTests(unittest.TestCase):
         with self.assertRaises(OSError):
             sender("rover01", [{"event_id": "e", "utc_ms": 1, "values": {}}])
 
+class SenderErrorClassTest(unittest.TestCase):
+    def test_payload_rejection_is_permanent_server_errors_are_retryable(self):
+        from gateway.rover_v1.cloud_sync import PermanentSendError
+        from gateway.rover_v1.thingsboard import ThingsBoardHttpSender
+        batch = [{"event_id": "e", "utc_ms": 1, "values": {"x": 1}}]
+        for status in (400, 413):
+            s = ThingsBoardHttpSender("https://tb.example", {"rover01": "t"},
+                                      http=lambda *a, st=status: (st, b""))
+            with self.assertRaises(PermanentSendError):
+                s("rover01", batch)
+        for status in (401, 429, 500, 503):
+            s = ThingsBoardHttpSender("https://tb.example", {"rover01": "t"},
+                                      http=lambda *a, st=status: (st, b""))
+            with self.assertRaises(OSError) as ctx:
+                s("rover01", batch)
+            self.assertNotIsInstance(ctx.exception, PermanentSendError)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -43,4 +43,6 @@ updated: 2026-11-29
 20. ThingsBoard: plan/quota (rate limit ต่อ device), import dashboard ที่เตรียมไว้แล้วตรวจในบัญชีจริง; ยืนยันว่า revoke API key แล้ว (URL ตอบแล้ว: `https://thingsboard.cloud`)
 21. ค่าธรณี bench (350 mm, 300 ms, 15°, 25%, confirm 3 frames/1000 ms, confidence 0.7) ต้อง calibrate จากการวัดจริง
 22. ~~ลำดับการ merge~~ — ปิดแล้ว (ดูด้านบน)
-23. key ชนกันใน ThingsBoard: `CloudSync` รวมทุก topic ของ device เป็น key ชุดเดียว → `valid`/`reason`/`sample_ms` ข้าม topic ทับกัน — จะเติม prefix ตาม topic (เช่น `distance.valid`) หรือส่ง device แยก? (ต้องแก้สัญญา/mapping ไม่ใช่แค่ dashboard)
+23. ~~key ชนกันใน ThingsBoard~~ — แก้ใน mapping (`cloud_map.py`): field ที่ชนเติม prefix ตาม topic เช่น `distance_valid` (ไม่แก้ topic contract) 2026-11-29 — ถ้าทีมอยากได้แบบอื่นเปลี่ยนได้ที่ไฟล์เดียว
+24. Pi ต้องเอา config Mosquitto ของ Wi-Fi bench เดิมออกก่อนติดตั้ง v1 (พอร์ต 1883 ชนกัน) — เก็บ legacy ไว้หรือลบบน Pi?
+25. รุ่น Pi/OS ที่จะใช้: ต้องมี Python ≥ 3.10 + `paho-mqtt==2.1.0` + `pyserial`; จะรัน gateway เป็น systemd service ไหม

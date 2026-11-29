@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from .cloud_sync import thingsboard_payload
+from .cloud_sync import PermanentSendError, thingsboard_payload
 
 DEVICES = (
     {"name": "rover01", "type": "rover-node",
@@ -136,5 +136,7 @@ class ThingsBoardHttpSender:
         status, _ = self.http("POST", f"{self.base}/api/v1/{urllib.parse.quote(token)}/telemetry",
                               {"Content-Type": "application/json"},
                               json.dumps(thingsboard_payload(batch)))
+        if status in (400, 413):  # this payload itself is unacceptable: retrying cannot help
+            raise PermanentSendError(f"telemetry_http_{status}")
         if not 200 <= status < 300:
             raise OSError(f"telemetry_http_{status}")

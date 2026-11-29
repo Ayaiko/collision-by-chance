@@ -2,7 +2,7 @@
 id: communication
 type: architecture
 design: proposed (v1 contract)
-implementation: "codec Python/C++, serial bridge, event mapping, cloud sync, ThingsBoard sender — tested (unit/mock); ยังไม่เคยต่อพอร์ตจริง, broker จริง ; ThingsBoard: provisioning + smoke telemetry (simulated) กับ thingsboard.cloud ผ่านแล้ว 2026-11-29 แต่ยังไม่มีข้อมูลเซนเซอร์จริง"
+implementation: "codec Python/C++, serial bridge, event mapping, MQTT adapter, broker config, gateway service, cloud sync — tested (unit/mock) + software integration กับ Mosquitto จริงและ ESP32 จำลอง; ยังไม่เคยต่อพอร์ตจริงหรือรันบน Pi; ThingsBoard: provisioning + smoke telemetry (simulated) กับ thingsboard.cloud ผ่านแล้ว 2026-11-29 แต่ยังไม่มีข้อมูลเซนเซอร์จริง"
 sources: [../../docs/rover-v1-interfaces.md, ../../shared/rover_v1/serial.schema.json, ../../shared/rover_v1/mqtt-topics.json, ../../docs/rover-v1-progress.md]
 updated: 2026-11-29
 ---
@@ -54,14 +54,15 @@ updated: 2026-11-29
 - QoS 0 สำหรับ node/heartbeat, QoS 1 สำหรับ event, ไม่ retain (`EventPublisher`)
 - topic เดิม `rover/node/...` ของ bench Wi-Fi ไม่ถูกแก้ ([legacy](../legacy.md))
 
-**สิ่งที่มีแล้ว:** `gateway/rover_v1/events.py` (`EventMapper`, `EventPublisher`, `FakeEventBus`) — tested (unit). **ยังไม่ได้:** adapter paho/Mosquitto, ACL/loopback
+**สิ่งที่มีแล้ว:** `events.py` (`EventMapper`, `EventPublisher`), `mqtt_adapter.py` (`MqttEventBus` paho, publish-only, loopback), `broker_config.py` + `scripts/setup-mosquitto-v1.py` (listener `127.0.0.1`, auth, ACL สร้างจาก contract: gateway เขียนได้เฉพาะ 10 topic, observer อ่านอย่างเดียว), `service.py`/`runner.py` (Pi loop) — tested (unit) + **E2E กับ Mosquitto 2.1.4 จริง + ESP32 จำลอง** ([gateway-v1](../../docs/gateway-v1.md)). **ยังไม่ได้:** รันบน Pi, ESP32 จริง
 
 ## 3. ThingsBoard Cloud — observation only
 
 - device `rover01` (ข้อมูล ESP32) และ `gateway01` (Pi sensors + AI + mission) — **สร้างแล้วบน thingsboard.cloud** (2026-11-29, [ผลรัน](../../docs/thingsboard-setup.md))
 - provisioning: `scripts/setup-thingsboard.py` (ผู้ใช้รันเอง, API key จาก env/prompt ไม่ถูกเก็บ) → device token ใน `~/.config/rover-gateway/thingsboard.json` (mode 600) — ดู [docs/thingsboard-setup.md](../../docs/thingsboard-setup.md)
-- dashboard: `shared/rover_v1/thingsboard/rover-dashboard.json` (สร้างจาก `gateway/rover_v1/tb_dashboard.py`, เลือก device ด้วย type, ไม่มี widget ควบคุม) — tested (unit) ยังไม่ import จริง ([วิธีใช้](../../docs/thingsboard-setup.md#4-dashboard))
-- ส่งข้อมูล: `CloudSync` (downsample ~5 s ต่อ topic, event ส่งทันที, dedupe, จำกัดจำนวน/ไบต์, backoff, enqueue ไม่ทำ I/O) → `ThingsBoardHttpSender` → `POST /api/v1/<device-token>/telemetry` พร้อม timestamp เดิม
+- dashboard: `shared/rover_v1/thingsboard/rover-dashboard.json` (สร้างจาก `gateway/rover_v1/tb_dashboard.py`, เลือก device ด้วย type, ไม่มี widget ควบคุม) — สร้างบนบัญชีจริงแล้ว 2026-11-29 (ผู้ใช้ตรวจว่าแสดงผล); **เวอร์ชันใหม่เพิ่มคอลัมน์ validity — ต้องลบ dashboard เดิมใน UI แล้วรัน `--dashboard` ใหม่** ([วิธีใช้](../../docs/thingsboard-setup.md#4-dashboard))
+- key ต่อ device จาก `cloud_map.py`: field ที่ชนกันใน device เดียวเติม prefix ตาม topic (`distance_valid`, `motion_reason`, `status_reason`, `environment_valid`, `detection_valid`); field ที่ไม่ชนใช้ชื่อเดิม; `simulated` ใช้ร่วม (สถานะของข้อมูลล่าสุด)
+- ส่งข้อมูล: `CloudSync` (downsample ~5 s ต่อ topic, event ส่งทันที, dedupe, จำกัดจำนวน/ไบต์, backoff, enqueue ไม่ทำ I/O, ส่ง HTTP นอก lock ผ่าน `BackgroundFlusher` thread) → `ThingsBoardHttpSender` → `POST /api/v1/<device-token>/telemetry` พร้อม timestamp เดิม
 - ไม่มี RPC / คำสั่งจาก cloud
 
-**สถานะ:** tested กับ HTTP จำลองเท่านั้น — ยังไม่เคยรันกับบัญชีจริง, ยังไม่มี dashboard, buffer ยังอยู่ในหน่วยความจำ
+**สถานะ:** device + dashboard อยู่บนบัญชีจริงแล้ว (smoke telemetry จำลองเท่านั้น); sender tested กับ HTTP จำลอง; buffer ยังอยู่ในหน่วยความจำ (durable spool pending)
