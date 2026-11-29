@@ -116,6 +116,14 @@ score = 1.0·clearance − 0.35·turn_effort − 0.6·repetition − 0.4·uncert
 - node gate จำลอง: FORWARD ถูกปฏิเสธที่ ≤ 350 mm/KY-032; หมุนได้เฉพาะเมื่อเปิด simulated commissioning
 - planner ได้แค่ `Observation`, `Detection`, health และเวลา — มีเทสต์ยืนยันว่า `navigation.py` ไม่ import simulator; ground truth ใช้ render/ประเมินผลเท่านั้น
 
+## ทดลองผ่าน runner
+
+```bash
+python3 scripts/run-gateway-v1.py --simulate
+```
+
+ฉากตัวอย่างใช้สนาม 3.0 × 2.4 เมตร มีสิ่งกีดขวางขวางทางตรงและเป้า `blue_square` อยู่อีกด้าน ผล JSON แสดงสถานะที่เปลี่ยน เวลาจำลอง ระยะหน้า ณ จุดเปลี่ยนสถานะ ตำแหน่งที่ซิมบันทึก และจำนวนครั้งที่ชน เส้นทางนี้ใช้ `World` และ `ReactiveNavigationMission` แบบเดียวกับ benchmark [ตัวเลือกของ runner](gateway-v1.md#ใช้งาน)
+
 ## Benchmark (simulation เท่านั้น)
 
 `python3 scripts/benchmark-navigation.py` — seeds 100–135 (**held-out**: seeds 0–39 ใช้ตอนจูน), 8 ชนิดฉากวนกัน; ผลเต็มใน [rover-v1-navigation-benchmark.json](rover-v1-navigation-benchmark.json)

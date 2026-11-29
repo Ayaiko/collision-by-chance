@@ -508,21 +508,24 @@ class _Clock:
 
 
 def run_episode(scenario, *, turn=SIM_TURN_PROFILE, config=None, dt_ms=100, max_ms=None,
-                turn_enabled=True):
-    """Closed loop: world observations -> mission -> intent -> world. SIMULATED."""
+                turn_enabled=True, on_transition=None):
+    """Run the simulated loop; report transitions before applying their intent."""
     config = config or NavConfig()
     world = World(scenario, turn_enabled=turn_enabled)
     clock = _Clock()
     mission = ReactiveNavigationMission(clock, config, turn=turn, rng=random.Random(scenario.seed + 101))
     mission.select(scenario.target)
     mission.start()
-    limit = max_ms or config.search_timeout_ms + 1000
-    update = None
-    while clock.t < limit:
+    limit = config.search_timeout_ms + 1000 if max_ms is None else max_ms
+    previous_state = None
+    while clock.t + dt_ms <= limit:
         clock.t += dt_ms
         o = world.observation(clock.t)
         dets, frame_ms, health = world.camera(clock.t)
         update = mission.step(o, dets, health, frame_ms=frame_ms, observation_ms=clock.t)
+        if on_transition is not None and update.state != previous_state:
+            on_transition(clock.t, update, (world.x, world.y), o.distance)
+        previous_state = update.state
         world.apply(update.intent, dt_ms, clock.t)
         world.mover_contact(clock.t)
         if update.state in TERMINAL:

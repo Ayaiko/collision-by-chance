@@ -1,7 +1,8 @@
-"""Assemble and run the Pi gateway (used by scripts/run-gateway-v1.py and the E2E test).
+"""Run the simulated search or assemble the Pi gateway (CLI and E2E tests).
 
-Two explicit modes, never mixed:
-- simulate: SimulatedNodeTransport + scripted BMP280/IR + blank camera, all labelled
+Execution paths:
+- navigation simulation: standalone 2-D world and reactive mission;
+- gateway simulation: SimulatedNodeTransport + scripted BMP280/IR + blank camera, all labelled
   simulated; `allow_motion` may be enabled to exercise the arm/drive path against
   the reference oracle (no hardware is touched);
 - live: real serial port, real MQTT broker, optional ThingsBoard; any simulated
@@ -11,6 +12,8 @@ Real Pi drivers for BMP280 / KY-022 / Picamera2 and the OpenCV+CNN detector are
 not implemented yet (pending hardware); in live mode they are reported missing
 rather than replaced by mocks.
 """
+from dataclasses import asdict
+import math
 import time
 import uuid
 
@@ -27,6 +30,39 @@ SIM_KEYMAP = {"protocol": "SIM", "address": 0, "keys": {
     "0x1": "select_green_circle", "0x2": "select_red_triangle", "0x3": "select_blue_square",
     "0x10": "start", "0x11": "stop", "0x12": "reset"}}
 SIM_SELECT = {"green_circle": 0x1, "red_triangle": 0x2, "blue_square": 0x3}
+NAV_SIM_TARGETS = (*SIM_SELECT, "bottle")
+
+
+def run_navigation_simulation(*, target="blue_square", dt_ms=100, max_ms=None):
+    """Run the deterministic obstacle demo on a virtual clock and return its evidence."""
+    from .navigation import TERMINAL
+    from .sim_world import Box, Scenario, Thing, run_episode
+
+    target_kind = "bottle" if target == "bottle" else "sign"
+    obstacle = Box(1010, 1200, 120, 400)
+    goal = Thing(2360, 700, target, target_kind,
+                 None if target_kind == "bottle" else 1.4 * math.pi,
+                 35 if target_kind == "bottle" else 25)
+    scenario = Scenario(seed=3, name="blocked-forward-demo", width=3000, height=2400,
+                        start=(500, 1200, 0.0), target=target, obstacles=[obstacle], things=[goal])
+    transitions = []
+
+    def record(time_ms, update, position, distance):
+        transitions.append({
+            "time_ms": time_ms, "state": update.state, "reason": update.reason,
+            "position_mm": [round(x, 1) for x in position], "front_mm": distance.value,
+            "action": update.intent.action,
+        })
+
+    result = run_episode(scenario, dt_ms=dt_ms, max_ms=max_ms, on_transition=record)
+    return {
+        **asdict(result),
+        "arena": {"size_mm": [scenario.width, scenario.height], "start_mm": scenario.start[:2],
+                  "obstacle": asdict(obstacle), "target_mm": [goal.x, goal.y]},
+        "transitions": transitions,
+        "termination": "mission_terminal" if result.state in TERMINAL else "time_limit",
+    }
+
 
 
 def monotonic_ms():

@@ -11,7 +11,7 @@
 | `gateway/rover_v1/cloud_map.py` | MQTT payload → key ของ ThingsBoard ต่อ device; field ที่ชนกันใน device เดียวเติม prefix ตาม topic (`distance_valid`, `status_reason`) |
 | `gateway/rover_v1/cloud_sync.py` | คิวจำกัดเดิม + lock: ส่ง HTTP **นอก lock** และ `BackgroundFlusher` ส่งใน thread แยก → เครือข่ายช้าไม่บล็อก serial loop |
 | `gateway/rover_v1/service.py` | `GatewayService.tick()`: bridge → MQTT + cloud, IR (select/start/stop/reset), BMP280, กล้อง + detector, mission → `CommandOwner` |
-| `gateway/rover_v1/runner.py` + `scripts/run-gateway-v1.py` | ประกอบระบบ 2 โหมด: `--simulate` หรือ live |
+| `gateway/rover_v1/runner.py` + `scripts/run-gateway-v1.py` | เปิดซิมนำทาง `--simulate`, ซิมทดสอบ gateway `--simulate --sim-gateway` หรือ live |
 | `gateway/rover_v1/sim_node.py` | ESP32 จำลองบน SerialTransport ตัดสินคำสั่งด้วย `safety_reference.Gate` (oracle ไม่ใช่ firmware) — ใช้ในเทสต์/E2E เท่านั้น |
 
 ## กติกาความปลอดภัยที่โค้ดบังคับ (มีเทสต์)
@@ -24,10 +24,18 @@
 
 ## ใช้งาน
 
-จำลองบนเครื่องใดก็ได้ (ไม่ต้องมี broker/cloud):
+รันการค้นหาในสนามจำลอง 2 มิติด้วยตัวนำทาง `ReactiveNavigationMission` บนเครื่องที่ใช้ Python
 
 ```bash
-python3 scripts/run-gateway-v1.py --simulate --no-mqtt --no-cloud --sim-target green_circle --allow-motion --seconds 5
+python3 scripts/run-gateway-v1.py --simulate
+```
+
+ฉากเริ่มต้นมีสิ่งกีดขวางด้านหน้าและเป้า `blue_square` อีกด้าน เปลี่ยนเป้าด้วย `--sim-target` ได้ รวมถึง `bottle` เวลาผ่านในซิมทีละ 100 ms โดยค่าเริ่มต้น กำหนดเวลาสูงสุดด้วย `--seconds` ได้ ผล JSON ระบุ `simulated: true` เส้นทางกับพิกัดสนามเป็นมิลลิเมตร และการเปลี่ยนสถานะใช้เวลาเสมือนเป็นมิลลิวินาที `success` นับเฉพาะเป้าที่ซิมยืนยันว่าถูกจริงครบทุกเฟรมที่ใช้ยืนยัน
+
+ทดสอบวงจร gateway กับ serial จำลองด้วยคำสั่งด้านล่าง ตัวเลือก `--allow-motion` แบบเดิมยังเลือกวงจรนี้ได้ในโหมดจำลอง
+
+```bash
+python3 scripts/run-gateway-v1.py --simulate --sim-gateway --no-mqtt --no-cloud --sim-target green_circle --allow-motion --seconds 5
 ```
 
 บน Pi (ยังไม่ได้ทดสอบจริง):
