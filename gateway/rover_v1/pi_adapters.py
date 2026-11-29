@@ -11,7 +11,7 @@ from .interfaces import Environment, Frame, IRCode, Sample
 # Physical plausibility bounds of the BMP280 datasheet operating range.
 PRESSURE_PA_RANGE = (30000.0, 110000.0)
 TEMPERATURE_C_RANGE = (-40.0, 85.0)
-TARGETS = ("green_circle", "red_triangle", "blue_square")
+TARGETS = ("green_circle", "red_triangle", "blue_square", "bottle")
 
 
 # ---------------------------------------------------------------- BMP280
@@ -65,6 +65,7 @@ class KeymapError(ValueError):
 
 
 ACTIONS = {"select_" + t for t in TARGETS} | {"start", "stop", "reset"}
+OPTIONAL_ACTIONS = {"reset", "select_bottle"}  # bottle search added later; existing keymaps stay valid
 
 
 def load_keymap(config):
@@ -84,7 +85,7 @@ def load_keymap(config):
             raise KeymapError(f"unknown_action:{action}")
         parsed[int(code, 0)] = action
     values = list(parsed.values())
-    for action in ACTIONS - {"reset"}:
+    for action in ACTIONS - OPTIONAL_ACTIONS:
         if action not in values:
             raise KeymapError(f"missing_action:{action}")
     for action in ACTIONS - {"stop"}:

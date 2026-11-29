@@ -228,10 +228,13 @@ class GatewayService:
         observation = observation_from(b.latest_telemetry, fresh, now)
         health = self.camera_monitor.health() if self.camera_monitor else "no_camera"
         update = self.mission.step(observation, detections, health)
-        if update.state in ACTIVE and update.intent.action == "FORWARD" and self.allow_motion:
+        active = getattr(self.mission, "ACTIVE_STATES", ACTIVE)
+        # Only FORWARD reaches the node; LEFT/RIGHT/REVERSE intents become STOP here because
+        # the v1 serial gate is forward-only until turning is commissioned on hardware.
+        if update.state in active and update.intent.action == "FORWARD" and self.allow_motion:
             self._driving = True
             self._command("FORWARD", update.intent.speed_pct)
-        elif self._driving or (b.session_armed and update.state not in ACTIVE):
+        elif self._driving or (b.session_armed and update.state not in active):
             self._stop_motion()
         self._publish_status()
         return True

@@ -6,7 +6,7 @@
 
 ## 1. Project overview
 
-พัฒนารถหุ่นยนต์ขับเคลื่อนอัตโนมัติสี่ล้อสำหรับค้นหาสัญลักษณ์เป้าหมายที่ติดอยู่ตามกำแพงในเขาวงกตหรือสนามจำลอง โดยรถไม่ทราบตำแหน่งเป้าหมายล่วงหน้า ผู้ใช้เลือกภารกิจด้วยรีโมต IR รถสำรวจเส้นทาง หลีกเลี่ยงสิ่งกีดขวาง ใช้ AI จำแนกสัญลักษณ์ และหยุดเมื่อยืนยันว่าพบเป้าหมาย พร้อมบันทึกข้อมูลเซนเซอร์และผลภารกิจขึ้น IoT Cloud
+พัฒนารถหุ่นยนต์ขับเคลื่อนอัตโนมัติสี่ล้อสำหรับค้นหาเป้าหมายที่เลือก (สัญลักษณ์ 3 แบบหรือขวด) ใน **พื้นที่ในอาคารที่ไม่รู้จักและไม่มีโครงสร้าง** ซึ่งมีสิ่งกีดขวางวางสุ่ม (ไม่ใช่เขาวงกต — ไม่มีทางเดิน ทางแยก grid หรือ marker) โดยรถไม่ทราบตำแหน่งเป้าหมายล่วงหน้า ผู้ใช้เลือกภารกิจด้วยรีโมต IR รถสำรวจเส้นทาง หลีกเลี่ยงสิ่งกีดขวาง ใช้ AI จำแนกสัญลักษณ์ และหยุดเมื่อยืนยันว่าพบเป้าหมาย พร้อมบันทึกข้อมูลเซนเซอร์และผลภารกิจขึ้น IoT Cloud
 
 **Core idea:** Classical navigation determines where the robot can go; lightweight AI determines whether what the robot sees matches its mission target.
 
@@ -226,7 +226,9 @@ flowchart LR
 
 ## 7. Navigation and mission lifecycle
 
-Use a deterministic state machine and classical navigation. Start with low-speed, simple acyclic maze / controlled junctions and stop-turn-scan behavior using front ToF and IMU heading increments. A single front-facing ToF does not measure lateral clearance simultaneously. Verify room for turns. For reliable DFS/Trémaux backtracking and revisited-junction identification, add localization evidence such as camera-readable junction IDs or wheel encoders; these are not currently confirmed hardware. Do not assume IMU alone provides reliable global position or that A* can operate without a known graph.
+> **Updated 2026-11-29 (requirement correction):** the environment is an unknown, unstructured indoor area with randomly placed obstacles, not a maze. Navigation is **behaviour-based reactive search** — stop-and-scan, weighted direction selection, short-term action history with repetition penalties, bounded randomness, stuck recovery and multi-frame visual confirmation. DFS/Trémaux, junction graphs and SLAM are not used. Implementation and evidence: [navigation-v1.md](navigation-v1.md). The diagram below is the superseded maze-era proposal kept for history; the current one is `diagrams/navigation-state-machine.mmd`.
+
+(Superseded) Use a deterministic state machine and classical navigation. A single front-facing ToF does not measure lateral clearance simultaneously; verify room for turns (now: turning disabled until commissioned). Do not assume IMU alone provides reliable global position.
 
 ```mermaid
 stateDiagram-v2
@@ -332,7 +334,7 @@ Slide/video deadline stated in supplied rubric: **2 December 2026, 09:00** via m
 2. Build ESP32 sensor acquisition and Pi gateway sensor services; implement serial bridge and MQTT contract with mock data first.
 3. Train/export/evaluate small CNN and verify live CSI inference on Pi.
 4. Test power and chassis, then implement motor driver and local failsafe with wheels lifted before slow floor tests.
-5. Integrate mission manager, IR selection, target verification and bounded maze navigation; exercise failure scenarios.
+5. Integrate mission manager, IR selection, target verification and bounded reactive search navigation in an unstructured area; exercise failure scenarios.
 6. Connect ThingsBoard, capture real telemetry and evaluate, then prepare slides/video.
 
 **Unresolved / must be verified:** Pi model/RAM/OS, camera model/ribbon compatibility, final ESP32 variant and pin map, motor-driver module and measured motor current, battery/regulator sizing and payload capacity, actual IR codes, course platform/AI service/database interpretation, localization strategy, actual inference speed, measured thresholds, cloud account setup. No real integration, training result, battery runtime, or motor safety pass is asserted in this document.

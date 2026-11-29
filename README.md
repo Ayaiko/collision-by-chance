@@ -1,10 +1,10 @@
 # Autonomous Symbol Search Rover
 
-รถหุ่นยนต์สี่ล้อที่วิ่งในเขาวงกตเองเพื่อหาสัญลักษณ์เป้าหมายบนกำแพง — ผู้ใช้เลือกเป้าหมายด้วยรีโมต IR, รถสำรวจและหลบสิ่งกีดขวาง, AI บน Raspberry Pi จำแนกสัญลักษณ์, รถหยุดเมื่อยืนยันว่าพบ และส่ง telemetry ขึ้น ThingsBoard
+รถหุ่นยนต์สี่ล้อที่สำรวจ **พื้นที่ในอาคารที่ไม่รู้จักและไม่มีโครงสร้าง** (สิ่งกีดขวางวางสุ่ม — ไม่ใช่เขาวงกต ไม่มีทางแยก/grid/เส้นทาง/marker ล่วงหน้า) เพื่อหาเป้าหมายที่เลือก — ผู้ใช้เลือกเป้าหมายด้วยรีโมต IR, รถสำรวจแบบ reactive (หยุด-scan-เลือกทิศ) และหลบสิ่งกีดขวาง, AI บน Raspberry Pi จำแนกสัญลักษณ์, รถหยุดเมื่อยืนยันว่าพบ และส่ง telemetry ขึ้น ThingsBoard
 รายวิชา 2110575 IoT Systems and Digital Solutions, 2026/1
 
 **แนวคิดหลัก:** การนำทางแบบ classical ตัดสินว่ารถไปทางไหนได้ ส่วน AI ขนาดเล็กตัดสินว่าสิ่งที่เห็นตรงกับเป้าหมายหรือไม่
-เป้าหมาย PoC: `green_circle` · `red_triangle` · `blue_square` (+ คลาส `unknown`)
+เป้าหมาย PoC: `green_circle` · `red_triangle` · `blue_square` (OpenCV + CNN, + คลาส `unknown`) · `bottle` (pretrained detector — pending โมเดลจริง)
 
 > **สถานะ:** สถาปัตยกรรมเป็น **แบบ PoC ที่เสนอ** ([docs/architecture.md](docs/architecture.md)) และสัญญา v1 ([docs/rover-v1-interfaces.md](docs/rover-v1-interfaces.md)) — มีโค้ดที่ไม่ขึ้นกับฮาร์ดแวร์พร้อม test แล้ว (serial codec Python/C++, serial bridge, Pi adapters + mock, mission state machine, MQTT mapping, cloud sync, node safety controller, ThingsBoard provisioning) **ทั้งหมดทดสอบด้วย unit/mock/sim เท่านั้น** ยังไม่มีการรันบนบอร์ดจริง ไม่มีการขับมอเตอร์ ไม่มีโมเดล AI ที่ฝึกแล้ว — หลักฐานรายขั้นอยู่ใน [docs/rover-v1-progress.md](docs/rover-v1-progress.md)
 
@@ -36,9 +36,13 @@
 
 ![AI pipeline](docs/diagrams/ai-pipeline.png)
 
-### Mission state machine
+### Navigation (reactive search, v1b)
 
-![Mission state machine](docs/diagrams/mission-state-machine.png)
+state machine 15 states, stop-and-scan, weighted direction scoring, ประวัติการกระทำระยะสั้น, recovery และยืนยันเป้าหมายหลาย frame — ไม่มี DFS/SLAM; การหมุนบนรถจริงปิดอยู่จนกว่าจะ commission ([docs/navigation-v1.md](docs/navigation-v1.md))
+
+benchmark **simulation** 36 seeds held-out (สนาม 3.2 × 2.4 m): พบเป้าหมาย 69 %, จบผิดเป้า 0 %, ชน 1 ครั้ง — ไม่ใช่ผลรถจริง
+
+![Mission state machine (แบบเดิม)](docs/diagrams/mission-state-machine.png)
 
 ### Power
 
@@ -86,6 +90,12 @@ python3 -m venv .local/venv && .local/venv/bin/python -m pip install -r requirem
 ```bash
 .local/venv/bin/python scripts/check-rover-v1.py
 ```
+
+```bash
+.local/venv/bin/python scripts/benchmark-navigation.py
+```
+
+benchmark navigation แบบ seeded simulation (ผลเก็บใน [docs/rover-v1-navigation-benchmark.json](docs/rover-v1-navigation-benchmark.json))
 
 รัน contract tests ของ v1 + legacy suites (sim/gesture/voice) + native C++ tests (codec, safety) — บน macOS ที่ SDK ใหม่กว่า linker ให้ตั้ง `SDKROOT` เป็น SDK ที่เข้ากันได้ (ดู [progress](docs/rover-v1-progress.md))
 

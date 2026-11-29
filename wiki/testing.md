@@ -37,6 +37,11 @@ updated: 2026-11-29
 | `test_pi_adapters.py` | BMP280, IR keymap/decoder, camera replay/monitor | unit (driver จำลอง) |
 | `test_model_manifest.py` | class order/input/normalization/metrics | unit |
 | `test_mission.py` | state machine, navigator, corridor scenes, CommandOwner | unit + sim |
+| `test_navigation.py` | reactive navigation: scoring/admissibility, history, yaw, 15 states, scan/turn safety, retreat, verify, faults, low light | unit (turntable จำลอง) |
+| `test_sim_world.py` | arena 2-D: ToF/KY-032/IMU/camera เทียบสัญญา, fault reasons, node gate, determinism, planner ไม่เห็น ground truth | unit (sim) |
+| `test_navigation_sim.py` | closed loop: clear, blocked forward, uncommissioned turn, slip/stuck, wrong targets, missing target, ToF/IMU/camera/serial failures, low light + benchmark guard 32 seeds | integration + regression (sim) |
+| `test_navigation_service.py` | mission ใหม่ใน `GatewayService` + node จำลองผ่าน serial: node ได้แค่ FORWARD/stop, IR เลือก bottle ได้ | integration (sim) |
+| `test_vision.py` | classify_shape (target + confusers), bottle detector กับ net ปลอม, metadata ต้องมาจากโมเดล, targets.json ↔ classes.json | unit + contract |
 | `test_events_cloud.py` | rover/v1 mapping, QoS/retain, CloudSync bounds/backoff | unit |
 | `test_thingsboard.py` | provisioning, token file, HTTP sender | unit (HTTP จำลอง) |
 | `test_mqtt_adapter.py` | MqttEventBus กับ paho ปลอม: auth/connect async, ไม่ subscribe, loopback, offline drop, error ไม่ throw, ไม่ retain, รอส่งก่อน disconnect | unit |
@@ -49,7 +54,7 @@ updated: 2026-11-29
 | `cpp_safety_test.cpp` | SafetyController ทุกกรณีของ oracle + link lost/driver fault | native C++ (fake motor) |
 | legacy `gateway/{sim,gesture,voice}` | ต้องผ่านต่อไป | unit/sim |
 
-ผลล่าสุด: exit 0 — contracts 148, sim 7, gesture 4, voice 3, C++ 3/3 (macOS, `SDKROOT=MacOSX26.5.sdk`)
+ผลล่าสุด (branch `feat/rover-v1-navigation`, 2026-11-29): exit 0 — contracts 296, sim 7, gesture 4, voice 3, C++ 3/3 (macOS, `SDKROOT=MacOSX26.5.sdk`); benchmark navigation (simulation) ดู [navigation-v1](../docs/navigation-v1.md)
 
 CI บน GitHub (ubuntu, Python 3.11, g++): [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) บน `main` @ `42d44a9` (2026-11-29) — ผ่านทุก step: contracts 148, sim 7, gesture 4, voice 3, C++ 3/3 ผ่าน runner + g++ แยกสำหรับ ports smoke, wire และ safety (`-Wshadow -Wconversion`) · หมายเหตุ: `actions/checkout@v4`/`setup-python@v5` เตือนเรื่อง Node 20 deprecated (ยังไม่ทำให้ล้ม)
 

@@ -1,6 +1,6 @@
 # Wiki schema — คู่มือสำหรับ LLM ที่ดูแล wiki นี้
 
-wiki นี้เก็บความรู้สะสมของโปรเจกต์ **Autonomous Symbol Search Rover** (รถสี่ล้อที่หาสัญลักษณ์บนกำแพงในเขาวงกตเอง — 2110575 IoT Systems and Digital Solutions, 2026/1)
+wiki นี้เก็บความรู้สะสมของโปรเจกต์ **Autonomous Symbol Search Rover** (รถสี่ล้อที่สำรวจพื้นที่ในอาคารที่ไม่มีโครงสร้างเพื่อหาสัญลักษณ์/ขวดที่เลือก — ไม่ใช่เขาวงกต — 2110575 IoT Systems and Digital Solutions, 2026/1)
 LLM เป็นผู้เขียนและดูแลหน้า wiki ส่วนคนเป็นผู้ป้อนแหล่งข้อมูลและตัดสินใจ
 
 กติกาการพัฒนาโค้ดอยู่ที่ [../AGENTS.md](../AGENTS.md) (contract-first, TDD, ห้ามเปิดมอเตอร์) — สัญญา v1 ที่ใช้จริง: [../docs/rover-v1-interfaces.md](../docs/rover-v1-interfaces.md) และ `../shared/rover_v1/*.json`; หลักฐานการรัน: [../docs/rover-v1-progress.md](../docs/rover-v1-progress.md)

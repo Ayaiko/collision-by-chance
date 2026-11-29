@@ -169,3 +169,24 @@ Independent review (subagent อ่านอย่างเดียว) → แ
 ผลล่าสุด: `SDKROOT=…MacOSX26.5.sdk .local/venv/bin/python scripts/check-rover-v1.py` → exit 0: contracts 228 (รวม E2E 3 tests กับ broker จริง, ไม่มี skip), sim 7, gesture 4, voice 3, C++ 3/3; E2E รันซ้ำ 3 รอบผ่านทุกรอบ; `git diff --check` สะอาด
 
 **ไม่ได้ทดสอบ:** รันบน Raspberry Pi, ESP32 จริง, `PySerialTransport` กับพอร์ตจริง, ThingsBoard ด้วยข้อมูลจากโหมด live, broker restart ระหว่างรัน, Python 3.11 (CI จะรัน)
+
+## Reactive navigation v1b (2026-11-29, branch `feat/rover-v1-navigation`)
+
+แผน: [docs/plans/2026-11-29-rover-v1-reactive-navigation.md](plans/2026-11-29-rover-v1-reactive-navigation.md) · คู่มือ + ผล: [docs/navigation-v1.md](navigation-v1.md)
+
+| ชิ้น | RED → GREEN | หมายเหตุ |
+|---|---|---|
+| `navigation.py` (scorer, history, yaw, 15 states) | `ModuleNotFoundError` → 31 tests | ระหว่างจูนกับซิม เพิ่ม: retreat ตาม arc ที่กวาดแล้ว, cone-exit, corridor veto, IMU bump, รอสิ่งกีดขวางเคลื่อนที่ |
+| `sim_world.py` + closed loop | trial run แรก: success 44 %, ชน 5 → พบสาเหตุ: หมุนเข้าหาผนังแล้วติด, side-swipe นอกกรวย ToF, `out_of_range` ในที่โล่ง | ไม่ปลอมให้ out_of_range เป็นค่าโล่ง — บันทึกเป็น open-question #26 |
+| service integration | 3 tests | `select_bottle` ทำให้ keymap เดิมพัง (`missing_action`) → ทำเป็น optional (regression test เดิมผ่าน) |
+| `vision.py` | 6 tests | พบเองตอน review: ค่าเฉลี่ย hue ของสีแดงวนรอบ 0 → เปลี่ยนเป็น mask ต่อสี |
+
+Mutation checks (navigation): ลบ turn-clear ระหว่าง scan, guard ไม่หมุนถ้าไม่ commission, cone-exit → **รอดรอบแรก** → เพิ่ม 3 tests แล้วจับได้; comm fault, admissibility, corridor veto, tilt, distinct frames, wrong label, bump, move safety → จับได้ตั้งแต่แรก; ลบ retreat-to-origin รอด (fallback ไป arc ก่อนหน้ายังปลอดภัย)
+
+Independent review (subagent อ่านอย่างเดียว, ทำซ้ำด้วยสคริปต์) → แก้ + regression test: (1) retreat หมุนโดยไม่เช็ค KY-032/ระยะหน้า → ต้องผ่าน `_turn_clear` ทุก tick; (2) `_retreat_target` ค้างข้าม RECOVERY แล้วถูกใช้ในกรอบ yaw ใหม่ → ล้างเมื่อออกจาก RECOVERY และเมื่อ bump; (3) yaw ค้างหลัง node reboot (เวลาย้อน) → `FAULT imu_time_reversed`; เล็ก: `_blocked_since` ค้าง, verify timer รีเซ็ตเมื่อ reason เปลี่ยน, `reset()` ไม่ล้างเป้าหมาย, evaluator นับสำเร็จถ้า frame เดียวจริง → ต้องจริงทุก frame + เพิ่ม success-without-collision; บันทึกข้อจำกัด: รถซิมกลม, live ไม่ส่ง frame_ms/observation_ms
+
+Benchmark (simulation, seeds 100–135 held-out; seeds 0–39 ใช้จูน) หลังแก้ review: 3.2 × 2.4 m success 69.4 % / incorrect 0 % / ชน 1 · 4.0 × 3.0 m 63.9 % / 0 % / ชน 2 — `docs/rover-v1-navigation-benchmark.json`
+
+ผลล่าสุด: `SDKROOT=…MacOSX26.5.sdk .local/venv/bin/python scripts/check-rover-v1.py` → exit 0: contracts 296, sim 7, gesture 4, voice 3, C++ 3/3
+
+**ไม่ได้ทดสอบ / pending:** การหมุนหรือการนำทางใด ๆ บนรถจริง, commissioning การหมุน, OpenCV + numpy (ไม่ได้ติดตั้ง) และโมเดล pretrained สำหรับขวด (ไม่ได้ดาวน์โหลด), PNG ของ state diagram (ต้องใช้ mermaid-cli), CI บน GitHub (ผู้ใช้สั่งไม่ทำงาน CI)

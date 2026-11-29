@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "status": "proposed; selectable mission targets and the perception source that may confirm each",
+  "targets": {
+    "green_circle": {"source": "opencv_symbol", "classifier_label": "green_circle"},
+    "red_triangle": {"source": "opencv_symbol", "classifier_label": "red_triangle"},
+    "blue_square": {"source": "opencv_symbol", "classifier_label": "blue_square"},
+    "bottle": {"source": "pretrained_detector", "model_label": "bottle",
+               "note": "class index must be read from the deployed model's own label file; never hardcoded"}
+  }
+}
