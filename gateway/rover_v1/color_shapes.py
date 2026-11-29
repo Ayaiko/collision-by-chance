@@ -21,7 +21,11 @@ TARGETS = {
 }
 
 
-def proposals(frame):
+def _proposal_floor(frame):
+    return max(36, frame.width * frame.height * 0.00015)
+
+
+def _components(frame, minimum_area):
     if (
         frame.width <= 0
         or frame.height <= 0
@@ -36,18 +40,23 @@ def proposals(frame):
             mask |= cv2.inRange(hsv, (low, 62, 40), (high, 255, 255))
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         for contour in contours:
-            if cv2.contourArea(contour) < max(36, frame.width * frame.height * 0.00015):
-                continue
-            x, y, w, h = cv2.boundingRect(contour)
-            box = (x, y, x + w, y + h)
-            crop = rgb[y : y + h, x : x + w]
-            scale = 64 / max(w, h)
-            size = (max(1, round(w * scale)), max(1, round(h * scale)))
-            resized = cv2.resize(crop, size, interpolation=cv2.INTER_AREA)
-            thumb = np.full((64, 64, 3), 255, np.uint8)
-            left, top = (64 - size[0]) // 2, (64 - size[1]) // 2
-            thumb[top : top + size[1], left : left + size[0]] = resized
-            yield Candidate(frame.frame_id, box, thumb.tobytes()), color, contour
+            area = cv2.contourArea(contour)
+            if area >= minimum_area:
+                yield rgb, hsv, mask, color, contour, area
+
+
+def proposals(frame):
+    for rgb, _, _, color, contour, _ in _components(frame, _proposal_floor(frame)):
+        x, y, w, h = cv2.boundingRect(contour)
+        box = (x, y, x + w, y + h)
+        crop = rgb[y : y + h, x : x + w]
+        scale = 64 / max(w, h)
+        size = (max(1, round(w * scale)), max(1, round(h * scale)))
+        resized = cv2.resize(crop, size, interpolation=cv2.INTER_AREA)
+        thumb = np.full((64, 64, 3), 255, np.uint8)
+        left, top = (64 - size[0]) // 2, (64 - size[1]) // 2
+        thumb[top : top + size[1], left : left + size[0]] = resized
+        yield Candidate(frame.frame_id, box, thumb.tobytes()), color, contour
 
 
 def extract(frame):
@@ -56,33 +65,94 @@ def extract(frame):
 
 def shape_of(contour):
     area = cv2.contourArea(contour)
-    perimeter = cv2.arcLength(contour, True)
-    poly = cv2.approxPolyDP(contour, 0.026 * perimeter, True)
-    if area < 0.88 * cv2.contourArea(
-        cv2.convexHull(contour)
-    ) or not cv2.isContourConvex(poly):
+    hull = cv2.convexHull(contour)
+    hull_area = cv2.contourArea(hull)
+    if area <= 0 or area < 0.88 * hull_area:
         return "unknown"
-    w, h = cv2.minAreaRect(contour)[1]
-    aspect = min(w, h) / max(w, h)
-    if len(poly) == 3 and aspect >= 0.45:
-        return "triangle"
-    if len(poly) == 4 and aspect >= 0.78 and area / (w * h) >= 0.83:
-        return "square"
-    if len(poly) >= 6 and aspect >= 0.76 and 4 * math.pi * area / perimeter**2 >= 0.78:
-        return "circle"
+    width, height = cv2.minAreaRect(hull)[1]
+    aspect = min(width, height) / max(width, height)
+    if aspect < 0.45:
+        return "unknown"
+    fill = area / (width * height)
+    if fill < 0.68:
+        triangle_area, _ = cv2.minEnclosingTriangle(hull)
+        if triangle_area > 0 and area >= 0.83 * triangle_area:
+            return "triangle"
+    polygon = cv2.approxPolyDP(hull, 0.035 * cv2.arcLength(hull, True), True)
+    # Pixel stair steps truncate the fitted corners more on small signs.
+    quad_coverage = 0.82 if min(width, height) < 30 else 0.89
+    if (
+        len(polygon) == 4
+        and fill >= 0.74
+        and cv2.contourArea(polygon) >= quad_coverage * hull_area
+    ):
+        # A narrow right-angled rectangle is ambiguous. Shear supplies additional
+        # perspective evidence when a tilted square has unequal apparent sides.
+        if aspect >= 0.75 or (aspect >= 0.50 and fill < 0.95):
+            return "square"
+    if len(polygon) >= 6 and 0.68 <= fill <= 0.86 and len(contour) >= 5:
+        major, minor = cv2.fitEllipse(contour)[1]
+        ellipse_area = math.pi * major * minor / 4
+        min_coverage = 0.91 if max(width, height) <= 14 and aspect >= 0.80 else 0.96
+        if ellipse_area > 0 and min_coverage <= area / ellipse_area <= 1.05:
+            return "circle"
     return "unknown"
+
+
+def _small_print(hsv, box):
+    # Below the normal proposal floor, require a saturated mark on a neutral
+    # surround. This avoids treating small fragments of colored clutter as signs.
+    x, y, w, h = box
+    if min(w, h) < 6:
+        return False
+    margin = max(2, min(w, h) // 3)
+    left, top = max(0, x - margin), max(0, y - margin)
+    patch = hsv[top : y + h + margin, left : x + w + margin]
+    neutral = (patch[:, :, 1] <= 85) & (patch[:, :, 2] >= 60)
+    neutral[y - top : y - top + h, x - left : x - left + w] = False
+    surround = neutral.size - w * h
+    core = hsv[y + h // 2, x + w // 2]
+    return (
+        surround > 0 and core[1] >= 110 and np.count_nonzero(neutral) >= 0.66 * surround
+    )
+
+
+def _filled_color(hsv, mask, color, contour, box):
+    # RETR_EXTERNAL ignores holes and printed patterns. Check the observed
+    # color inside the silhouette before accepting its outer shape.
+    x, y, w, h = box
+    interior = np.zeros((h, w), np.uint8)
+    cv2.drawContours(interior, [contour], -1, 255, -1, offset=(-x, -y))
+    colored = mask[y : y + h, x : x + w]
+    if cv2.countNonZero(cv2.bitwise_and(colored, interior)) < 0.84 * cv2.countNonZero(
+        interior
+    ):
+        return False
+    if color == "red":
+        hue = hsv[y : y + h, x : x + w, 0]
+        strong_red = ((hue <= 7) | (hue >= 173)) & (interior != 0) & (colored != 0)
+        return np.count_nonzero(strong_red) >= 0.60 * cv2.countNonZero(interior)
+    return True
 
 
 def detect(frame):
     detections = []
-    for candidate, color, contour in proposals(frame):
+    floor = _proposal_floor(frame)
+    for _, hsv, mask, color, contour, area in _components(frame, 18):
+        box = cv2.boundingRect(contour)
+        if area < floor and not _small_print(hsv, box):
+            continue
         shape = shape_of(contour)
+        x, y, w, h = box
+        label = TARGETS.get((color, shape), "unknown")
+        if label != "unknown" and not _filled_color(hsv, mask, color, contour, box):
+            label = "unknown"
         detections.append(
             {
-                "bbox_xyxy": candidate.bbox_xyxy,
+                "bbox_xyxy": (x, y, x + w, y + h),
                 "color": color,
                 "shape": shape,
-                "label": TARGETS.get((color, shape), "unknown"),
+                "label": label,
             }
         )
     return detections

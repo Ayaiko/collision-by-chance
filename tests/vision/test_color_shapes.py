@@ -34,6 +34,46 @@ class ColorShapeTests(unittest.TestCase):
         for c in candidates:
             self.assertEqual((c.frame_id, len(c.rgb64)), (7, 64 * 64 * 3))
 
+    def test_small_signs_on_paper_leave_legacy_proposals_unchanged(self):
+        rgb = np.full((720, 1280, 3), 220, np.uint8)
+        cv2.circle(rgb, (50, 50), 5, (20, 170, 30), -1)
+        cv2.fillConvexPoly(rgb, np.int32([(80, 58), (86, 46), (92, 58)]), (200, 20, 20))
+        cv2.rectangle(rgb, (110, 46), (118, 54), (30, 60, 200), -1)
+        cv2.rectangle(rgb, (135, 46), (137, 48), (30, 60, 200), -1)
+        frame = frame_of(rgb)
+        self.assertEqual(color_shapes.extract(frame), ())
+        found = {
+            d["label"] for d in color_shapes.detect(frame) if d["label"] != "unknown"
+        }
+        self.assertEqual(found, {"green_circle", "red_triangle", "blue_square"})
+
+    def test_tilted_circle_and_quad_retain_shape_and_reject_distractors(self):
+        rgb = np.full((130, 420, 3), 230, np.uint8)
+        cv2.ellipse(rgb, (52, 65), (36, 20), 24, 0, 360, (15, 145, 30), -1)
+        cv2.fillConvexPoly(
+            rgb, np.int32([(108, 36), (141, 44), (151, 97), (116, 90)]), (35, 65, 190)
+        )
+        cv2.fillConvexPoly(
+            rgb, np.int32([(190, 36), (223, 44), (233, 97), (198, 90)]), (15, 145, 30)
+        )
+        cv2.ellipse(rgb, (285, 65), (36, 20), 24, 0, 360, (35, 65, 190), -1)
+        cv2.rectangle(rgb, (344, 48), (400, 80), (35, 65, 190), -1)
+        rows = sorted(
+            color_shapes.detect(frame_of(rgb)), key=lambda d: d["bbox_xyxy"][0]
+        )
+        self.assertEqual(
+            [d["label"] for d in rows],
+            ["green_circle", "blue_square", "unknown", "unknown", "unknown"],
+        )
+
+    def test_orange_triangle_and_hollow_blue_frame_remain_unknown(self):
+        hsv = np.full((100, 210, 3), (0, 0, 220), np.uint8)
+        cv2.fillConvexPoly(hsv, np.int32([(12, 84), (48, 18), (85, 84)]), (9, 200, 210))
+        cv2.rectangle(hsv, (115, 16), (183, 84), (105, 190, 175), 8)
+        rgb = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
+        rows = color_shapes.detect(frame_of(rgb))
+        self.assertEqual([d["label"] for d in rows], ["unknown", "unknown"])
+
     def test_gray_image_and_malformed_frame(self):
         self.assertEqual(
             color_shapes.detect(frame_of(np.full((240, 320, 3), 120, np.uint8))), []
