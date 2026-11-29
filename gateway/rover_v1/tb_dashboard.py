@@ -9,30 +9,19 @@ never drives the rover.
 
 Devices are selected by device type (`rover-node`, `rover-gateway`, set by
 `thingsboard.DEVICES`) so the file carries no tenant-specific ids or tokens.
-Only telemetry keys that are unique on a device are used, because CloudSync
-flattens all topics of one device into a single key space.
+Telemetry keys are the ThingsBoard keys produced by `cloud_map` (colliding
+fields are prefixed with the topic leaf, e.g. `distance_valid`).
 """
 import json
 import urllib.parse
 import uuid
 
+from .cloud_map import DEVICE_TOPICS  # noqa: F401  (re-exported for callers)
 from .thingsboard import DEVICES, ProvisionError, _call, _ok, check_base_url
 
 TITLE = "Rover v1 - observation"
 _NS = uuid.UUID("6f1c2a8e-5d0b-4f8e-9a51-7c3e2b1d0a00")
 
-DEVICE_TOPICS = {
-    "rover/v1/node/distance": "rover01",
-    "rover/v1/node/motion": "rover01",
-    "rover/v1/node/light": "rover01",
-    "rover/v1/node/obstacle": "rover01",
-    "rover/v1/control/status": "rover01",
-    "rover/v1/device/heartbeat": "rover01",
-    "rover/v1/gateway/environment": "gateway01",
-    "rover/v1/gateway/ir": "gateway01",
-    "rover/v1/ai/detection": "gateway01",
-    "rover/v1/mission/status": "gateway01",
-}
 _TYPE = {s["name"]: s["type"] for s in DEVICES}
 _COLORS = ["#2196f3", "#4caf50", "#f44336", "#ffc107", "#607d8b", "#9c27b0", "#ff9800", "#795548"]
 
@@ -180,12 +169,14 @@ _LAYOUT = [
         ("roll_deg", "Roll", "°", 1), ("pitch_deg", "Pitch", "°", 1),
         ("light_raw", "Light raw", None, 0), ("actual_action", "Motor action", None, None),
         ("motor_enabled", "Motor enabled", None, None), ("connected", "Serial link", None, None),
-        ("simulated", "Simulated", None, None)])),
+        ("distance_valid", "ToF valid", None, None), ("motion_valid", "IMU valid", None, None),
+        ("obstacle_valid", "IR valid", None, None), ("simulated", "Simulated", None, None)])),
     (0, 12, 12, 4, _latest_table("gateway01 - latest (Pi)", "gateway01", [
         ("state", "Mission state", None, None), ("target_class", "Target", None, None),
         ("label", "Detected", None, None), ("confidence", "Confidence", None, 2),
         ("fps", "FPS", None, 1), ("temperature_c", "Temperature", "°C", 1),
-        ("pressure_hpa", "Pressure", "hPa", 1), ("simulated", "Simulated", None, None)])),
+        ("pressure_hpa", "Pressure", "hPa", 1), ("environment_valid", "BMP280 valid", None, None),
+        ("detection_valid", "AI valid", None, None), ("simulated", "Simulated", None, None)])),
     (4, 0, 12, 6, _chart("Front distance (VL53L0X)", "rover01", [("distance_mm", "distance_mm")], "mm")),
     (4, 12, 12, 6, _chart("Tilt (MPU6050)", "rover01",
                           [("roll_deg", "roll_deg"), ("pitch_deg", "pitch_deg")], "°")),
@@ -200,7 +191,7 @@ _LAYOUT = [
         ("label", "label"), ("confidence", "confidence")])),
     (22, 12, 12, 7, _history_table("Motor and link events", "rover01", [
         ("actual_action", "actual_action"), ("motor_enabled", "motor_enabled"),
-        ("accepted", "accepted"), ("command_id", "command_id"), ("connected", "connected")])),
+        ("accepted", "accepted"), ("status_reason", "reason"), ("connected", "connected")])),
 ]
 
 

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from gateway.rover_v1 import tb_dashboard as d
+from gateway.rover_v1.cloud_map import cloud_keys
 from gateway.rover_v1.thingsboard import DEVICES, ProvisionError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,11 +14,12 @@ COMMON = {"simulated"}
 
 
 def device_keys(device):
+    """ThingsBoard keys a device receives (after cloud_map renaming) -> producing topics."""
     keys = {}
-    for topic, spec in TOPICS.items():
+    for topic in TOPICS:
         if d.DEVICE_TOPICS[topic] == device:
-            for field in spec["fields"]:
-                keys.setdefault(field, set()).add(topic)
+            for key in set(cloud_keys(topic)) - COMMON:
+                keys.setdefault(key, set()).add(topic)
     return keys
 
 
@@ -63,8 +65,7 @@ class DashboardContractTest(unittest.TestCase):
                 with self.subTest(widget=w["config"]["title"], key=key):
                     self.assertTrue(key in keys or key in COMMON, f"{key} not sent by {device}")
                     if key in keys:
-                        # CloudSync flattens topics into one device; a field name shared by
-                        # two topics (valid, reason, sample_ms) would be ambiguous.
+                        # One flat key space per device: a key from two topics is ambiguous.
                         self.assertEqual(len(keys[key]), 1, f"{key} ambiguous on {device}")
 
     def test_aliases_match_provisioned_device_types(self):
@@ -78,6 +79,11 @@ class DashboardContractTest(unittest.TestCase):
         self.assertEqual(set(layout), set(widgets(self.dash)))
         for wid, pos in layout.items():
             self.assertLessEqual(pos["col"] + pos["sizeX"], 24)
+
+    def test_sensor_validity_visible(self):
+        keys = {k for w in widgets(self.dash).values() for k in used_keys(w)}
+        self.assertLessEqual({"distance_valid", "motion_valid", "obstacle_valid",
+                              "environment_valid", "detection_valid"}, keys)
 
     def test_simulated_flag_is_visible_on_both_devices(self):
         tables = [w for w in widgets(self.dash).values()

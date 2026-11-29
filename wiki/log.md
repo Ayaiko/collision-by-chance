@@ -34,3 +34,8 @@
 ## [2026-11-29] update | ThingsBoard dashboard
 - เพิ่ม dashboard JSON + `scripts/setup-thingsboard.py --dashboard` (tested unit, ยังไม่ import จริง)
 - อัปเดต: architecture/communication, testing, roadmap, open-questions (#20, เพิ่ม #23 key ชนกัน), `../docs/thingsboard-setup.md`, `../docs/rover-v1-progress.md`
+
+## [2026-11-29] implement | MQTT adapter + broker v1 + Pi gateway service
+- เพิ่ม: `mqtt_adapter`, `broker_config` + `setup-mosquitto-v1.py`, `cloud_map` (ปิด #23), `service`, `runner` + `run-gateway-v1.py`, `sim_node`; CloudSync ส่งนอก lock + BackgroundFlusher; dashboard เพิ่มคอลัมน์ validity
+- ทดสอบ: unit + E2E กับ Mosquitto 2.1.4/paho 2.1.0 จริง + ESP32 จำลอง — ไม่ใช่ผลบน Pi หรือฮาร์ดแวร์
+- อัปเดต: architecture/communication, roadmap, testing, open-questions (#23 ปิด, เพิ่ม #24–25), index, `../docs/gateway-v1.md`, `../docs/rover-v1-progress.md`

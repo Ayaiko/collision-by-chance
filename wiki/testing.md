@@ -39,6 +39,11 @@ updated: 2026-11-29
 | `test_mission.py` | state machine, navigator, corridor scenes, CommandOwner | unit + sim |
 | `test_events_cloud.py` | rover/v1 mapping, QoS/retain, CloudSync bounds/backoff | unit |
 | `test_thingsboard.py` | provisioning, token file, HTTP sender | unit (HTTP จำลอง) |
+| `test_mqtt_adapter.py` | MqttEventBus กับ paho ปลอม: auth/connect async, ไม่ subscribe, loopback, offline drop, error ไม่ throw, ไม่ retain, รอส่งก่อน disconnect | unit |
+| `test_broker_config.py` | ACL ตรง contract, listener loopback+auth, ไม่เขียนทับ, hash จริงด้วย `mosquitto_passwd` | unit + tool จริง |
+| `test_cloud_map.py`, `test_cloud_background.py` | key ไม่ชนกันต่อ device; ส่ง HTTP นอก lock, eviction ระหว่างส่งไม่พัง, flusher thread | unit |
+| `test_gateway_service.py`, `test_sim_node.py` | loop ของ Pi: topic ครบ, IR select/start/stop, ไม่มี motion ถ้าไม่อนุญาต, STOP ถึง node เสมอ, node เงียบ → FAULT, live ปฏิเสธ mock | unit + sim |
+| `test_mqtt_e2e.py` | **Mosquitto จริง + paho จริง + ESP32 จำลอง**: ทุก topic ถึง subscriber, ACL กันการเขียนของ observer และ topic command, รหัสผิด/anonymous ถูกปฏิเสธ | software integration (ข้ามถ้าไม่มี mosquitto — ไม่นับว่าผ่าน) |
 | `test_tb_dashboard.py` | dashboard ตรงกับ topic/device, ไม่มี key กำกวม/widget ควบคุม/secret, ไฟล์ export ตรงกับ builder, create ไม่เขียนทับ | unit (HTTP จำลอง) |
 | `cpp_wire_test.cpp` | C++ encode = golden byte-exact, decode ปฏิเสธ invalid ทุกบรรทัด, LineReader | native C++ |
 | `cpp_safety_test.cpp` | SafetyController ทุกกรณีของ oracle + link lost/driver fault | native C++ (fake motor) |

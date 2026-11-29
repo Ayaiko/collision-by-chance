@@ -57,19 +57,20 @@ python3 scripts/setup-thingsboard.py --url https://thingsboard.cloud --dashboard
 
 | แถว | widget | device | key |
 |---|---|---|---|
-| 1 | ค่าล่าสุด (entities table) | `rover01` | `distance_mm`, `detected`, `roll_deg`, `pitch_deg`, `light_raw`, `actual_action`, `motor_enabled`, `connected`, `simulated` |
-| 1 | ค่าล่าสุด (entities table) | `gateway01` | `state`, `target_class`, `label`, `confidence`, `fps`, `temperature_c`, `pressure_hpa`, `simulated` |
+| 1 | ค่าล่าสุด (entities table) | `rover01` | `distance_mm`, `detected`, `roll_deg`, `pitch_deg`, `light_raw`, `actual_action`, `motor_enabled`, `connected`, `distance_valid`, `motion_valid`, `obstacle_valid`, `simulated` |
+| 1 | ค่าล่าสุด (entities table) | `gateway01` | `state`, `target_class`, `label`, `confidence`, `fps`, `temperature_c`, `pressure_hpa`, `environment_valid`, `detection_valid`, `simulated` |
 | 2 | กราฟ 15 นาที | `rover01` | `distance_mm`; `roll_deg` + `pitch_deg` |
 | 3 | กราฟ 15 นาที | ทั้งคู่ | `light_raw`; `temperature_c`; `pressure_hpa` |
 | 4 | กราฟ 15 นาที | `gateway01` | `confidence` + `fps`; `inference_ms` |
-| 5 | ตารางประวัติ 24 ชม. | `gateway01` / `rover01` | mission/detection (`state`, `target_class`, `reason`, `label`, `confidence`) / motor-link (`actual_action`, `motor_enabled`, `accepted`, `command_id`, `connected`) |
+| 5 | ตารางประวัติ 24 ชม. | `gateway01` / `rover01` | mission/detection (`state`, `target_class`, `reason`, `label`, `confidence`) / motor-link (`actual_action`, `motor_enabled`, `accepted`, `status_reason`, `connected`) |
 
 หลักการ:
 - เลือก device ด้วย **device type** (`rover-node`, `rover-gateway`) → ไฟล์ไม่มี id ของ tenant หรือ token
 - ไม่มี widget ควบคุม/RPC (observation only, ADR-07) — test ตรวจ
 - ค่า `simulated=true` ถูกไฮไลต์สีส้มในตารางค่าล่าสุด
 - รูปแบบ widget (`system.time_series_chart`, `system.cards.entities_table`, `system.cards.timeseries_table`) ยึดตาม demo dashboard ของ ThingsBoard v4.4.1 (Apache-2.0)
-- **ข้อจำกัดที่พบ:** `CloudSync` รวมทุก topic ของ device เดียวเป็น key ชุดเดียว → field ที่ซ้ำกันข้าม topic (`valid`, `reason`, `sample_ms` บน `rover01`; `valid` บน `gateway01`) ทับกันใน ThingsBoard จึงไม่ใส่ใน dashboard (test บังคับ) — ต้องตัดสินใจว่าจะเติม prefix ตาม topic หรือไม่ ([open-questions #23](../wiki/open-questions.md))
+- key มาจาก `gateway/rover_v1/cloud_map.py`: field ที่ชนกันใน device เดียว (`valid`, `reason`, `sample_ms`) เติม prefix ตาม topic เช่น `distance_valid`, `status_reason` (ปิด open-question #23)
+- **dashboard ที่สร้างบนบัญชีแล้ว (2026-11-29) เป็นเวอร์ชันก่อนเพิ่มคอลัมน์ validity** — ลบใน UI แล้วรัน `--dashboard` ใหม่ถ้าต้องการเวอร์ชันนี้ (สคริปต์ไม่เขียนทับ)
 
 ## 5. Pending
 - ~~รันกับบัญชีจริง~~ (ทำแล้ว 2026-11-29), ตรวจ quota/อัตราที่ plan อนุญาต

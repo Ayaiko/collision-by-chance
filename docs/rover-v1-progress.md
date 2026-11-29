@@ -145,3 +145,27 @@ Regression: exit 0 (contracts 148, sim 7, gesture 4, voice 3, C++ 3/3)
 - พบข้อจำกัด: field ซ้ำข้าม topic (`valid`, `reason`, `sample_ms`) ทับกันเมื่อ CloudSync รวมเป็น device เดียว → ไม่ใช้ใน dashboard, เปิด open-question #23
 - Regression: contracts ของ rover v1 162 tests OK (137 + 25), legacy sim 7 / gesture 4 / voice 3 OK, C++ 3/3 OK — `scripts/check-rover-v1.py` รวม exit 1 **เพราะ `tests/contracts/test_ssh_pi.py` (งาน SSH ของ session อื่นที่ยังไม่ commit) ล้ม 6 ข้อ** ไม่เกี่ยวกับ dashboard
 - ยังไม่ได้: import/สร้าง dashboard ในบัญชีจริงและดูว่า widget render ถูก
+
+## MQTT adapter, broker v1, Pi gateway service (2026-11-29, branch `feat/rover-v1-mqtt`)
+
+แผน: [docs/plans/2026-11-29-rover-v1-mqtt-gateway.md](plans/2026-11-29-rover-v1-mqtt-gateway.md) · คู่มือ: [docs/gateway-v1.md](gateway-v1.md)
+
+เครื่องมือที่ติดตั้งเพิ่ม (ในเครื่องนี้): `paho-mqtt==2.1.0` ใน `.local/venv`, Mosquitto 2.1.4 จาก Homebrew (ไม่ได้เปิดเป็น service); CI ติดตั้ง `mosquitto` จาก apt + paho จาก `requirements-contracts.txt`
+
+| ชิ้น | RED → GREEN | หมายเหตุ |
+|---|---|---|
+| `mqtt_adapter.MqttEventBus` | `ModuleNotFoundError` → 20 tests | publish-only, loopback, QoS0 drop/QoS1 คิว paho, ไม่ retain, รอส่งก่อน disconnect |
+| `broker_config` + `setup-mosquitto-v1.py` | `ModuleNotFoundError` → 10 tests | test แรกล้มเพราะ test เขียนชื่อ user ตายตัว (`rover-gateway` แทน `rover-gateway-v1`) → แก้ test; hash จริงด้วย `mosquitto_passwd` |
+| `cloud_map` (ปิด #23) | 8 tests | `simulated` ใช้ร่วมโดยตั้งใจ — test ยกเว้นเฉพาะ key นี้ |
+| `CloudSync` lock + `BackgroundFlusher` | RED จริง: `deque.remove(x): x not in deque` เมื่อ eviction ระหว่างส่ง → GREEN 5 tests | ส่ง HTTP นอก lock |
+| `service.GatewayService` | `ModuleNotFoundError` → GREEN 14 tests | พบ mismatch: `IRMissionDecoder.event()` มี `target_class` แต่ topic contract ไม่มี → service ส่งเฉพาะ field ตาม contract (ไม่แก้ contract); test cloud เดิมผิด (flush ล้างคิวแล้ว) → แก้ให้บันทึกที่ส่งจริง |
+| `sim_node` | RED จริง: `observation_from_future` (อ่าน clock 2 ครั้งต่อ frame) — เจอใน E2E แบบสุ่ม → reproduce ด้วย clock ที่เดินทุกครั้งที่อ่าน → อ่าน clock ครั้งเดียว | |
+| E2E `test_mqtt_e2e.py` | ล้มครั้งแรก: status STOP สุดท้ายไม่ถูก publish ตอนปิด → เพิ่ม `drain()` + รอ publish ก่อน disconnect | Mosquitto จริง + paho จริง + ESP32 จำลอง |
+
+Mutation checks (service): ลบ `allow_motion` gate, ลบ freshness check, ลบ live/simulated check, ลบ STOP ทันทีจากรีโมต → test จับได้ทั้งหมด (ข้อสุดท้ายรอดในรอบแรก → เพิ่ม test "STOP ถึง node แม้ปิด motion")
+
+Independent review (subagent อ่านอย่างเดียว) → แก้: QoS1 ตอน offline (paho rc 4 แต่ยังเก็บไว้) ถูกนับว่าทิ้ง → นับเป็น `queued_offline`; exception จาก serial write/detector/sensor ทำให้ loop ล้ม → `_guard` ต่อ stage + พยายาม STOP; ลบ batch จากคิวแบบ O(n) ด้วย set; batch ที่ server ปฏิเสธถาวร (400/413) ถูกทิ้งแทนการ retry ไม่สิ้นสุด; ไม่ส่งค่า `null` ไป ThingsBoard; setup ไม่ทิ้ง `~/.config` เป็นของ root; test E2E ไม่ผ่านเองเมื่อ timeout และไม่พึ่ง sleep คงที่
+
+ผลล่าสุด: `SDKROOT=…MacOSX26.5.sdk .local/venv/bin/python scripts/check-rover-v1.py` → exit 0: contracts 228 (รวม E2E 3 tests กับ broker จริง, ไม่มี skip), sim 7, gesture 4, voice 3, C++ 3/3; E2E รันซ้ำ 3 รอบผ่านทุกรอบ; `git diff --check` สะอาด
+
+**ไม่ได้ทดสอบ:** รันบน Raspberry Pi, ESP32 จริง, `PySerialTransport` กับพอร์ตจริง, ThingsBoard ด้วยข้อมูลจากโหมด live, broker restart ระหว่างรัน, Python 3.11 (CI จะรัน)
