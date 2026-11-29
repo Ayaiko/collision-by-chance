@@ -25,3 +25,8 @@
 - `main` fast-forward ไป `42d44a9` ตามคำสั่งผู้ใช้; CI [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) ผ่าน (contracts 148, legacy 14, C++ 3/3, g++ `-Wconversion`)
 - อัปเดต: testing, roadmap, history, open-questions (ปิด #18, #22), `../docs/rover-v1-progress.md`
 - ไม่มีผลฮาร์ดแวร์ใหม่
+
+## [2026-11-29] update | ThingsBoard provisioning กับบัญชีจริง
+- ผู้ใช้รัน `scripts/setup-thingsboard.py` (`--dry-run` แล้ว `--smoke`) กับ thingsboard.cloud: สร้าง `rover01`, `gateway01`; smoke telemetry (simulated) accepted
+- อัปเดต: architecture/communication, history, roadmap, open-questions (ปิด #14, ลด #20), `../docs/thingsboard-setup.md`, `../docs/rover-v1-progress.md`, README
+- ไม่มีข้อมูลเซนเซอร์/ฮาร์ดแวร์จริง

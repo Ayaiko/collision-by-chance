@@ -2,7 +2,7 @@
 id: communication
 type: architecture
 design: proposed (v1 contract)
-implementation: "codec Python/C++, serial bridge, event mapping, cloud sync, ThingsBoard sender — tested (unit/mock); ยังไม่เคยต่อพอร์ตจริง, broker จริง หรือ ThingsBoard จริง"
+implementation: "codec Python/C++, serial bridge, event mapping, cloud sync, ThingsBoard sender — tested (unit/mock); ยังไม่เคยต่อพอร์ตจริง, broker จริง ; ThingsBoard: provisioning + smoke telemetry (simulated) กับ thingsboard.cloud ผ่านแล้ว 2026-11-29 แต่ยังไม่มีข้อมูลเซนเซอร์จริง"
 sources: [../../docs/rover-v1-interfaces.md, ../../shared/rover_v1/serial.schema.json, ../../shared/rover_v1/mqtt-topics.json, ../../docs/rover-v1-progress.md]
 updated: 2026-11-29
 ---
@@ -58,7 +58,7 @@ updated: 2026-11-29
 
 ## 3. ThingsBoard Cloud — observation only
 
-- device `rover01` (ข้อมูล ESP32) และ `gateway01` (Pi sensors + AI + mission)
+- device `rover01` (ข้อมูล ESP32) และ `gateway01` (Pi sensors + AI + mission) — **สร้างแล้วบน thingsboard.cloud** (2026-11-29, [ผลรัน](../../docs/thingsboard-setup.md))
 - provisioning: `scripts/setup-thingsboard.py` (ผู้ใช้รันเอง, API key จาก env/prompt ไม่ถูกเก็บ) → device token ใน `~/.config/rover-gateway/thingsboard.json` (mode 600) — ดู [docs/thingsboard-setup.md](../../docs/thingsboard-setup.md)
 - ส่งข้อมูล: `CloudSync` (downsample ~5 s ต่อ topic, event ส่งทันที, dedupe, จำกัดจำนวน/ไบต์, backoff, enqueue ไม่ทำ I/O) → `ThingsBoardHttpSender` → `POST /api/v1/<device-token>/telemetry` พร้อม timestamp เดิม
 - ไม่มี RPC / คำสั่งจาก cloud

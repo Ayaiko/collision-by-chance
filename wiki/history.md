@@ -24,6 +24,6 @@ updated: 2026-11-29
 | `62f92f6` | model manifest check, mission state machine, navigator, corridor sim, command owner | `tested` (unit + sim) | [progress §3–4](../docs/rover-v1-progress.md) | v1 |
 | `b50cfd6` | rover/v1 MQTT mapping + bounded cloud sync | `tested` (unit) | [progress §5](../docs/rover-v1-progress.md) | v1 |
 | `1ada38f` | node SafetyController (C++17) | `tested` (native C++, fake motor, mutation-checked) | [progress §6](../docs/rover-v1-progress.md) | v1 |
-| `a129656` | ThingsBoard provisioning script + HTTP sender | `tested` (HTTP จำลอง) — **ยังไม่รันกับบัญชีจริง** | [thingsboard-setup](../docs/thingsboard-setup.md) | v1 |
+| `a129656` | ThingsBoard provisioning script + HTTP sender | `tested` (HTTP จำลอง) + ผู้ใช้รันกับ thingsboard.cloud: สร้าง 2 device, smoke telemetry (simulated) accepted (2026-11-29) | [thingsboard-setup](../docs/thingsboard-setup.md) | v1 |
 
-**ยังไม่มีเลย:** ผลจากเซนเซอร์จริง, การขับมอเตอร์, การรัน serial bridge กับพอร์ตจริง, การ cross-compile ESP32, การฝึกโมเดล/accuracy/FPS, การส่งข้อมูลถึง ThingsBoard จริง, ผลแบต, การผ่าน safety ของมอเตอร์บนรถ
+**ยังไม่มีเลย:** ผลจากเซนเซอร์จริง, การขับมอเตอร์, การรัน serial bridge กับพอร์ตจริง, การ cross-compile ESP32, การฝึกโมเดล/accuracy/FPS, การส่งข้อมูลเซนเซอร์จริงถึง ThingsBoard (มีแค่ smoke telemetry จำลอง), ผลแบต, การผ่าน safety ของมอเตอร์บนรถ

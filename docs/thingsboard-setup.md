@@ -1,6 +1,10 @@
 # ThingsBoard Cloud setup (observation only)
 
-> **สถานะ:** โค้ด provisioning และ sender มี unit test กับ HTTP จำลองแล้ว (`tests/contracts/test_thingsboard.py`) — **ยังไม่เคยรันกับบัญชี ThingsBoard จริง** ผู้ใช้ต้องรันเองด้วย API key ของตัวเอง
+> **สถานะ:** โค้ด provisioning และ sender มี unit test กับ HTTP จำลอง (`tests/contracts/test_thingsboard.py`) และ **ผู้ใช้รัน provisioning + smoke กับ thingsboard.cloud จริงแล้ว (2026-11-29)** — ยังไม่มีข้อมูลเซนเซอร์จริงและยังไม่มี dashboard
+
+ผลรันจริงกับ `https://thingsboard.cloud` (2026-11-29, ผู้ใช้รันเองในเครื่อง macOS):
+- `--dry-run`: key ผ่านการยืนยันตัวตน, `rover01` / `gateway01`: `would_create` — ไม่สร้างอะไร
+- `--smoke`: `rover01` created (id `7aa10360-ebb0-11f1-9a44-493a121968cd`), `gateway01` created (id `7c1c58c0-ebb0-11f1-ab4e-dfd4fe9de952`); device token บันทึกที่ `~/.config/rover-gateway/thingsboard.json` (mode 600, นอก repo); API key ไม่ถูกเก็บ; smoke telemetry (`simulated: true`) — `accepted` ทั้งสอง device
 
 ## 1. สิ่งที่สคริปต์ทำ
 

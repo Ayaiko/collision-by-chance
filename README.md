@@ -53,7 +53,7 @@
 | [docs/architecture.md](docs/architecture.md) | สถาปัตยกรรมฉบับเต็ม: ADR, hardware, การสื่อสาร, AI, navigation, rubric, acceptance tests |
 | [docs/rover-v1-interfaces.md](docs/rover-v1-interfaces.md) | **สัญญา v1 ที่ใช้จริง**: interface ทุกโมดูล, serial v1, rover/v1 MQTT, work packages |
 | [docs/rover-v1-progress.md](docs/rover-v1-progress.md) | หลักฐานการรันจริงของแต่ละ slice (คำสั่ง, exit code, pending) |
-| [docs/thingsboard-setup.md](docs/thingsboard-setup.md) | ตั้งค่า device บน ThingsBoard ด้วยสคริปต์ (ผู้ใช้รันเอง) |
+| [docs/thingsboard-setup.md](docs/thingsboard-setup.md) | ตั้งค่า device บน ThingsBoard ด้วยสคริปต์ (ผู้ใช้รันเอง) — device สร้างแล้วบน thingsboard.cloud |
 | [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) | กติกาการพัฒนาสำหรับ agent (TDD, contract-first, ห้ามเปิดมอเตอร์) |
 | [docs/serial-contract.md](docs/serial-contract.md), [docs/mqtt-contract.md](docs/mqtt-contract.md) | ร่างก่อนหน้า — **ถูกแทนที่ด้วยสัญญา v1** |
 | [docs/wiring.md](docs/wiring.md) | การต่อสาย bench และ target |

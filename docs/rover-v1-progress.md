@@ -127,3 +127,11 @@ Regression: exit 0 (contracts 148, sim 7, gesture 4, voice 3, C++ 3/3)
 - step g++ แยก: ports smoke (`-Wall -Wextra -Werror`), wire และ safety (`+ -Wshadow -Wconversion`) ผ่าน
 - คำเตือน: `actions/checkout@v4`, `actions/setup-python@v5` target Node 20 (deprecated) — ยังไม่ล้ม
 - ระดับ: unit/contract/native C++ บน Linux เท่านั้น — ไม่ใช่ Arduino cross-compile และไม่ใช่ฮาร์ดแวร์
+
+## ThingsBoard — รันกับบัญชีจริง (2026-11-29)
+
+ผลรันจริงกับ `https://thingsboard.cloud` (2026-11-29, ผู้ใช้รันเองในเครื่อง macOS):
+- `--dry-run`: key ผ่านการยืนยันตัวตน, `rover01` / `gateway01`: `would_create` — ไม่สร้างอะไร
+- `--smoke`: `rover01` created (id `7aa10360-ebb0-11f1-9a44-493a121968cd`), `gateway01` created (id `7c1c58c0-ebb0-11f1-ab4e-dfd4fe9de952`); device token บันทึกที่ `~/.config/rover-gateway/thingsboard.json` (mode 600, นอก repo); API key ไม่ถูกเก็บ; smoke telemetry (`simulated: true`) — `accepted` ทั้งสอง device
+- ระดับ: ยืนยันการเชื่อมต่อ/สิทธิ์/การรับ telemetry ของ ThingsBoard เท่านั้น — ไม่ใช่ข้อมูลเซนเซอร์จริง; `CloudSync` บน Pi ยังไม่เคยส่งจริง
+- ค้าง: dashboard, quota, revoke API key (ผู้ใช้), รัน sender จาก Pi

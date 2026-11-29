@@ -9,6 +9,7 @@ updated: 2026-11-29
 ## ปิดแล้ว
 - ~~#18 CI ยังไม่เคยรันบน GitHub~~ → ผ่านแล้ว [run 46216181368](https://github.com/Ayaiko/collision-by-chance/actions/runs/46216181368) รวม g++ `-Wshadow -Wconversion` (2026-11-29)
 - ~~#22 ลำดับการ merge~~ → ผู้ใช้สั่ง fast-forward `main` ไปที่ `42d44a9` (รวมทั้งสอง branch) 2026-11-29
+- ~~#14 สถานะบัญชี ThingsBoard และ device~~ → instance `https://thingsboard.cloud`; `rover01`, `gateway01` สร้างแล้ว + smoke telemetry accepted (2026-11-29, [ผล](../docs/thingsboard-setup.md))
 - ~~ตำแหน่ง KY-018 และ BMP280~~ → ปิดด้วย [ADR-08](architecture/decisions.md): KY-018 อยู่ ESP32, BMP280 อยู่ Pi (2026-11-29)
 
 ## ฮาร์ดแวร์
@@ -31,7 +32,7 @@ updated: 2026-11-29
 13. ThingsBoard (managed) นับเป็น server/time-series DB ตามเกณฑ์ 11–12 ได้ไหม
 
 ## Cloud / repo
-14. สถานะบัญชี ThingsBoard และ device `rover01`, `gateway01`
+14. ~~สถานะบัญชี ThingsBoard~~ — ปิดแล้ว (ดูด้านบน)
 15. จะย้ายไฟล์ตามโครงรีโปใหม่ไหม (`gateway/sim` → `simulator/`, `install-broker.py` → `gateway/mosquitto/`, สร้าง `firmware/esp32/`, `shared/`, `training/`)
 16. จะเก็บ, ย้ายไป `legacy/`, หรือลบ `gateway/gesture`, `gateway/voice`, `tests/09`, `tests/10` และ `roverctl.py` — ตอนนี้ติดป้าย legacy ไว้เฉย ๆ
 
@@ -39,6 +40,6 @@ updated: 2026-11-29
 17. เลือกบอร์ด ESP32 สุดท้ายและติดตั้ง toolchain (arduino-cli/PlatformIO) เพื่อ cross-compile `firmware/rover_v1` + เขียน HAL
 18. ~~CI บน GitHub~~ — ปิดแล้ว (ดูด้านบน); ค้างเล็กน้อย: อัปเดต actions ที่ยังใช้ Node 20
 19. เครื่อง macOS นี้: SDK ค่าเริ่มต้น (27.0) ใหม่กว่า linker — ต้องใช้ `SDKROOT=MacOSX26.5.sdk` หรืออัปเดต Command Line Tools
-20. ThingsBoard: URL ของ instance ที่ใช้, plan/quota, สร้าง dashboard; API key ที่ส่งในแชตควร revoke
+20. ThingsBoard: plan/quota (rate limit ต่อ device), สร้าง dashboard; ยืนยันว่า revoke API key แล้ว (URL ตอบแล้ว: `https://thingsboard.cloud`)
 21. ค่าธรณี bench (350 mm, 300 ms, 15°, 25%, confirm 3 frames/1000 ms, confidence 0.7) ต้อง calibrate จากการวัดจริง
 22. ~~ลำดับการ merge~~ — ปิดแล้ว (ดูด้านบน)
