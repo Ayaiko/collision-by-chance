@@ -134,8 +134,14 @@ class GatewayService:
         self._guard("serial", self._serial)
         self._guard("ir", self._ir)
         self._guard("environment", self._environment, now)
-        detections = self._guard("vision", self._vision, now, default=())
-        if self._guard("mission", self._mission, now, detections, default=False) is False:
+        detections = self._guard("vision", self._vision, now)
+        if detections is None:
+            detections = ()
+            if self.camera_monitor is not None:
+                self.camera_monitor.failed("vision_error")
+        # Inference can take long enough to expire the serial observation.
+        decision_ms = self.clock_ms()
+        if self._guard("mission", self._mission, decision_ms, detections, default=False) is False:
             # A failure while commanding (e.g. serial write error) must still try to stop.
             self._guard("mission", self._stop_motion)
         if self.flush_cloud:  # runner sets False and uses cloud_sync.BackgroundFlusher

@@ -43,6 +43,37 @@ class NavigationServiceTest(unittest.TestCase):
         self.assertIn("SCANNING", actions)
         self.assertEqual({d["action"] for d in r.sent("drive")}, {"FORWARD"})
 
+    def test_forward_lease_is_not_renewed_after_a_slow_vision_tick(self):
+        r = nav_rig(TurnProfile(), node_kw={"start_mm": 1200})
+        r.run(800)
+        self.assertEqual(r.node.gate.action, "FORWARD")
+        drives = len(r.sent("drive"))
+
+        def slow_detector(frame):
+            r.clock.t += 350
+            return ()
+
+        r.service.detector = slow_detector
+        r.service.tick()
+        self.assertEqual((r.mission.state, r.mission.reason), ("FAULT", "comm_stale"))
+        self.assertEqual(len(r.sent("drive")), drives)
+        self.assertEqual(r.node.gate.action, "STOP")
+
+    def test_inference_failure_stops_the_moving_rover(self):
+        r = nav_rig(TurnProfile(), node_kw={"start_mm": 1200})
+        r.run(800)
+        self.assertEqual(r.node.gate.action, "FORWARD")
+        drives = len(r.sent("drive"))
+
+        def broken_detector(frame):
+            raise RuntimeError("detector failed")
+
+        r.service.detector = broken_detector
+        r.service.tick()
+        self.assertEqual((r.mission.state, r.mission.reason), ("FAULT", "camera_vision_error"))
+        self.assertEqual(len(r.sent("drive")), drives)
+        self.assertEqual(r.node.gate.action, "STOP")
+
     def test_ir_keymap_may_select_bottle(self):
         keymap = load_keymap({"protocol": "NEC", "address": 0, "keys": {
             "0x1": "select_green_circle", "0x2": "select_red_triangle", "0x3": "select_blue_square",
