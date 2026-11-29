@@ -3,7 +3,7 @@
 
 2-D navigation simulation (no broker, cloud or hardware):
   python3 scripts/run-gateway-v1.py --simulate
-  python3 scripts/run-gateway-v1.py --simulate --sim-target red_triangle
+  python3 scripts/run-gateway-v1.py --simulate --sim-scenario comm_loss --sim-seed 100
 
 Gateway integration simulation (simulated serial node and optional broker/cloud):
   python3 scripts/run-gateway-v1.py --simulate --sim-gateway --no-mqtt --no-cloud --seconds 10
@@ -36,6 +36,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--simulate", action="store_true", help="run the 2-D reactive navigation simulation")
     p.add_argument("--sim-gateway", action="store_true", help="simulate the gateway integration instead")
+    p.add_argument("--reactive", action="store_true", help="use the reactive mission with --sim-gateway")
+    p.add_argument("--sim-scenario", choices=runner.NAV_SIM_SCENARIOS, help="2-D arena preset (default: demo)")
+    p.add_argument("--sim-seed", type=int, help="2-D seed (default: demo 3, other presets 100)")
     p.add_argument("--sim-target", choices=sorted(runner.NAV_SIM_TARGETS), help="target to select and start in simulation")
     p.add_argument("--allow-motion", action="store_true", help="exercise arm/drive with --sim-gateway")
     p.add_argument("--serial-port", help="live: ESP32 port (default: discover /dev/serial/by-id)")
@@ -58,9 +61,14 @@ def main():
         p.error("--serial-port is only valid in live mode")
 
     gateway_sim = any((a.sim_gateway, a.allow_motion, a.mqtt_profile, a.tb_credentials))
+    if a.reactive and not (a.simulate and a.sim_gateway):
+        p.error("--reactive requires --simulate --sim-gateway")
+    if (a.sim_scenario is not None or a.sim_seed is not None) and (not a.simulate or gateway_sim):
+        p.error("--sim-scenario/--sim-seed require 2-D navigation simulation")
     if a.simulate and not gateway_sim:
         stats = runner.run_navigation_simulation(
-            target=a.sim_target or "blue_square", dt_ms=a.period_ms or 100,
+            target=a.sim_target, preset=a.sim_scenario or "demo", seed=a.sim_seed,
+            dt_ms=a.period_ms or 100,
             max_ms=int(a.seconds * 1000) if a.seconds else None,
         )
         print(json.dumps(stats, indent=2))
@@ -92,7 +100,7 @@ def main():
             print("live: BMP280, IR remote, camera and detector drivers are pending; not running",
                   file=sys.stderr)
         gw = runner.build(simulate=a.simulate, bus=bus, cloud_sender=sender, transport=transport,
-                          sim_target=a.sim_target, allow_motion=a.allow_motion)
+                          sim_target=a.sim_target, allow_motion=a.allow_motion, reactive=a.reactive)
     except (ServiceError, BridgeError, ImportError, OSError) as exc:
         print(f"FAILED: {exc}", file=sys.stderr)
         if bus is not None:
@@ -106,7 +114,8 @@ def main():
         pass
     finally:
         gw.close()
-    stats = dict(gw.service.stats, mission_state=gw.service.mission.state,
+    stats = dict(gw.service.stats, simulated=a.simulate,
+                 mission_state=gw.service.mission.state, mission_reason=gw.service.mission.reason,
                  mqtt=getattr(bus, "stats", None), cloud_pending=len(gw.service.cloud.pending()))
     print(json.dumps(stats, indent=2, default=str))
     return 0

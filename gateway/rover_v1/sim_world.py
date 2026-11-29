@@ -410,12 +410,13 @@ def _random_obstacles(rng, sc, n):
         sc.obstacles.append(o)
 
 
-def generate(seed, kind="random", width=4000.0, height=3000.0):
+def generate(seed, kind="random", width=4000.0, height=3000.0, *, target=None):
     """Seeded scenario. Coordinates scale with the arena (default 4.0 x 3.0 m)."""
     rng = random.Random(seed)
     W, H = float(width), float(height)
     targets = ("green_circle", "red_triangle", "blue_square", "bottle")
-    target = targets[seed % len(targets)]
+    if target is None:
+        target = targets[seed % len(targets)]
     sc = Scenario(seed=seed, name=f"{kind}-{seed}", target=target, width=W, height=H,
                   start=(rng.uniform(350, 700), rng.uniform(0.17 * H, 0.83 * H), rng.uniform(-math.pi, math.pi)))
     kind_of = "bottle" if target == "bottle" else "sign"

@@ -106,7 +106,7 @@ score = 1.0·clearance − 0.35·turn_effort − 0.6·repetition − 0.4·uncert
 - สัญลักษณ์: OpenCV mask ต่อสี (แดงใช้สองช่วง hue กันค่าเฉลี่ยวนรอบ 0) → contour → `ShapeFeatures` → `classify_shape` (สี+รูปผิดคู่ = `unknown`); คะแนนเป็น geometric score ไม่ใช่ความแม่น
 - ขวด: `PretrainedBottleDetector` อ่าน output แบบ SSD `[1,1,N,7]` ผ่าน OpenCV DNN — index ของ `bottle` และ `label_offset`, mean/scale/swapRB **ต้องมาจาก label file/manifest ของโมเดลจริง** ไม่มีค่าเดา
 - `CombinedDetector` รันทั้งสองบน frame เดียว; IR keymap เลือก `select_bottle` ได้ (optional ไม่ทำให้ keymap เดิมเสีย)
-- **pending:** ยังไม่ได้ติดตั้ง OpenCV/numpy และยังไม่ได้ดาวน์โหลดโมเดล pretrained ในรีโปนี้ → path cv2/โมเดลจริงยังไม่เคยรัน
+- [Vision Lab](vision-poc/README.md) เคยทดสอบกล้อง CSI และตัวตรวจป้าย OpenCV บน Pi ส่วนโมเดลขวดและการต่อผลกล้องเข้ากับภารกิจจริงยังรอทดสอบ
 
 ## Simulator (`sim_world.py`, ติดป้าย simulated)
 
@@ -123,6 +123,16 @@ python3 scripts/run-gateway-v1.py --simulate
 ```
 
 ฉากตัวอย่างใช้สนาม 3.0 × 2.4 เมตร มีสิ่งกีดขวางขวางทางตรงและเป้า `blue_square` อยู่อีกด้าน ผล JSON แสดงสถานะที่เปลี่ยน เวลาจำลอง ระยะหน้า ณ จุดเปลี่ยนสถานะ ตำแหน่งที่ซิมบันทึก และจำนวนครั้งที่ชน เส้นทางนี้ใช้ `World` และ `ReactiveNavigationMission` แบบเดียวกับ benchmark [ตัวเลือกของ runner](gateway-v1.md#ใช้งาน)
+
+วิธีเตรียม Python และคำสั่งทดสอบผ่าน serial จำลองอยู่ใน [คู่มือ Gateway](gateway-v1.md#ใช้งาน) ใช้ preset เพื่อทดสอบการหยุดเมื่อเกิด fault ซ้ำได้บนฉากเดิม
+
+```bash
+.local/venv/bin/python scripts/run-gateway-v1.py --simulate --sim-scenario comm_loss --sim-seed 100
+.local/venv/bin/python scripts/run-gateway-v1.py --simulate --sim-scenario camera_error --sim-seed 100
+.local/venv/bin/python scripts/run-gateway-v1.py --simulate --sim-scenario missing_target --sim-seed 100
+```
+
+สำหรับ seed 100 สองคำสั่งแรกจบ `FAULT` ด้วย `STOP` ที่ 4,000 ms ส่วนฉากที่ไม่มีเป้าจบ `SEARCH_TIMEOUT` คำสั่งรายงานผลภารกิจใน JSON ค่า exit 0 หมายถึงซิมรันจบและสร้างรายงาน ให้ดู `state`, `success` และ `incorrect_completion` เพื่อแปลผลภารกิจ
 
 ## Benchmark (simulation เท่านั้น)
 
@@ -158,4 +168,4 @@ python3 scripts/run-gateway-v1.py --simulate
 - commissioning การหมุนบนรถจริง (วัด swept envelope, pivot drift, ทิศ gyro, ระยะหยุด) + เปิด turn ใน firmware/`Gate` แบบมี version — ต้องได้รับอนุญาต + ยกล้อ
 - ติดตั้ง OpenCV + โมเดล pretrained สำหรับขวด แล้ววัด accuracy/FPS บน Pi จริง
 - calibrate ค่าทั้งหมด (`clear_mm`, `stop_mm`, ความเร็ว, bump, KY-018 dark threshold, `corridor_half_width_mm`)
-- ทดสอบ navigation กับรถจริง — **ยังไม่มีหลักฐานการนำทางทางกายภาพใด ๆ**
+- ทดสอบ navigation กับรถจริง โดยยืนยันการหยุดและการเริ่ม session ใหม่ตามคำสั่งผู้ควบคุมหลัง STOP ก่อนเปิด motion โหมด Gateway จำลองยังจำลองการ arm ใหม่ระหว่างช่วงเดินหน้า
