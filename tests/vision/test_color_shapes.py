@@ -66,6 +66,18 @@ class ColorShapeTests(unittest.TestCase):
             ["green_circle", "blue_square", "unknown", "unknown", "unknown"],
         )
 
+    def test_rotating_a_small_blue_rectangle_does_not_make_it_a_square(self):
+        for width, height in [(32, 20), (22, 12)]:
+            for angle in (0, 10, 20, 30, 40):
+                with self.subTest(width=width, height=height, angle=angle):
+                    rgb = np.full((130, 130, 3), 230, np.uint8)
+                    corners = cv2.boxPoints(((65, 65), (width, height), angle))
+                    cv2.fillConvexPoly(
+                        rgb, np.rint(corners).astype(np.int32), (35, 65, 190)
+                    )
+                    (detection,) = color_shapes.detect(frame_of(rgb))
+                    self.assertEqual(detection["label"], "unknown")
+
     def test_orange_triangle_and_hollow_blue_frame_remain_unknown(self):
         hsv = np.full((100, 210, 3), (0, 0, 220), np.uint8)
         cv2.fillConvexPoly(hsv, np.int32([(12, 84), (48, 18), (85, 84)]), (9, 200, 210))

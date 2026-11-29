@@ -63,6 +63,18 @@ def extract(frame):
     return tuple(candidate for candidate, _, _ in proposals(frame))
 
 
+def _sheared_quad(polygon):
+    vertices = polygon.reshape(4, 2).astype(np.float64)
+    edges = np.roll(vertices, -1, axis=0) - vertices
+    lengths = np.linalg.norm(edges, axis=1)
+    directions = edges / lengths[:, None]
+    cosines = np.abs(np.sum(directions * np.roll(directions, 1, axis=0), axis=1))
+    # Require two corners visibly different from 90 degrees. The displacement
+    # must exceed the pixel rounding uncertainty on the shortest fitted edge.
+    tolerance = max(math.sin(math.radians(10)), 1.5 / lengths.min())
+    return np.count_nonzero(cosines > tolerance) >= 2
+
+
 def shape_of(contour):
     area = cv2.contourArea(contour)
     hull = cv2.convexHull(contour)
@@ -88,7 +100,7 @@ def shape_of(contour):
     ):
         # A narrow right-angled rectangle is ambiguous. Shear supplies additional
         # perspective evidence when a tilted square has unequal apparent sides.
-        if aspect >= 0.75 or (aspect >= 0.50 and fill < 0.95):
+        if aspect >= 0.75 or (aspect >= 0.50 and _sheared_quad(polygon)):
             return "square"
     if len(polygon) >= 6 and 0.68 <= fill <= 0.86 and len(contour) >= 5:
         major, minor = cv2.fitEllipse(contour)[1]
