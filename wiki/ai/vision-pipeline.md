@@ -2,14 +2,14 @@
 id: vision-pipeline
 type: ai
 design: proposed
-implementation: "tested: ตรวจรูปจากไฟล์บน Pi 5 ด้วย OpenCV และ MobileNetV2; กล้องสดและ mission integration ยัง pending"
+implementation: "tested: ตรวจไฟล์ด้วย OpenCV และ MobileNetV2 และแสดงผล OpenCV จากกล้อง CSI สดบน Pi 5; mission integration ยัง pending"
 sources: [../raw/2026-11-29-rover-architecture.md, ../../gateway/camera/record_wall.py, ../../docs/vision-poc/README.md]
 updated: 2026-11-29
 ---
 
 # AI: Hybrid OpenCV + Lightweight CNN
 
-ส่วนตรวจป้ายจากไฟล์ภาพบน Pi 5 เป็น **tested** แล้ว ทั้ง OpenCV และ MobileNetV2 ส่วน pipeline กล้องสดและ CNN 64×64 ด้านล่างเป็น **proposed** [ผลเทียบจากภาพจริงและภาพสังเคราะห์](../../docs/vision-poc/README.md)
+บน Pi 5 ทดสอบตรวจป้ายจากไฟล์ด้วย OpenCV และ MobileNetV2 และแสดงกรอบ OpenCV จากกล้อง CSI สดผ่านเว็บแล้ว ส่วน CNN 64×64 และการต่อผลเข้าภารกิจด้านล่างเป็น **proposed** [ผลเทียบจากภาพจริงและภาพสังเคราะห์](../../docs/vision-poc/README.md)
 
 ## Pipeline
 

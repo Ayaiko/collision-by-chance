@@ -77,7 +77,9 @@
 | `gateway/gesture/`, `gateway/voice/` | ทดสอบในซิม — **legacy, นอกขอบเขต** |
 | `gateway/rover_v1/` serial_contract, serial_bridge, pi_adapters, mission, events, cloud_sync, model_manifest, thingsboard | tested (unit/mock/sim) — ยังไม่ต่อฮาร์ดแวร์/บริการจริง |
 | `firmware/rover_v1/` wire codec + SafetyController (C++17) | tested (native C++ บน macOS) — **ยังไม่ cross-compile ESP32, ไม่มี HAL/GPIO/มอเตอร์** |
-| Arduino HAL, motor driver, Picamera2 live capture, Mosquitto adapter, Pi main service | **ยังไม่มี (pending)** |
+| Mosquitto adapter และ Pi GatewayService | ทดสอบกับ Mosquitto จริงและ ESP32 จำลอง ดู [คู่มือ Gateway](docs/gateway-v1.md) |
+| [Rover Vision Lab](docs/vision-poc/README.md) | ทดสอบอัปโหลดภาพและกล้อง CSI สดพร้อมกรอบ OpenCV บน Pi 5 |
+| Arduino HAL และ motor driver | **ยังไม่มี (pending)** |
 
 ## Rover v1 tests (ไม่ต้องมีฮาร์ดแวร์)
 

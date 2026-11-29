@@ -11,17 +11,17 @@ class PicameraSource:
     def __init__(self):
         from picamera2 import Picamera2
 
-        csi = next(
+        camera_index = next(
             (
-                info
-                for info in Picamera2.global_camera_info()
+                index
+                for index, info in enumerate(Picamera2.global_camera_info())
                 if "usb" not in info["Id"].lower()
             ),
             None,
         )
-        if csi is None:
+        if camera_index is None:
             raise RuntimeError("No CSI camera detected")
-        camera = Picamera2(csi["Num"])
+        camera = Picamera2(camera_index)
         try:
             # Picamera2 calls the packed [R,G,B] byte order BGR888.
             config = camera.create_video_configuration(

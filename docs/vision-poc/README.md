@@ -111,4 +111,4 @@ PYTHONPATH=. .local/vision/venv/bin/python tests/vision/evaluate.py tests/vision
 
 ภาพสังเคราะห์ 45 รูปใช้ seed 17042025 ขนาด 640×384 มีเป้าหมาย 39 ป้ายและตัวลวง 18 ชิ้น สร้างชุดเดิมได้ด้วย `python tests/vision/fixtures/generate_synthetic.py OUTPUT_DIR` โดยใช้ Pillow 13.0.0 และ NumPy 2.5.5 เทียบข้ามเครื่องด้วย hash ของภาพ
 
-การตรวจหลังจบงานใช้ `python scripts/check-rover-v1.py` (Mac, SDK 26.5) และ `python -m unittest discover -s tests/vision -v` (Mac และ Pi) การทดสอบภาพนี้เป็น file replay บนบอร์ดและเครื่องพัฒนา การทดสอบกล้อง รถเคลื่อนที่ และการหยุดตามป้ายยัง pending
+การตรวจหลังจบงานใช้ `python scripts/check-rover-v1.py` (Mac, SDK 26.5) และ `python -m unittest discover -s tests/vision -v` (Mac และ Pi) การทดสอบภาพนี้เป็น file replay บนบอร์ดและเครื่องพัฒนา ทดสอบเว็บกล้อง CSI สดบน Pi 5 แล้ว การตรวจขณะรถเคลื่อนที่และการหยุดตามป้ายยัง pending
