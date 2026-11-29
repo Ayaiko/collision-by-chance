@@ -1,0 +1,175 @@
+{
+  "source": "Raspberry Pi 5 Model B Rev 1.1, file replay on CPU",
+  "baseline_commit": "cafffc7",
+  "candidate_commit": "75c0a186140018a4829c5e0729676fa4f10e4274",
+  "manifest_sha256": "e30f98133fafd910a8eeab3418055190d1910b783da8345f5a76cd90ee4e3a43",
+  "opencv_threads": 2,
+  "opencl": false,
+  "fresh_web_photos": {
+    "by_subset": {
+      "all": {
+        "targets": 23,
+        "before": 7,
+        "after": 6,
+        "gained": 0,
+        "lost": 1
+      },
+      "small": {
+        "targets": 17,
+        "before": 1,
+        "after": 1,
+        "gained": 0,
+        "lost": 0
+      },
+      "tilted": {
+        "targets": 9,
+        "before": 1,
+        "after": 1,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "changes": {
+      "images/roboflow-4v11fVZvNEDh313hX4Kz.jpg": {
+        "gained": [],
+        "lost": [
+          3
+        ],
+        "false_before": [],
+        "false_after": []
+      },
+      "images/commons-118196910.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [],
+        "false_after": [
+          29
+        ]
+      },
+      "images/commons-147022392.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [
+          40
+        ],
+        "false_after": [
+          40
+        ]
+      },
+      "images/commons-74533591.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [
+          1
+        ],
+        "false_after": []
+      },
+      "images/commons-177105101.jpg": {
+        "gained": [],
+        "lost": [],
+        "false_before": [
+          3
+        ],
+        "false_after": [
+          3
+        ]
+      }
+    },
+    "before": {
+      "green_circle": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1
+      },
+      "red_triangle": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8
+      },
+      "blue_square": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 7
+      }
+    },
+    "after": {
+      "green_circle": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1
+      },
+      "red_triangle": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 9
+      },
+      "blue_square": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 7
+      }
+    }
+  },
+  "dev_regression": {
+    "online": {
+      "before": {
+        "images": 12,
+        "tp": 5,
+        "fp": 0,
+        "fn": 2
+      },
+      "after": {
+        "images": 12,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "holdout": {
+      "before": {
+        "images": 13,
+        "tp": 8,
+        "fp": 1,
+        "fn": 5
+      },
+      "after": {
+        "images": 13,
+        "tp": 10,
+        "fp": 0,
+        "fn": 3
+      }
+    },
+    "synthetic": {
+      "before": {
+        "images": 45,
+        "tp": 34,
+        "fp": 0,
+        "fn": 5
+      },
+      "after": {
+        "images": 45,
+        "tp": 39,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "before": {
+    "images": 21,
+    "tp": 7,
+    "fp": 3,
+    "fn": 16,
+    "images_with_false_alarms": 3,
+    "median_ms": 6.57,
+    "p95_ms": 8.72
+  },
+  "after": {
+    "images": 21,
+    "tp": 6,
+    "fp": 3,
+    "fn": 17,
+    "images_with_false_alarms": 3,
+    "median_ms": 5.47,
+    "p95_ms": 7.34
+  }
+}

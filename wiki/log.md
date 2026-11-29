@@ -39,3 +39,6 @@
 - เพิ่ม: `mqtt_adapter`, `broker_config` + `setup-mosquitto-v1.py`, `cloud_map` (ปิด #23), `service`, `runner` + `run-gateway-v1.py`, `sim_node`; CloudSync ส่งนอก lock + BackgroundFlusher; dashboard เพิ่มคอลัมน์ validity
 - ทดสอบ: unit + E2E กับ Mosquitto 2.1.4/paho 2.1.0 จริง + ESP32 จำลอง — ไม่ใช่ผลบน Pi หรือฮาร์ดแวร์
 - อัปเดต: architecture/communication, roadmap, testing, open-questions (#23 ปิด, เพิ่ม #24–25), index, `../docs/gateway-v1.md`, `../docs/rover-v1-progress.md`
+
+## [2026-11-29] test | ตรวจป้ายบน Raspberry Pi
+- ทดสอบตรวจป้ายจากไฟล์บน Pi 5 ด้วย OpenCV และ MobileNetV2 [ผลและหลักฐาน](../docs/vision-poc/README.md)

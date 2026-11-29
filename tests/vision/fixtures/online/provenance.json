@@ -1,0 +1,128 @@
+[
+  {
+    "file": "images/01_02j29HL4jeE7DRqvueVQ.jpg",
+    "author": "Teknofest2025",
+    "dataset": "https://universe.roboflow.com/teknofest2025-fk92g/colored-shape-finder",
+    "source": "https://source.roboflow.com/GQWGOtdYGDhVQ0c5ql1nzu3KvWO2/02j29HL4jeE7DRqvueVQ/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "0def1c391c5ed993268902405fd133c80cfba2119e12ebae10d97fecd7d8b56e"
+  },
+  {
+    "file": "images/02_046nhS6chmfcIOHL6yVZ.jpg",
+    "author": "Teknofest2025",
+    "dataset": "https://universe.roboflow.com/teknofest2025-fk92g/colored-shape-finder",
+    "source": "https://source.roboflow.com/GQWGOtdYGDhVQ0c5ql1nzu3KvWO2/046nhS6chmfcIOHL6yVZ/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "17e4c27b84ee51e6466fa73a919faf025ced047c8577af1238bd021707378a21"
+  },
+  {
+    "file": "images/03_0FOasIpHPgGRjYZlM7tb.jpg",
+    "author": "Teknofest2025",
+    "dataset": "https://universe.roboflow.com/teknofest2025-fk92g/colored-shape-finder",
+    "source": "https://source.roboflow.com/GQWGOtdYGDhVQ0c5ql1nzu3KvWO2/0FOasIpHPgGRjYZlM7tb/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "2cbb9909295e85a1dbcecd2a6679d3e991415a99cc8158459dd67bc17c7a2fc5"
+  },
+  {
+    "file": "images/04_0IVevONL7pq1pAUC7Wsv.jpg",
+    "author": "Teknofest2025",
+    "dataset": "https://universe.roboflow.com/teknofest2025-fk92g/colored-shape-finder",
+    "source": "https://source.roboflow.com/GQWGOtdYGDhVQ0c5ql1nzu3KvWO2/0IVevONL7pq1pAUC7Wsv/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "e9a6f86afa054b3c3b73526e89344aa8a36cb55401988f3f08f9fa6f406542f8"
+  },
+  {
+    "file": "images/05_0lsD8AgMvtFhSpjUkDnA.jpg",
+    "author": "Project1",
+    "dataset": "https://universe.roboflow.com/project1-zkp0i/shapes-and-colors-detection",
+    "source": "https://source.roboflow.com/zRCSlNuKNLR38LFV2Dtgvx76XaG3/0lsD8AgMvtFhSpjUkDnA/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "c11da7b27680b95145047e693c35d471542c90789f8d76c1e570550e2ccd2117"
+  },
+  {
+    "file": "images/06_2Lj0zcNgfpDkU321DfKl.jpg",
+    "author": "Project1",
+    "dataset": "https://universe.roboflow.com/project1-zkp0i/shapes-and-colors-detection",
+    "source": "https://source.roboflow.com/zRCSlNuKNLR38LFV2Dtgvx76XaG3/2Lj0zcNgfpDkU321DfKl/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "834d8ae69da3d31c56ba9c38f65114b1ab5448523e39f563f4d318d1b156ffcc"
+  },
+  {
+    "file": "images/07_2PppjyPz1MASvlmf41JE.jpg",
+    "author": "Project1",
+    "dataset": "https://universe.roboflow.com/project1-zkp0i/shapes-and-colors-detection",
+    "source": "https://source.roboflow.com/zRCSlNuKNLR38LFV2Dtgvx76XaG3/2PppjyPz1MASvlmf41JE/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "3f6180279b2ec8eb9e8118154cda375c6435867246400e409daa85ef832b2daf"
+  },
+  {
+    "file": "images/08_45ddnRCVO8UD6RBcurZX.jpg",
+    "author": "Project1",
+    "dataset": "https://universe.roboflow.com/project1-zkp0i/shapes-and-colors-detection",
+    "source": "https://source.roboflow.com/zRCSlNuKNLR38LFV2Dtgvx76XaG3/45ddnRCVO8UD6RBcurZX/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "d6fff382dba5600e7f93146b93332c7a33afdb9be854f33445260a4baae5653c"
+  },
+  {
+    "file": "images/09_03SZVwxCOtV6Vk20oAd6.jpg",
+    "author": "HaiDang",
+    "dataset": "https://universe.roboflow.com/haidang-fhyrk/shape-and-color-ndd7k-7flk5",
+    "source": "https://source.roboflow.com/nFcbjv3eGiR9rEeBznVR7k9lSjn1/03SZVwxCOtV6Vk20oAd6/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "462d9d536dcfde24bdb931b07860cbcc43265dc6331f8dec05e7a77ed0ae6be5"
+  },
+  {
+    "file": "images/10_07WPr3MARniTdZk7Nw1O.jpg",
+    "author": "HaiDang",
+    "dataset": "https://universe.roboflow.com/haidang-fhyrk/shape-and-color-ndd7k-7flk5",
+    "source": "https://source.roboflow.com/nFcbjv3eGiR9rEeBznVR7k9lSjn1/07WPr3MARniTdZk7Nw1O/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "2287abd673ab3809d82a7eeb154410a388d2a0d030bd3cb6edf1e3288b0a4d1b"
+  },
+  {
+    "file": "images/11_0K80BbGP5DlDvMh2rEzQ.jpg",
+    "author": "HaiDang",
+    "dataset": "https://universe.roboflow.com/haidang-fhyrk/shape-and-color-ndd7k-7flk5",
+    "source": "https://source.roboflow.com/nFcbjv3eGiR9rEeBznVR7k9lSjn1/0K80BbGP5DlDvMh2rEzQ/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "5ba3a927b3608c4e8089a8dd9574bf9f4e79571740f0b6cd720a5d142321aac4"
+  },
+  {
+    "file": "images/12_0M6q7dvhE9Qj4XQcK5kG.jpg",
+    "author": "HaiDang",
+    "dataset": "https://universe.roboflow.com/haidang-fhyrk/shape-and-color-ndd7k-7flk5",
+    "source": "https://source.roboflow.com/nFcbjv3eGiR9rEeBznVR7k9lSjn1/0M6q7dvhE9Qj4XQcK5kG/original.jpg",
+    "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "RGB, resized to fit within 640x640 preserving the JPEG raster orientation, re-encoded JPEG. Manual annotations by evaluator.",
+    "sha256": "d3aadd6accd8379c81f8d7023c5d025f61de15020a1a22499e4d91066a03266d"
+  },
+  {
+    "file": "images/camera.png",
+    "author": "Lav Varshney",
+    "dataset": "https://scikit-image.org/docs/0.23.x/api/skimage.data.html",
+    "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.23.2/skimage/data/camera.png",
+    "license": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+    "modifications": "None. Reviewed as a no-symbol scene.",
+    "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+  },
+  {
+    "file": "images/coffee.png",
+    "author": "Rachel Michetti",
+    "dataset": "https://scikit-image.org/docs/0.23.x/api/skimage.data.html",
+    "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.23.2/skimage/data/coffee.png",
+    "license": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+    "modifications": "None. Reviewed as a no-symbol scene.",
+    "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+  }
+]

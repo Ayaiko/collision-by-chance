@@ -1,0 +1,22 @@
+[
+  {
+    "file": "images/01_02j29HL4jeE7DRqvueVQ.jpg",
+    "bbox_xyxy": [
+      198,
+      85,
+      213,
+      100
+    ],
+    "reason": "Overexposed display photo. Color identity cannot be confidently established from pixels. Excluded from accuracy denominator, retained for inspection."
+  },
+  {
+    "file": "images/04_0IVevONL7pq1pAUC7Wsv.jpg",
+    "bbox_xyxy": [
+      297,
+      134,
+      329,
+      157
+    ],
+    "reason": "Overexposed display photo. Color identity cannot be confidently established from pixels. Excluded from accuracy denominator, retained for inspection."
+  }
+]

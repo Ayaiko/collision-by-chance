@@ -1,0 +1,516 @@
+[
+  {
+    "file": "images/a7_09JtfIgoWg1DeYjICz6a.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          33,
+          240,
+          246,
+          443
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/b0_1CRNBqAwoWM4t3AQ8LaU.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          126,
+          84,
+          190,
+          205
+        ]
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          395,
+          114,
+          459,
+          177
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          264,
+          285,
+          329,
+          358
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/b10_0lWAObmqvrzgTpx1A31X.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          191,
+          144,
+          257,
+          210
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          365,
+          98,
+          434,
+          216
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          310,
+          280,
+          380,
+          355
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/b1_2PPtDjA3H1HTzZjKWtUa.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          109,
+          137,
+          176,
+          201
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          395,
+          127,
+          485,
+          216
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          260,
+          296,
+          341,
+          393
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/b5_0XrfH8l4rbG0N0HSfW4f.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          151,
+          91,
+          397,
+          373
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/b6_0tQykwm01QaiiYTsLdks.jpg",
+    "objects": [
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          202,
+          179,
+          344,
+          362
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/b9_0cSIRvD1kdWm0Xw8y3PR.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          181,
+          99,
+          204,
+          122
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          309,
+          74,
+          337,
+          102
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          434,
+          93,
+          472,
+          120
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          419,
+          114,
+          443,
+          140
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          260,
+          158,
+          289,
+          192
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          125,
+          229,
+          153,
+          251
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          266,
+          218,
+          298,
+          249
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          481,
+          229,
+          507,
+          254
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          354,
+          260,
+          383,
+          288
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          144,
+          318,
+          177,
+          348
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          276,
+          372,
+          301,
+          398
+        ]
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          402,
+          374,
+          427,
+          401
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/c0_01nfejRlwvkreAqMT3hG.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          154,
+          60,
+          337,
+          245
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          353,
+          149,
+          532,
+          331
+        ]
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          158,
+          283,
+          335,
+          462
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/c2_08TngvdCDNJmyKmmWEbD.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          0,
+          0,
+          113,
+          151
+        ]
+      },
+      {
+        "label": "red_triangle",
+        "bbox_xyxy": [
+          188,
+          0,
+          336,
+          147
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          412,
+          0,
+          480,
+          148
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          0,
+          224,
+          99,
+          379
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          183,
+          224,
+          334,
+          376
+        ]
+      },
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          401,
+          216,
+          480,
+          386
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/c4_067qpLAusKu0dhCmZKa1.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          261,
+          143,
+          377,
+          271
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/c6_0CwcpXf9xTekefcBEetF.jpg",
+    "objects": [
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          119,
+          36,
+          226,
+          144
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          277,
+          34,
+          382,
+          141
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          527,
+          57,
+          635,
+          163
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          214,
+          108,
+          297,
+          263
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          357,
+          103,
+          456,
+          254
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          430,
+          200,
+          500,
+          273
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          104,
+          201,
+          215,
+          310
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          508,
+          247,
+          590,
+          329
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          247,
+          248,
+          387,
+          389
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          406,
+          285,
+          502,
+          385
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          121,
+          328,
+          245,
+          456
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          280,
+          384,
+          378,
+          475
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/c9_0csCirg1JE6ZDd7xpGxu.jpg",
+    "objects": [
+      {
+        "label": "green_circle",
+        "bbox_xyxy": [
+          69,
+          0,
+          246,
+          73
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          257,
+          0,
+          446,
+          131
+        ]
+      },
+      {
+        "label": "unknown",
+        "bbox_xyxy": [
+          86,
+          66,
+          261,
+          252
+        ]
+      },
+      {
+        "label": "blue_square",
+        "bbox_xyxy": [
+          245,
+          155,
+          491,
+          392
+        ]
+      }
+    ]
+  },
+  {
+    "file": "images/chelsea.png",
+    "objects": []
+  }
+]
