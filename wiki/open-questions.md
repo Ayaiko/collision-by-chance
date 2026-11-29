@@ -18,7 +18,7 @@ updated: 2026-11-29
 3. **ESP32 รุ่นสุดท้าย**: C3 SuperMini (sketch ปัจจุบันใช้) หรือ ESP32 DevKit V1 (GPIO มากกว่า) — ถ้าเปลี่ยน ต้องทำ pin map ใหม่ ห้ามใช้ขา SuperMini ตรง ๆ
 4. **Motor driver** รุ่นไหน (dual H-bridge ×2) และกระแสมอเตอร์ที่วัดได้
 5. **แบต/regulator/fuse** และน้ำหนักบรรทุกที่รถแบกได้
-6. **Localization**: เพิ่ม wheel encoder หรือป้าย ID ทางแยกหรือไม่ — จำเป็นสำหรับ backtracking ที่เชื่อถือได้
+6. **Localization**: ไม่จำเป็นสำหรับ reactive search v1b (ไม่มี backtracking/DFS แล้ว); wheel encoder ยังมีประโยชน์ในอนาคตสำหรับ mapping/coverage — ไม่ใช้ป้าย ID ทางแยก
 
 ## ค่าที่ต้องวัด
 7. รหัส IR จริงของรีโมต
@@ -46,3 +46,10 @@ updated: 2026-11-29
 23. ~~key ชนกันใน ThingsBoard~~ — แก้ใน mapping (`cloud_map.py`): field ที่ชนเติม prefix ตาม topic เช่น `distance_valid` (ไม่แก้ topic contract) 2026-11-29 — ถ้าทีมอยากได้แบบอื่นเปลี่ยนได้ที่ไฟล์เดียว
 24. Pi ต้องเอา config Mosquitto ของ Wi-Fi bench เดิมออกก่อนติดตั้ง v1 (พอร์ต 1883 ชนกัน) — เก็บ legacy ไว้หรือลบบน Pi?
 25. รุ่น Pi/OS ที่จะใช้: ต้องมี Python ≥ 3.10 + `paho-mqtt==2.1.0` + `pyserial`; จะรัน gateway เป็น systemd service ไหม
+
+## จาก reactive navigation v1b (2026-11-29)
+26. **VL53L0X `out_of_range` = invalid** ตามสัญญา serial และ gate ไม่เดินเข้า reading invalid → ในที่โล่ง > 2 m รถไปได้เฉพาะทิศที่มีวัตถุใน 2 m (benchmark สนาม 4 × 3 m ใช้เวลาเป็นสองเท่าและ timeout มากกว่า) — จะเพิ่ม semantic "ไม่มีเงาสะท้อนภายในระยะ" ที่ผ่าน safety review + version contract ไหม หรือจำกัดขนาดสนาม
+27. **Commissioning การหมุน**: วัด swept envelope ของแชสซี (ไม่กลม), pivot drift ของ skid-steer, ทิศแกน gyro (`gyro_sign`), อัตราหมุนต่อ %, ระยะหยุด แล้วเปิด turn ใน firmware/`Gate` แบบมี version — ก่อนหน้านั้นรถจริงทำได้แค่เดินหน้าแล้ว `INCOMPLETE`
+28. **โมเดล pretrained สำหรับขวด**: เลือกรุ่น (เช่น SSD-MobileNet COCO ผ่าน OpenCV DNN หรือ TFLite), license, label file + offset + preprocessing จากเอกสารโมเดล, FPS บน Pi — ต้องขออนุญาตดาวน์โหลด; ยังไม่ได้ติดตั้ง OpenCV/numpy ในเครื่องพัฒนา
+29. calibrate ค่า navigation: `clear_mm` 450, ความเร็ว 20/12 %, `bump_accel_ms2` 4.0, KY-018 dark threshold 3000 (polarity), `corridor_half_width_mm` 170 จากขนาดรถจริง
+30. ผู้สอนยอมรับ "INCOMPLETE/SEARCH_TIMEOUT แทน NOT_FOUND" และการวัดผลแบบ simulation + การทดสอบจริงที่จำกัดไหม

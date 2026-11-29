@@ -1,7 +1,8 @@
-"""Assemble and run the Pi gateway (used by scripts/run-gateway-v1.py and the E2E test).
+"""Run the simulated search or assemble the Pi gateway (CLI and E2E tests).
 
-Two explicit modes, never mixed:
-- simulate: SimulatedNodeTransport + scripted BMP280/IR + blank camera, all labelled
+Execution paths:
+- navigation simulation: standalone 2-D world and reactive mission;
+- gateway simulation: SimulatedNodeTransport + scripted BMP280/IR + blank camera, all labelled
   simulated; `allow_motion` may be enabled to exercise the arm/drive path against
   the reference oracle (no hardware is touched);
 - live: real serial port, real MQTT broker, optional ThingsBoard; any simulated
@@ -11,6 +12,8 @@ Real Pi drivers for BMP280 / KY-022 / Picamera2 and the OpenCV+CNN detector are
 not implemented yet (pending hardware); in live mode they are reported missing
 rather than replaced by mocks.
 """
+from dataclasses import asdict
+import math
 import time
 import uuid
 
@@ -18,15 +21,66 @@ from .cloud_sync import BackgroundFlusher, CloudSync
 from .events import EventMapper, EventPublisher, FakeEventBus
 from .interfaces import IRCode
 from .mission import CommandOwner, ForwardNavigator, MissionController
+from .navigation import TERMINAL, ReactiveNavigationMission
 from .pi_adapters import (CameraMonitor, FakeCamera, FakeEnvironmentSensor, FakeIRReceiver,
                           IRMissionDecoder, load_keymap)
 from .serial_bridge import SerialBridge
 from .service import GatewayService, ServiceError
+from .sim_world import FAULT_KINDS, SOLVABLE_KINDS, Box, Scenario, Thing, generate, run_episode
 
 SIM_KEYMAP = {"protocol": "SIM", "address": 0, "keys": {
     "0x1": "select_green_circle", "0x2": "select_red_triangle", "0x3": "select_blue_square",
     "0x10": "start", "0x11": "stop", "0x12": "reset"}}
 SIM_SELECT = {"green_circle": 0x1, "red_triangle": 0x2, "blue_square": 0x3}
+NAV_SIM_TARGETS = (*SIM_SELECT, "bottle")
+
+
+NAV_SIM_SCENARIOS = ("demo", *SOLVABLE_KINDS, *FAULT_KINDS)
+
+
+def run_navigation_simulation(*, target=None, dt_ms=100, max_ms=None, preset="demo", seed=None):
+    """Run a built-in scenario on a virtual clock and return its evidence."""
+    if preset == "demo":
+        target = target or "blue_square"
+        kind = "bottle" if target == "bottle" else "sign"
+        obstacle = Box(1010, 1200, 120, 400)
+        goal = Thing(2360, 700, target, kind, None if kind == "bottle" else 1.4 * math.pi,
+                     35 if kind == "bottle" else 25)
+        scenario = Scenario(
+            seed=3 if seed is None else seed, name="blocked-forward-demo",
+            width=3000, height=2400, start=(500, 1200, 0.0), target=target,
+            obstacles=[obstacle], things=[goal],
+        )
+    elif preset in NAV_SIM_SCENARIOS:
+        scenario = generate(100 if seed is None else seed, preset, 3200, 2400, target=target)
+        goal = next((thing for thing in scenario.things if thing.label == scenario.target), None)
+    else:
+        raise ValueError(f"unknown_simulation_preset:{preset}")
+
+    transitions = []
+
+    def record(time_ms, update, position, distance):
+        transitions.append({
+            "time_ms": time_ms, "state": update.state, "reason": update.reason,
+            "position_mm": [round(x, 1) for x in position], "front_mm": distance.value,
+            "action": update.intent.action,
+        })
+
+    result = run_episode(scenario, dt_ms=dt_ms, max_ms=max_ms, on_transition=record)
+    arena = {
+        "size_mm": [scenario.width, scenario.height], "start_mm": scenario.start[:2],
+        "target_mm": [goal.x, goal.y] if goal is not None else None,
+    }
+    if preset == "demo":
+        arena["obstacle"] = asdict(scenario.obstacles[0])
+    else:
+        arena["obstacles"] = [asdict(item) for item in scenario.obstacles]
+    return {
+        **asdict(result),
+        "arena": arena,
+        "transitions": transitions,
+        "termination": "mission_terminal" if result.state in TERMINAL else "time_limit",
+    }
 
 
 def monotonic_ms():
@@ -67,13 +121,18 @@ class Gateway:
 
 def build(*, simulate, bus=None, cloud_sender=None, transport=None, sim_target=None,
           allow_motion=False, clock=monotonic_ms, utc=utc_ms, env_period_ms=5000,
-          background_cloud=True, cloud_downsample_ms=5000):
+          background_cloud=True, cloud_downsample_ms=5000, reactive=False):
     """Wire a GatewayService. `bus` None -> FakeEventBus (simulate only)."""
+    if reactive and not simulate:
+        raise ServiceError("reactive_gateway_requires_simulation")
     if not simulate and allow_motion:
         raise ServiceError("live_motion_requires_operator_authorized_bench_slice")
     if simulate:
         from .sim_node import SimulatedNodeTransport
-        transport = transport or SimulatedNodeTransport(clock)
+        if transport is None:
+            transport = SimulatedNodeTransport(clock)
+        elif getattr(transport, "simulated", False) is not True:
+            raise ServiceError("simulation_requires_simulated_serial_transport")
         env = FakeEnvironmentSensor([(24.0, 1008.0)] * 10**6, clock)
         codes = []
         if sim_target:
@@ -89,9 +148,10 @@ def build(*, simulate, bus=None, cloud_sender=None, transport=None, sim_target=N
     mapper = EventMapper(utc, lambda: uuid.uuid4().hex, simulated_link=simulate)
     cloud = CloudSync(cloud_sender or (lambda device, batch: None), clock,
                       downsample_ms=cloud_downsample_ms)
+    mission = ReactiveNavigationMission(clock) if reactive else MissionController(ForwardNavigator(), clock)
     service = GatewayService(
         bridge=bridge, publisher=EventPublisher(bus), mapper=mapper, cloud=cloud,
-        mission=MissionController(ForwardNavigator(), clock), owner=CommandOwner(bridge),
+        mission=mission, owner=CommandOwner(bridge),
         clock_ms=clock, env_sensor=env, ir_receiver=ir, ir_decoder=decoder, camera=camera,
         camera_monitor=monitor, live=not simulate, allow_motion=allow_motion,
         env_period_ms=env_period_ms, flush_cloud=not background_cloud)

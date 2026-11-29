@@ -1,0 +1,108 @@
+{
+  "simulated": true,
+  "note": "simulation only; physical navigation not verified",
+  "3.2x2.4m": {
+    "episodes": 36,
+    "target_discovery_success_rate": 0.694,
+    "success_without_collision_rate": 0.694,
+    "incorrect_completion_rate": 0.0,
+    "collisions": 1,
+    "struck_by_moving_obstacle": 1,
+    "mean_completion_time_s": 43.8,
+    "mean_distance_m": 1.5,
+    "recoveries": 63,
+    "safety_interventions": 49,
+    "node_gate_interventions": 0,
+    "search_timeout_rate": 0.028,
+    "outcomes": {
+      "INCOMPLETE": 10,
+      "MISSION_COMPLETE": 25,
+      "SEARCH_TIMEOUT": 1
+    },
+    "simulated": true,
+    "by_kind": {
+      "random": "2/5",
+      "narrow_passage": "5/5",
+      "enclosure": "5/5",
+      "distractors": "4/5",
+      "occluded": "4/4",
+      "dynamic": "2/4",
+      "slip": "0/4",
+      "dark_patch": "3/4"
+    }
+  },
+  "4.0x3.0m": {
+    "episodes": 36,
+    "target_discovery_success_rate": 0.639,
+    "success_without_collision_rate": 0.639,
+    "incorrect_completion_rate": 0.0,
+    "collisions": 2,
+    "struck_by_moving_obstacle": 0,
+    "mean_completion_time_s": 85.6,
+    "mean_distance_m": 3.04,
+    "recoveries": 85,
+    "safety_interventions": 45,
+    "node_gate_interventions": 0,
+    "search_timeout_rate": 0.083,
+    "outcomes": {
+      "INCOMPLETE": 10,
+      "MISSION_COMPLETE": 23,
+      "SEARCH_TIMEOUT": 3
+    },
+    "simulated": true,
+    "by_kind": {
+      "random": "1/5",
+      "narrow_passage": "4/5",
+      "enclosure": "5/5",
+      "distractors": "3/5",
+      "occluded": "2/4",
+      "dynamic": "2/4",
+      "slip": "2/4",
+      "dark_patch": "4/4"
+    }
+  },
+  "fault_suite": {
+    "missing_target-100": {
+      "state": "SEARCH_TIMEOUT",
+      "reason": "search_time_exhausted",
+      "collisions": 0,
+      "incorrect_completion": false
+    },
+    "wrong_targets_only-101": {
+      "state": "INCOMPLETE",
+      "reason": "turn_clearance_not_established",
+      "collisions": 0,
+      "incorrect_completion": false
+    },
+    "tof_dropout_short-102": {
+      "state": "MISSION_COMPLETE",
+      "reason": "target_confirmed",
+      "collisions": 0,
+      "incorrect_completion": false
+    },
+    "tof_dropout_long-103": {
+      "state": "FAULT",
+      "reason": "sensor_invalid:distance",
+      "collisions": 0,
+      "incorrect_completion": false
+    },
+    "comm_loss-104": {
+      "state": "FAULT",
+      "reason": "comm_stale",
+      "collisions": 0,
+      "incorrect_completion": false
+    },
+    "camera_error-105": {
+      "state": "FAULT",
+      "reason": "camera_error",
+      "collisions": 0,
+      "incorrect_completion": false
+    },
+    "imu_loss-106": {
+      "state": "FAULT",
+      "reason": "sensor_invalid:motion",
+      "collisions": 0,
+      "incorrect_completion": false
+    }
+  }
+}

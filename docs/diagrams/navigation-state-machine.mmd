@@ -1,0 +1,31 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> ARMING: target selected + START
+    ARMING --> EXPLORING: valid observations 300 ms
+    EXPLORING --> MOVING: forward clear
+    EXPLORING --> OBSTACLE_STOP: not clear / safety
+    MOVING --> OBSTACLE_STOP: obstacle / cone exit / unknown range
+    MOVING --> SCANNING: segment done (stop-and-scan)
+    MOVING --> RECOVERY: stuck / IMU bump
+    OBSTACLE_STOP --> SCANNING: turning commissioned + turn clear
+    OBSTACLE_STOP --> INCOMPLETE: turning not commissioned / no turn clearance
+    SCANNING --> SELECTING_DIRECTION: headings measured
+    SCANNING --> RECOVERY: turn blocked (retreat swept arc) / stalled
+    SELECTING_DIRECTION --> TURNING: admissible heading
+    SELECTING_DIRECTION --> RECOVERY: none admissible
+    TURNING --> EXPLORING: heading reached
+    RECOVERY --> SCANNING: one-sided recovery scan
+    RECOVERY --> INCOMPLETE: recoveries exhausted
+    EXPLORING --> TARGET_VERIFY: target candidate (stop first)
+    MOVING --> TARGET_VERIFY: target candidate
+    SCANNING --> TARGET_VERIFY: target candidate
+    TARGET_VERIFY --> MISSION_COMPLETE: 3 distinct fresh frames
+    TARGET_VERIFY --> EXPLORING: not confirmed (cooldown)
+    note right of IDLE
+      Any active state:
+      search time over -> SEARCH_TIMEOUT
+      camera/serial/sensor fault -> FAULT
+      operator STOP or tilt -> EMERGENCY_STOP
+      low-light vision held -> INCOMPLETE
+      latched; reset + select + start only
+    end note

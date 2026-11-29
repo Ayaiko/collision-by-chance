@@ -134,8 +134,14 @@ class GatewayService:
         self._guard("serial", self._serial)
         self._guard("ir", self._ir)
         self._guard("environment", self._environment, now)
-        detections = self._guard("vision", self._vision, now, default=())
-        if self._guard("mission", self._mission, now, detections, default=False) is False:
+        detections = self._guard("vision", self._vision, now)
+        if detections is None:
+            detections = ()
+            if self.camera_monitor is not None:
+                self.camera_monitor.failed("vision_error")
+        # Inference can take long enough to expire the serial observation.
+        decision_ms = self.clock_ms()
+        if self._guard("mission", self._mission, decision_ms, detections, default=False) is False:
             # A failure while commanding (e.g. serial write error) must still try to stop.
             self._guard("mission", self._stop_motion)
         if self.flush_cloud:  # runner sets False and uses cloud_sync.BackgroundFlusher
@@ -228,10 +234,13 @@ class GatewayService:
         observation = observation_from(b.latest_telemetry, fresh, now)
         health = self.camera_monitor.health() if self.camera_monitor else "no_camera"
         update = self.mission.step(observation, detections, health)
-        if update.state in ACTIVE and update.intent.action == "FORWARD" and self.allow_motion:
+        active = getattr(self.mission, "ACTIVE_STATES", ACTIVE)
+        # Only FORWARD reaches the node; LEFT/RIGHT/REVERSE intents become STOP here because
+        # the v1 serial gate is forward-only until turning is commissioned on hardware.
+        if update.state in active and update.intent.action == "FORWARD" and self.allow_motion:
             self._driving = True
             self._command("FORWARD", update.intent.speed_pct)
-        elif self._driving or (b.session_armed and update.state not in ACTIVE):
+        elif self._driving or (b.session_armed and update.state not in active):
             self._stop_motion()
         self._publish_status()
         return True

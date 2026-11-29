@@ -50,7 +50,7 @@ python3 roverctl.py --timeout 30 auto-preview
 
 แบบก่อนหน้ามีโหมด STOP / MANUAL (หน้าเว็บกดค้าง ส่งซ้ำ ~100 ms, หยุดเมื่อขาดคำสั่ง ~300 ms) / AUTO (วิ่งช้าแล้วหยุดหน้าอุปสรรค) และวาง KY-018 ไว้ที่ Pi ผ่าน ADC ภายนอก — **ถูกแทนที่แล้ว**:
 
-- โหมดขับมือถูกแทนที่ด้วย mission state machine (IDLE → READY → EXPLORE ⇄ SCAN/BACKTRACK → VERIFY → FOUND, และ SAFE_STOP) ดู [wiki/navigation.md](../wiki/navigation.md)
+- โหมดขับมือถูกแทนที่ด้วย mission state machine; แบบปัจจุบันคือ reactive search v1b (stop-and-scan, ไม่ใช่เขาวงกต) ดู [docs/navigation-v1.md](../docs/navigation-v1.md) และ [wiki/navigation.md](../wiki/navigation.md)
 - KY-022 ใช้เลือกภารกิจ/START/STOP/RESET ไม่ใช่คำสั่งทิศทาง
 - KY-018 อยู่ที่ ESP32 (ADR-08)
 

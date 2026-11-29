@@ -40,5 +40,11 @@
 - ทดสอบ: unit + E2E กับ Mosquitto 2.1.4/paho 2.1.0 จริง + ESP32 จำลอง — ไม่ใช่ผลบน Pi หรือฮาร์ดแวร์
 - อัปเดต: architecture/communication, roadmap, testing, open-questions (#23 ปิด, เพิ่ม #24–25), index, `../docs/gateway-v1.md`, `../docs/rover-v1-progress.md`
 
+## [2026-11-29] update | แก้ข้อกำหนด: reactive search ในพื้นที่ไม่มีโครงสร้าง (ไม่ใช่เขาวงกต)
+- แหล่งใหม่: คำสั่งผู้ใช้ "Unstructured Environment Navigation PoC", `../docs/navigation-v1.md`, `../docs/rover-v1-navigation-benchmark.json`
+- เขียนใหม่: navigation (v1b 15 states, scoring, safety การหมุน, simulator, benchmark)
+- อัปเดต: overview, AGENTS, sensors/vl53l0x (out_of_range), testing (5 suites ใหม่), roadmap (slice 4), index, open-questions (#6 ปรับ, เพิ่ม #26–#30)
+- ผลใหม่เป็น simulation/unit เท่านั้น — ไม่มีผลฮาร์ดแวร์; การหมุนบนรถจริงยังปิด
+
 ## [2026-11-29] test | ตรวจป้ายบน Raspberry Pi
 - ทดสอบตรวจป้ายจากไฟล์บน Pi 5 ด้วย OpenCV และ MobileNetV2 [ผลและหลักฐาน](../docs/vision-poc/README.md)

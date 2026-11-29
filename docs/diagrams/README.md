@@ -9,7 +9,8 @@
 | [mqtt-data-flow.png](mqtt-data-flow.png) | publisher → topic → subscriber → ThingsBoard | [mqtt-contract.md](../mqtt-contract.md) |
 | [power-architecture.png](power-architecture.png) | รางไฟมอเตอร์แยกจากไฟ Pi | [architecture.md §4.3](../architecture.md) |
 | [ai-pipeline.png](ai-pipeline.png) | CSI → OpenCV ROI → CNN → MQTT → mission | [architecture.md §6](../architecture.md) |
-| [mission-state-machine.png](mission-state-machine.png) | state machine ภารกิจ | [architecture.md §7](../architecture.md) |
+| [mission-state-machine.png](mission-state-machine.png) | state machine ภารกิจ (แบบเดิม มี SCAN/BACKTRACK — ถูกแทนด้วย navigation v1b) | [architecture.md §7](../architecture.md) |
+| [navigation-state-machine.mmd](navigation-state-machine.mmd) | reactive navigation v1b (15 states) — PNG ยังไม่ render | [navigation-v1.md](../navigation-v1.md) |
 
 ทุกภาพเป็น **แบบที่เสนอ (proposed)** ไม่ใช่ภาพของระบบที่ประกอบเสร็จแล้ว
 

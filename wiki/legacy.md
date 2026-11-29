@@ -32,3 +32,6 @@ updated: 2026-11-29
 | state machine มี SCAN/BACKTRACK | `docs/architecture.md §7` | v1: IDLE/READY/EXPLORE/VERIFY/FOUND/BLOCKED/FAULT/STOPPED; SCAN/BACKTRACK เลื่อนไปหลังทดสอบการหมุนจริง | rover-v1-interfaces §5 |
 
 หมายเหตุ: ไม่มีไฟล์ของ `rover-backend-starter` (เช่น `backend/contract.py`) ในรีโปนี้ — ข้อมูลแถวที่อ้าง starter มาจาก [§9 ของเอกสารสถาปัตยกรรม](raw/2026-11-29-rover-architecture.md) เท่านั้น
+
+## แผนนำทางแบบเขาวงกต (แทนที่ 2026-11-29)
+สมมติฐานเดิม: เขาวงกต/ทางแยก, SCAN → BACKTRACK, DFS/Trémaux ที่ต้องมีป้าย ID ทางแยกหรือ encoder — ถูกแทนด้วย reactive search ในพื้นที่ไม่มีโครงสร้าง ([navigation](navigation.md), `../docs/navigation-v1.md`); `docs/architecture.md` §7 และ `docs/diagrams/mission-state-machine.*` เก็บไว้เป็นประวัติ

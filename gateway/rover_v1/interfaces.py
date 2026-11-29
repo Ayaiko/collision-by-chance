@@ -6,10 +6,13 @@ from dataclasses import dataclass
 from typing import Generic, Literal, Protocol, TypeVar
 
 T = TypeVar("T")
-Target = Literal["green_circle", "red_triangle", "blue_square"]
-Label = Literal["green_circle", "red_triangle", "blue_square", "unknown"]
+Target = Literal["green_circle", "red_triangle", "blue_square", "bottle"]
+Label = Literal["green_circle", "red_triangle", "blue_square", "bottle", "unknown"]
 Action = Literal["STOP", "FORWARD", "LEFT", "RIGHT", "REVERSE"]
 MissionState = Literal["IDLE", "READY", "EXPLORE", "VERIFY", "FOUND", "BLOCKED", "FAULT", "STOPPED"]
+NavState = Literal["IDLE", "ARMING", "EXPLORING", "SCANNING", "SELECTING_DIRECTION", "TURNING", "MOVING",
+                   "OBSTACLE_STOP", "RECOVERY", "TARGET_VERIFY", "MISSION_COMPLETE", "SEARCH_TIMEOUT",
+                   "INCOMPLETE", "FAULT", "EMERGENCY_STOP"]  # reactive search v1b (navigation.py)
 
 @dataclass(frozen=True)
 class Sample(Generic[T]):
@@ -66,7 +69,7 @@ class Observation:
     motion: Sample[Motion]
     light: Sample[int]
     obstacle: Sample[bool]
-    # Junction ID is optional evidence, not an inferred global position.
+    # Legacy maze-era field; unused by reactive navigation (no junctions in v1b). Kept for compatibility.
     junction_id: str | None = None
 
 @dataclass(frozen=True)
@@ -77,7 +80,7 @@ class MotionIntent:
 
 @dataclass(frozen=True)
 class MissionUpdate:
-    state: MissionState
+    state: MissionState | NavState
     intent: MotionIntent
     reason: str
 
